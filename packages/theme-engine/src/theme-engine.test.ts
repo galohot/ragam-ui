@@ -1,0 +1,110 @@
+import { describe, expect, it } from "vitest";
+import {
+  compileTheme,
+  contrastRatio,
+  emitShadcnThemeJson,
+  emitThemeCss,
+  extractPaletteFromPixels,
+  extractPaletteFromSvg,
+  hexToOklch,
+  oklchToHex,
+} from "./index.js";
+
+describe("@ragam-ui/theme-engine", () => {
+  it("round-trips sRGB hex through OKLCH within small rounding tolerance", () => {
+    const samples = ["#c8102e", "#003d79", "#0f766e", "#d97706", "#18181b"];
+    for (const hex of samples) {
+      const roundTripped = oklchToHex(hexToOklch(hex));
+      expect(contrastRatio(hex, roundTripped)).toBeLessThan(1.03);
+    }
+  });
+
+  it("enforces WCAG AA >= 4.5:1 for very dark and very bright brand primaries in both modes", () => {
+    const extremeSeeds = [
+      { primary: "#001b44", accent: "#f5c518" }, // very dark navy + bright yellow
+      { primary: "#facc15", accent: "#38bdf8" }, // bright gold + sky
+      { primary: "#c8102e", accent: "#111827" }, // Merah Putih crimson
+    ];
+
+    for (const pair of extremeSeeds) {
+      const compiled = compileTheme({
+        id: "test",
+        name: "Test Instansi",
+        shortName: "Test",
+        acronym: "TST",
+        category: "custom",
+        primary: pair.primary,
+        accent: pair.accent,
+        tagline: "Test tagline",
+        motif: "shield",
+      });
+
+      expect(compiled.audit.light.passesAA).toBe(true);
+      expect(compiled.audit.dark.passesAA).toBe(true);
+      expect(compiled.audit.light.primaryOnBackground).toBeGreaterThanOrEqual(4.5);
+      expect(compiled.audit.light.primaryForegroundOnPrimary).toBeGreaterThanOrEqual(4.5);
+      expect(compiled.audit.dark.primaryOnBackground).toBeGreaterThanOrEqual(4.5);
+      expect(compiled.audit.dark.primaryForegroundOnPrimary).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
+  it("extracts dominant primary and distinct accent from pixel buffer", () => {
+    // 100 pixels: 60 royal blue (#004a99), 30 gold (#eab308), 10 pure white background
+    const rgba = new Uint8ClampedArray(100 * 4);
+    for (let i = 0; i < 100; i++) {
+      const offset = i * 4;
+      if (i < 60) {
+        rgba[offset] = 0;
+        rgba[offset + 1] = 74;
+        rgba[offset + 2] = 153;
+        rgba[offset + 3] = 255;
+      } else if (i < 90) {
+        rgba[offset] = 234;
+        rgba[offset + 1] = 179;
+        rgba[offset + 2] = 8;
+        rgba[offset + 3] = 255;
+      } else {
+        rgba[offset] = 255;
+        rgba[offset + 1] = 255;
+        rgba[offset + 2] = 255;
+        rgba[offset + 3] = 255;
+      }
+    }
+    const palette = extractPaletteFromPixels(rgba, 1);
+    expect(palette.sampleCount).toBe(90);
+    expect(palette.swatches.length).toBeGreaterThanOrEqual(2);
+    expect(hexToOklch(palette.primary).h).toBeGreaterThan(220);
+    expect(hexToOklch(palette.accent).h).toBeLessThan(120);
+  });
+
+  it("extracts brand palette from SVG markup", () => {
+    const svg = `<svg><rect fill="#ffffff"/><path fill="#00529b"/><path fill="#00529b"/><circle fill="#f39200"/></svg>`;
+    const palette = extractPaletteFromSvg(svg);
+    expect(palette.primary).toBe("#00529b");
+    expect(palette.accent).toBe("#f39200");
+  });
+
+  it("emits valid CSS and shadcn registry JSON", () => {
+    const compiled = compileTheme({
+      id: "indonesia",
+      name: "Republik Indonesia",
+      shortName: "Indonesia",
+      acronym: "RI",
+      category: "national",
+      primary: "#c8102e",
+      accent: "#b45309",
+      tagline: "Identitas nasional Merah Putih.",
+      motif: "star",
+    });
+    const css = emitThemeCss(compiled, { includeThemeBlock: true });
+    expect(css).toContain(":root {");
+    expect(css).toContain(".dark {");
+    expect(css).toContain("@theme inline {");
+    expect(css).toContain("oklch(");
+
+    const json = emitShadcnThemeJson(compiled);
+    expect(json.type).toBe("registry:theme");
+    expect(json.meta.wcagAA).toBe(true);
+    expect(json.cssVars.light.primary).toContain("oklch(");
+  });
+});

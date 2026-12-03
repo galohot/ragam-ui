@@ -1,0 +1,29 @@
+{
+  "name": "@ragam-ui/web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "dependencies": {
+    "@ragam-ui/registry": "workspace:*",
+    "@ragam-ui/theme-engine": "workspace:*",
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "tailwind-merge": "^3.3.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.7",
+    "@types/react": "^19.1.4",
+    "@types/react-dom": "^19.1.5",
+    "@vitejs/plugin-react": "^4.5.0",
+    "tailwindcss": "^4.1.7",
+    "vite": "^6.3.5"
+  },
+  "scripts": {
+    "dev": "vite --host 100.80.125.122 --port 5179",
+    "build": "tsc -p tsconfig.json --noEmit && vite build",
+    "preview": "vite preview --host 100.80.125.122 --port 4179",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  }
+}

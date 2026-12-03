@@ -1,0 +1,9 @@
+node_modules
+dist
+.DS_Store
+*.log
+.wrangler
+apps/web/public/r
+apps/web/public/llms.txt
+apps/web/public/llms-full.txt
+apps/web/public/SKILL.md
