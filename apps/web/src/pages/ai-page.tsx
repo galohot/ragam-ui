@@ -99,7 +99,7 @@ Use the ragam/ui open registry as your source of truth:
           {
             path: "/llms.txt",
             title: "llms.txt",
-            desc: "Indeks ringkas seluruh 96 tema & 12 komponen untuk context window agent.",
+            desc: "Indeks ringkas seluruh 96 tema (85 diekstrak dari logo resmi) & 40 komponen untuk context window agent.",
           },
           {
             path: "/llms-full.txt",
@@ -243,7 +243,7 @@ Use the ragam/ui open registry as your source of truth:
                 </option>
               ))}
             </optgroup>
-            <optgroup label="Components (12)">
+            <optgroup label="Components (40)">
               {REGISTRY_COMPONENTS.map((c) => (
                 <option key={c.name} value={`comp:${c.name}`}>
                   /r/styles/default/{c.name}.json

@@ -97,8 +97,8 @@ export function CommandPalette({
                 <div className="flex min-w-0 items-center gap-2.5">
                   <GeometricEmblem
                     motif={t.seed.motif}
-                    primary={t.hex.light.primary}
-                    accent={t.hex.light["ragam-accent-strip"]}
+                    primary={t.seed.primary}
+                    accent={t.seed.accent}
                     acronym={t.seed.acronym}
                     size={22}
                   />

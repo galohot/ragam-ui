@@ -27,6 +27,16 @@ export type EmblemMotif =
   | "compass"
   | "pillars";
 
+export interface LogoSwatch {
+  hex: string;
+  pct: number;
+}
+
+export interface LogoSourceMeta {
+  file: string;
+  url: string;
+}
+
 export interface ThemeSeed {
   id: string;
   name: string;
@@ -37,6 +47,8 @@ export interface ThemeSeed {
   provinceCode?: string;
   primary: string;
   accent: string;
+  logoPalette?: LogoSwatch[];
+  logoSource?: LogoSourceMeta;
   neutralTint?: "zinc" | "slate" | "stone" | "warm";
   radius?: string;
   portalUrl?: string;
@@ -54,6 +66,7 @@ export interface TokenMap {
   "popover-foreground": string;
   primary: string;
   "primary-foreground": string;
+  "primary-ink": string;
   secondary: string;
   "secondary-foreground": string;
   muted: string;
@@ -88,14 +101,14 @@ export interface ContrastAudit {
   light: {
     foregroundOnBackground: number;
     primaryForegroundOnPrimary: number;
-    primaryOnBackground: number;
+    primaryInkOnBackground: number;
     accentForegroundOnAccent: number;
     passesAA: boolean;
   };
   dark: {
     foregroundOnBackground: number;
     primaryForegroundOnPrimary: number;
-    primaryOnBackground: number;
+    primaryInkOnBackground: number;
     accentForegroundOnAccent: number;
     passesAA: boolean;
   };
@@ -128,6 +141,8 @@ export interface ShadcnRegistryTheme {
     portalUrl?: string;
     motif: EmblemMotif;
     wcagAA: boolean;
+    logoPalette: LogoSwatch[];
+    logoSource?: LogoSourceMeta;
   };
   cssVars: {
     theme: Record<string, string>;
@@ -139,21 +154,8 @@ export interface ShadcnRegistryTheme {
 function tintNeutral(
   hue: number,
   tint: ThemeSeed["neutralTint"] = "zinc"
-): {
-  lightBg: string;
-  lightCard: string;
-  lightFg: string;
-  lightMuted: string;
-  lightMutedFg: string;
-  lightBorder: string;
-  darkBg: string;
-  darkCard: string;
-  darkFg: string;
-  darkMuted: string;
-  darkMutedFg: string;
-  darkBorder: string;
-} {
-  const chroma = tint === "slate" ? 0.008 : tint === "stone" || tint === "warm" ? 0.006 : 0.003;
+) {
+  const chroma = tint === "slate" ? 0.007 : tint === "stone" || tint === "warm" ? 0.005 : 0.002;
   const baseHue = tint === "warm" || tint === "stone" ? 65 : tint === "slate" ? 255 : hue;
   return {
     lightBg: tint === "warm" ? "#fcfbf9" : "#ffffff",
@@ -161,13 +163,13 @@ function tintNeutral(
     lightFg: "#09090b",
     lightMuted: oklchToHex({ l: 0.962, c: chroma, h: baseHue }),
     lightMutedFg: "#52525b",
-    lightBorder: oklchToHex({ l: 0.905, c: chroma * 1.4, h: baseHue }),
+    lightBorder: oklchToHex({ l: 0.905, c: chroma * 1.3, h: baseHue }),
     darkBg: "#09090b",
-    darkCard: oklchToHex({ l: 0.148, c: chroma * 1.2, h: baseHue }),
+    darkCard: oklchToHex({ l: 0.145, c: chroma * 1.1, h: baseHue }),
     darkFg: "#fafafa",
-    darkMuted: oklchToHex({ l: 0.215, c: chroma * 1.4, h: baseHue }),
+    darkMuted: oklchToHex({ l: 0.21, c: chroma * 1.3, h: baseHue }),
     darkMutedFg: "#a1a1aa",
-    darkBorder: oklchToHex({ l: 0.265, c: chroma * 1.5, h: baseHue }),
+    darkBorder: oklchToHex({ l: 0.265, c: chroma * 1.4, h: baseHue }),
   };
 }
 
@@ -179,76 +181,130 @@ function toOklchTokenMap(map: TokenMap): TokenMap {
   return out;
 }
 
+/**
+ * Preserves the authentic extracted logo hue/saturation for `--primary` while
+ * guaranteeing the chosen button foreground (`#ffffff` or `#09090b`) clears
+ * WCAG AA (>= 4.6:1). Never turns bright golds/yellows (like Kemlu #febc01 or
+ * UI #fddd04) into muddy brown!
+ */
+function preserveAuthenticPrimary(rawHex: string): { primary: string; foreground: string } {
+  const normalized = normalizeHex(rawHex);
+  const wRatio = contrastRatio("#ffffff", normalized);
+  const bRatio = contrastRatio("#09090b", normalized);
+
+  if (Math.max(wRatio, bRatio) >= 4.6) {
+    return {
+      primary: normalized,
+      foreground: wRatio >= bRatio ? "#ffffff" : "#09090b",
+    };
+  }
+
+  // Only tiny nudge (<= 0.04 L) if color sits in the exact 0.175-0.19 luminance dead-zone
+  const ok = hexToOklch(normalized);
+  const dir = bRatio >= wRatio ? "lighter" : "darker";
+  const fg = dir === "lighter" ? "#09090b" : "#ffffff";
+  const adjusted = tuneLightnessForContrast(
+    oklchToHex({ l: ok.l, c: ok.c, h: ok.h }),
+    fg,
+    dir,
+    4.7
+  );
+  return { primary: adjusted, foreground: fg };
+}
+
 export function compileTheme(seed: ThemeSeed): CompiledTheme {
   const rawPrimary = normalizeHex(seed.primary);
   const rawAccent = normalizeHex(seed.accent);
   const primaryOk = hexToOklch(rawPrimary);
   const accentOk = hexToOklch(rawAccent);
   const radius = seed.radius ?? "0.5rem";
-
   const n = tintNeutral(primaryOk.h, seed.neutralTint);
 
-  // Light mode: ensure primary has >= 4.9:1 against lightBg so both primary-on-bg
-  // and pure-white primary-foreground-on-primary strictly clear WCAG AA (>= 4.5:1).
-  const lightPrimary = tuneLightnessForContrast(rawPrimary, n.lightBg, "darker", 4.9);
-  const lightPrimaryFg = pickReadableForeground(lightPrimary, "#ffffff", "#09090b");
+  // Light Mode: authentic primary color with guaranteed AA button text
+  const lightBtn = preserveAuthenticPrimary(rawPrimary);
+  const lightPrimary = lightBtn.primary;
+  const lightPrimaryFg = lightBtn.foreground;
 
-  // Subtle tinted secondary/accent surfaces for light mode (shadcn style)
+  // Light primary-ink: always >= 4.6:1 readable as text/links on lightBg.
+  // If rawPrimary is bright yellow/cyan (e.g. Kemlu gold #febc01) and rawAccent is darker/readable
+  // (e.g. Kemlu royal blue #4a64c5), use the readable logo companion for ink!
+  let lightPrimaryInk: string;
+  if (contrastRatio(rawPrimary, n.lightBg) >= 4.6) {
+    lightPrimaryInk = rawPrimary;
+  } else if (contrastRatio(rawAccent, n.lightBg) >= 4.6) {
+    lightPrimaryInk = rawAccent;
+  } else {
+    lightPrimaryInk = tuneLightnessForContrast(rawPrimary, n.lightBg, "darker", 4.8);
+  }
+
+  // Subtle tinted secondary surface
   const lightSecondary = oklchToHex({
     l: 0.955,
-    c: clamp(primaryOk.c * 0.16, 0.005, 0.028),
+    c: clamp(primaryOk.c * 0.18, 0.005, 0.032),
     h: primaryOk.h,
   });
-  const lightSecondaryFg = tuneLightnessForContrast(lightPrimary, lightSecondary, "darker", 5.0);
+  const lightSecondaryFg = tuneLightnessForContrast(lightPrimaryInk, lightSecondary, "darker", 4.8);
 
   const lightAccent = oklchToHex({
-    l: 0.95,
-    c: clamp(accentOk.c * 0.22, 0.008, 0.036),
+    l: 0.948,
+    c: clamp(accentOk.c * 0.22, 0.008, 0.038),
     h: accentOk.h,
   });
-  const lightAccentFg = tuneLightnessForContrast(rawAccent, lightAccent, "darker", 5.0);
+  const lightAccentFg = tuneLightnessForContrast(rawAccent, lightAccent, "darker", 4.8);
 
-  const lightDestructive = "#dc2626";
-  const lightDestructiveFg = "#ffffff";
-
-  // Dark mode: lift dark brand primaries so they glow cleanly on #09090b while
-  // strictly clearing WCAG AA (>= 4.5:1) for both primary-on-bg and foreground-on-primary.
-  const darkPrimaryBase = oklchToHex({
-    l: clamp(Math.max(primaryOk.l, 0.72), 0.7, 0.84),
-    c: clamp(primaryOk.c * 0.9, 0.04, 0.18),
-    h: primaryOk.h,
-  });
-  const darkPrimary = tuneLightnessForContrast(darkPrimaryBase, n.darkBg, "lighter", 5.2);
-  const darkPrimaryFg = pickReadableForeground(darkPrimary, "#ffffff", "#09090b");
+  // Dark Mode: keep bright golds/cyans vibrant as-is; lift dark navies/greens cleanly so they pop on #09090b
+  const darkPrimaryRaw =
+    contrastRatio(rawPrimary, n.darkBg) >= 5.0
+      ? rawPrimary
+      : oklchToHex({
+          l: clamp(Math.max(primaryOk.l, 0.72), 0.7, 0.84),
+          c: clamp(primaryOk.c * 0.92, 0.05, 0.19),
+          h: primaryOk.h,
+        });
+  const darkPrimaryLifted = tuneLightnessForContrast(darkPrimaryRaw, n.darkBg, "lighter", 5.0);
+  const darkBtn = preserveAuthenticPrimary(darkPrimaryLifted);
+  const darkPrimary = darkBtn.primary;
+  const darkPrimaryFg = darkBtn.foreground;
+  const darkPrimaryInk = tuneLightnessForContrast(darkPrimary, n.darkBg, "lighter", 5.0);
 
   const darkSecondary = oklchToHex({
     l: 0.225,
-    c: clamp(primaryOk.c * 0.18, 0.008, 0.03),
+    c: clamp(primaryOk.c * 0.2, 0.008, 0.034),
     h: primaryOk.h,
   });
   const darkSecondaryFg = "#f4f4f5";
 
   const darkAccent = oklchToHex({
     l: 0.24,
-    c: clamp(accentOk.c * 0.25, 0.01, 0.04),
+    c: clamp(accentOk.c * 0.25, 0.01, 0.042),
     h: accentOk.h,
   });
   const darkAccentFg = "#fafafa";
 
-  const darkDestructive = "#ef4444";
-  const darkDestructiveFg = "#09090b";
+  // Seed chart colors directly from the authentic extracted logo palette!
+  const logoHexes = (seed.logoPalette ?? [])
+    .map((s) => {
+      try {
+        return normalizeHex(s.hex);
+      } catch {
+        return null;
+      }
+    })
+    .filter((x): x is string => Boolean(x));
 
-  // Chart palette derived harmonically from primary + accent
-  const chart3Light = oklchToHex({ l: 0.56, c: 0.13, h: (primaryOk.h + 135) % 360 });
-  const chart4Light = oklchToHex({ l: 0.64, c: 0.14, h: (accentOk.h + 45) % 360 });
-  const chart5Light = oklchToHex({ l: 0.52, c: 0.12, h: (primaryOk.h + 240) % 360 });
+  const c1Light = logoHexes[0] ?? lightPrimary;
+  const c2Light = logoHexes[1] ?? rawAccent;
+  const c3Light =
+    logoHexes[2] ?? oklchToHex({ l: 0.56, c: 0.13, h: (primaryOk.h + 135) % 360 });
+  const c4Light =
+    logoHexes[3] ?? oklchToHex({ l: 0.64, c: 0.14, h: (accentOk.h + 45) % 360 });
+  const c5Light =
+    logoHexes[4] ?? oklchToHex({ l: 0.52, c: 0.12, h: (primaryOk.h + 240) % 360 });
 
-  const chart3Dark = oklchToHex({ l: 0.72, c: 0.14, h: (primaryOk.h + 135) % 360 });
-  const chart4Dark = oklchToHex({ l: 0.76, c: 0.14, h: (accentOk.h + 45) % 360 });
-  const chart5Dark = oklchToHex({ l: 0.7, c: 0.13, h: (primaryOk.h + 240) % 360 });
-
-  const lightAccentStrip = tuneLightnessForContrast(rawAccent, n.lightBg, "darker", 3.0);
-  const darkAccentStrip = tuneLightnessForContrast(rawAccent, n.darkBg, "lighter", 4.5);
+  const liftForDarkChart = (hex: string) =>
+    contrastRatio(hex, n.darkBg) >= 4.2
+      ? hex
+      : tuneLightnessForContrast(hex, n.darkBg, "lighter", 4.5);
 
   const light: TokenMap = {
     background: n.lightBg,
@@ -259,22 +315,23 @@ export function compileTheme(seed: ThemeSeed): CompiledTheme {
     "popover-foreground": n.lightFg,
     primary: lightPrimary,
     "primary-foreground": lightPrimaryFg,
+    "primary-ink": lightPrimaryInk,
     secondary: lightSecondary,
     "secondary-foreground": lightSecondaryFg,
     muted: n.lightMuted,
     "muted-foreground": n.lightMutedFg,
     accent: lightAccent,
     "accent-foreground": lightAccentFg,
-    destructive: lightDestructive,
-    "destructive-foreground": lightDestructiveFg,
+    destructive: "#dc2626",
+    "destructive-foreground": "#ffffff",
     border: n.lightBorder,
     input: n.lightBorder,
-    ring: lightPrimary,
-    "chart-1": lightPrimary,
-    "chart-2": lightAccentStrip,
-    "chart-3": chart3Light,
-    "chart-4": chart4Light,
-    "chart-5": chart5Light,
+    ring: lightPrimaryInk,
+    "chart-1": c1Light,
+    "chart-2": c2Light,
+    "chart-3": c3Light,
+    "chart-4": c4Light,
+    "chart-5": c5Light,
     sidebar: n.lightMuted,
     "sidebar-foreground": n.lightFg,
     "sidebar-primary": lightPrimary,
@@ -282,10 +339,10 @@ export function compileTheme(seed: ThemeSeed): CompiledTheme {
     "sidebar-accent": lightSecondary,
     "sidebar-accent-foreground": lightSecondaryFg,
     "sidebar-border": n.lightBorder,
-    "sidebar-ring": lightPrimary,
-    "ragam-accent-strip": lightAccentStrip,
+    "sidebar-ring": lightPrimaryInk,
+    "ragam-accent-strip": rawAccent,
     "ragam-gold": "#b45309",
-    "ragam-kop-border": lightPrimary,
+    "ragam-kop-border": lightPrimaryInk,
     radius,
   };
 
@@ -298,22 +355,23 @@ export function compileTheme(seed: ThemeSeed): CompiledTheme {
     "popover-foreground": n.darkFg,
     primary: darkPrimary,
     "primary-foreground": darkPrimaryFg,
+    "primary-ink": darkPrimaryInk,
     secondary: darkSecondary,
     "secondary-foreground": darkSecondaryFg,
     muted: n.darkMuted,
     "muted-foreground": n.darkMutedFg,
     accent: darkAccent,
     "accent-foreground": darkAccentFg,
-    destructive: darkDestructive,
-    "destructive-foreground": darkDestructiveFg,
+    destructive: "#ef4444",
+    "destructive-foreground": "#09090b",
     border: n.darkBorder,
     input: n.darkBorder,
-    ring: darkPrimary,
-    "chart-1": darkPrimary,
-    "chart-2": darkAccentStrip,
-    "chart-3": chart3Dark,
-    "chart-4": chart4Dark,
-    "chart-5": chart5Dark,
+    ring: darkPrimaryInk,
+    "chart-1": liftForDarkChart(c1Light),
+    "chart-2": liftForDarkChart(c2Light),
+    "chart-3": liftForDarkChart(c3Light),
+    "chart-4": liftForDarkChart(c4Light),
+    "chart-5": liftForDarkChart(c5Light),
     sidebar: n.darkCard,
     "sidebar-foreground": n.darkFg,
     "sidebar-primary": darkPrimary,
@@ -321,10 +379,10 @@ export function compileTheme(seed: ThemeSeed): CompiledTheme {
     "sidebar-accent": darkSecondary,
     "sidebar-accent-foreground": darkSecondaryFg,
     "sidebar-border": n.darkBorder,
-    "sidebar-ring": darkPrimary,
-    "ragam-accent-strip": darkAccentStrip,
+    "sidebar-ring": darkPrimaryInk,
+    "ragam-accent-strip": liftForDarkChart(rawAccent),
     "ragam-gold": "#fbbf24",
-    "ragam-kop-border": darkPrimary,
+    "ragam-kop-border": darkPrimaryInk,
     radius,
   };
 
@@ -333,7 +391,7 @@ export function compileTheme(seed: ThemeSeed): CompiledTheme {
     primaryForegroundOnPrimary: Number(
       contrastRatio(light["primary-foreground"], light.primary).toFixed(2)
     ),
-    primaryOnBackground: Number(contrastRatio(light.primary, light.background).toFixed(2)),
+    primaryInkOnBackground: Number(contrastRatio(light["primary-ink"], light.background).toFixed(2)),
     accentForegroundOnAccent: Number(
       contrastRatio(light["accent-foreground"], light.accent).toFixed(2)
     ),
@@ -344,7 +402,7 @@ export function compileTheme(seed: ThemeSeed): CompiledTheme {
     primaryForegroundOnPrimary: Number(
       contrastRatio(dark["primary-foreground"], dark.primary).toFixed(2)
     ),
-    primaryOnBackground: Number(contrastRatio(dark.primary, dark.background).toFixed(2)),
+    primaryInkOnBackground: Number(contrastRatio(dark["primary-ink"], dark.background).toFixed(2)),
     accentForegroundOnAccent: Number(
       contrastRatio(dark["accent-foreground"], dark.accent).toFixed(2)
     ),
@@ -356,7 +414,7 @@ export function compileTheme(seed: ThemeSeed): CompiledTheme {
       passesAA:
         lightAudit.foregroundOnBackground >= 4.5 &&
         lightAudit.primaryForegroundOnPrimary >= 4.5 &&
-        lightAudit.primaryOnBackground >= 4.5 &&
+        lightAudit.primaryInkOnBackground >= 4.5 &&
         lightAudit.accentForegroundOnAccent >= 4.5,
     },
     dark: {
@@ -364,7 +422,7 @@ export function compileTheme(seed: ThemeSeed): CompiledTheme {
       passesAA:
         darkAudit.foregroundOnBackground >= 4.5 &&
         darkAudit.primaryForegroundOnPrimary >= 4.5 &&
-        darkAudit.primaryOnBackground >= 4.5 &&
+        darkAudit.primaryInkOnBackground >= 4.5 &&
         darkAudit.accentForegroundOnAccent >= 4.5,
     },
   };
@@ -395,8 +453,12 @@ export function emitThemeCss(
       .map(([k, v]) => `  --${k}: ${v};`)
       .join("\n");
 
+  const sourceComment = theme.seed.logoSource
+    ? `/* Extracted from official logo: ${theme.seed.logoSource.file} */`
+    : `/* ragam/ui curated national/ecosystem preset */`;
+
   const blocks = [
-    `/* ragam/ui theme: ${theme.seed.name} (${theme.seed.acronym}) */`,
+    `/* ragam/ui theme: ${theme.seed.name} (${theme.seed.acronym}) */\n${sourceComment}`,
     `${selector} {\n${renderVars(tokens.light)}\n}`,
     `${darkSelector} {\n${renderVars(tokens.dark)}\n}`,
   ];
@@ -412,6 +474,7 @@ export function emitThemeCss(
         `  --color-popover-foreground: var(--popover-foreground);\n` +
         `  --color-primary: var(--primary);\n` +
         `  --color-primary-foreground: var(--primary-foreground);\n` +
+        `  --color-primary-ink: var(--primary-ink);\n` +
         `  --color-secondary: var(--secondary);\n` +
         `  --color-secondary-foreground: var(--secondary-foreground);\n` +
         `  --color-muted: var(--muted);\n` +
@@ -449,6 +512,11 @@ export function emitShadcnThemeJson(theme: CompiledTheme): ShadcnRegistryTheme {
       portalUrl: theme.seed.portalUrl,
       motif: theme.seed.motif,
       wcagAA: theme.audit.light.passesAA && theme.audit.dark.passesAA,
+      logoPalette: theme.seed.logoPalette ?? [
+        { hex: theme.seed.primary, pct: 65 },
+        { hex: theme.seed.accent, pct: 35 },
+      ],
+      logoSource: theme.seed.logoSource,
     },
     cssVars: {
       theme: {

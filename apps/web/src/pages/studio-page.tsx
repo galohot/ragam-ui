@@ -402,8 +402,8 @@ export function StudioPage() {
                 Auto-Balanced WCAG AA
               </span>
               <span className="font-mono text-[11px] text-muted-foreground">
-                Light {compiled.audit.light.primaryOnBackground}:1 · Dark{" "}
-                {compiled.audit.dark.primaryOnBackground}:1
+                Light {compiled.audit.light.primaryForegroundOnPrimary}:1 · Dark{" "}
+                {compiled.audit.dark.primaryForegroundOnPrimary}:1
               </span>
             </div>
           </Card>

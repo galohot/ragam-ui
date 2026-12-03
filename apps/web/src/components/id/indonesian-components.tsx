@@ -1,19 +1,28 @@
 import * as React from "react";
 import {
+  Calendar,
+  Check,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   Clock,
   Copy,
-  Check,
   ExternalLink,
-  ShieldCheck,
+  Eye,
+  EyeOff,
   QrCode,
+  ShieldCheck,
   Sparkles,
+  Ticket,
 } from "lucide-react";
 import {
+  HARI_LIBUR_2026,
   WILAYAH_SAMPLE,
+  buildNomorSurat,
   formatPhoneId,
   formatRupiah,
   parseNik,
+  parseNip,
   parseNpwp,
   parseRupiah,
   terbilang,
@@ -23,6 +32,56 @@ import { Badge, Button, Card, Input, Select } from "@/components/ui/primitives";
 import { GeometricEmblem } from "./emblem";
 import { cn } from "@/lib/cn";
 
+export function LogoPaletteBar({
+  theme,
+  height = "h-2",
+  showLabels = false,
+}: {
+  theme: CompiledTheme;
+  height?: string;
+  showLabels?: boolean;
+}) {
+  const palette = theme.seed.logoPalette ?? [
+    { hex: theme.seed.primary, pct: 65 },
+    { hex: theme.seed.accent, pct: 35 },
+  ];
+  const total = palette.reduce((acc, p) => acc + Math.max(p.pct, 4), 0) || 100;
+
+  return (
+    <div className="space-y-1.5">
+      <div className={cn("flex w-full overflow-hidden rounded-full ring-1 ring-black/10 dark:ring-white/10", height)}>
+        {palette.map((swatch, idx) => (
+          <div
+            key={`${swatch.hex}-${idx}`}
+            style={{
+              backgroundColor: swatch.hex,
+              width: `${(Math.max(swatch.pct, 4) / total) * 100}%`,
+            }}
+            title={`${swatch.hex} (${swatch.pct}%)`}
+          />
+        ))}
+      </div>
+      {showLabels && (
+        <div className="flex flex-wrap gap-1.5">
+          {palette.map((s, idx) => (
+            <span
+              key={`${s.hex}-${idx}`}
+              className="inline-flex items-center gap-1 rounded border border-border bg-background px-1.5 py-0.5 font-mono text-[10px] text-foreground"
+            >
+              <span
+                className="h-2.5 w-2.5 rounded-full ring-1 ring-black/15"
+                style={{ backgroundColor: s.hex }}
+              />
+              {s.hex}
+              <span className="text-muted-foreground">{s.pct}%</span>
+            </span>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function NikInputPlayground({
   initialValue = "3171062104950001",
   compact = false,
@@ -31,7 +90,12 @@ export function NikInputPlayground({
   compact?: boolean;
 }) {
   const [raw, setRaw] = React.useState(initialValue);
+  const [masked, setMasked] = React.useState(false);
   const parsed = React.useMemo(() => parseNik(raw), [raw]);
+
+  const displayVal = masked && parsed.raw.length === 16
+    ? `${parsed.raw.slice(0, 4)} •••• •••• ${parsed.raw.slice(12)}`
+    : parsed.formatted;
 
   return (
     <div className="space-y-2.5">
@@ -41,17 +105,27 @@ export function NikInputPlayground({
         </label>
         <div className="flex items-center gap-1.5">
           {!compact && (
-            <button
-              type="button"
-              onClick={() =>
-                setRaw((prev) =>
-                  prev === "3171062104950001" ? "3471035708980002" : "3171062104950001"
-                )
-              }
-              className="cursor-pointer rounded border border-border px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
-            >
-              Ganti Contoh (L/P)
-            </button>
+            <>
+              <button
+                type="button"
+                onClick={() =>
+                  setRaw((prev) =>
+                    prev === "3171062104950001" ? "3471035708980002" : "3171062104950001"
+                  )
+                }
+                className="cursor-pointer rounded border border-border px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
+              >
+                L / P (+40)
+              </button>
+              <button
+                type="button"
+                onClick={() => setMasked((m) => !m)}
+                aria-label="Toggle sensor NIK"
+                className="cursor-pointer rounded border border-border p-1 text-muted-foreground hover:bg-muted hover:text-foreground"
+              >
+                {masked ? <EyeOff className="h-3 w-3" /> : <Eye className="h-3 w-3" />}
+              </button>
+            </>
           )}
           <span className="font-mono text-[11px] text-muted-foreground">
             {parsed.raw.length}/16
@@ -62,7 +136,8 @@ export function NikInputPlayground({
       <Input
         id="ragam-nik-input"
         inputMode="numeric"
-        value={parsed.formatted}
+        value={displayVal}
+        readOnly={masked}
         onChange={(e) => setRaw(parseNik(e.target.value).raw)}
         placeholder="3171 0621 0495 0001"
         aria-invalid={parsed.raw.length > 0 && !parsed.valid}
@@ -83,6 +158,39 @@ export function NikInputPlayground({
           </Badge>
           <Badge variant="outline">Lahir: {parsed.birthDate}</Badge>
           <Badge variant="muted">{parsed.gender}</Badge>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export function NipInputPlayground({ initialValue = "199004212015031002" }: { initialValue?: string }) {
+  const [raw, setRaw] = React.useState(initialValue);
+  const parsed = React.useMemo(() => parseNip(raw), [raw]);
+
+  return (
+    <div className="space-y-2.5">
+      <div className="flex items-center justify-between gap-2">
+        <label htmlFor="ragam-nip-input" className="text-xs font-medium text-foreground">
+          NIP ASN (18 Digit Standar BKN)
+        </label>
+        <span className="font-mono text-[11px] text-muted-foreground">{parsed.raw.length}/18</span>
+      </div>
+      <Input
+        id="ragam-nip-input"
+        inputMode="numeric"
+        value={parsed.formatted}
+        onChange={(e) => setRaw(parseNip(e.target.value).raw)}
+        placeholder="19900421 201503 1 002"
+        className="font-mono tracking-wide"
+      />
+      {parsed.error && <p className="text-xs text-destructive">{parsed.error}</p>}
+      {parsed.valid && (
+        <div className="flex flex-wrap gap-1.5">
+          <Badge variant="secondary">TMT CPNS: {parsed.tmtCpns}</Badge>
+          <Badge variant="outline">Lahir: {parsed.birthDate}</Badge>
+          <Badge variant="muted">{parsed.gender}</Badge>
+          <Badge variant="muted">Est. BUP: {parsed.estimatedRetirementYear}</Badge>
         </div>
       )}
     </div>
@@ -188,7 +296,9 @@ export function WilayahSelectPlayground() {
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between">
-        <span className="text-xs font-medium text-foreground">Wilayah Administratif (Kemendagri)</span>
+        <span className="text-xs font-medium text-foreground">
+          Wilayah Administratif (38 Provinsi · Kemendagri)
+        </span>
         <span className="font-mono text-[11px] text-muted-foreground">{distCode}</span>
       </div>
       <div className="grid gap-2 sm:grid-cols-3">
@@ -263,6 +373,210 @@ export function PhoneIdPlayground({ initialValue = "081234567890" }: { initialVa
   );
 }
 
+const MONTH_NAMES_ID = [
+  "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+  "Juli", "Agustus", "September", "Oktober", "November", "Desember",
+];
+
+export function TanggalMerahCalendarPlayground({ initialMonth = 8 }: { initialMonth?: number }) {
+  const [month, setMonth] = React.useState(initialMonth); // 1..12 in 2026
+  const [selectedDay, setSelectedDay] = React.useState(17);
+
+  const firstDayJs = new Date(2026, month - 1, 1).getDay(); // 0=Sun..6=Sat
+  const startOffset = firstDayJs === 0 ? 6 : firstDayJs - 1; // Monday first
+  const daysInMonth = new Date(2026, month, 0).getDate();
+
+  const monthPrefix = `2026-${String(month).padStart(2, "0")}`;
+  const holidayMap = React.useMemo(
+    () =>
+      Object.fromEntries(
+        HARI_LIBUR_2026.filter((h) => h.date.startsWith(monthPrefix)).map((h) => [
+          parseInt(h.date.slice(8, 10), 10),
+          h,
+        ])
+      ),
+    [monthPrefix]
+  );
+
+  const selectedHoliday = holidayMap[selectedDay];
+
+  return (
+    <Card className="p-4">
+      <div className="mb-3 flex items-center justify-between">
+        <div className="flex items-center gap-2">
+          <Calendar className="h-4 w-4 text-primary-ink" />
+          <span className="font-display text-sm font-semibold text-foreground">
+            {MONTH_NAMES_ID[month - 1]} 2026
+          </span>
+        </div>
+        <div className="flex items-center gap-1">
+          <Button
+            size="icon"
+            variant="outline"
+            aria-label="Bulan sebelumnya"
+            onClick={() => {
+              setMonth((m) => (m === 1 ? 12 : m - 1));
+              setSelectedDay(1);
+            }}
+          >
+            <ChevronLeft className="h-3.5 w-3.5" />
+          </Button>
+          <Button
+            size="icon"
+            variant="outline"
+            aria-label="Bulan berikutnya"
+            onClick={() => {
+              setMonth((m) => (m === 12 ? 1 : m + 1));
+              setSelectedDay(1);
+            }}
+          >
+            <ChevronRight className="h-3.5 w-3.5" />
+          </Button>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-7 gap-1 text-center text-[10px] font-medium text-muted-foreground">
+        {["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"].map((d, i) => (
+          <span key={d} className={i === 6 ? "text-destructive" : ""}>
+            {d}
+          </span>
+        ))}
+      </div>
+
+      <div className="mt-1.5 grid grid-cols-7 gap-1">
+        {Array.from({ length: startOffset }).map((_, i) => (
+          <span key={`empty-${i}`} />
+        ))}
+        {Array.from({ length: daysInMonth }).map((_, idx) => {
+          const day = idx + 1;
+          const isSunday = (startOffset + idx) % 7 === 6;
+          const holiday = holidayMap[day];
+          const isSelected = selectedDay === day;
+
+          return (
+            <button
+              key={day}
+              type="button"
+              onClick={() => setSelectedDay(day)}
+              title={holiday?.name}
+              className={cn(
+                "relative flex h-8 cursor-pointer items-center justify-center rounded-md font-mono text-xs transition-colors",
+                isSelected
+                  ? "bg-primary font-bold text-primary-foreground"
+                  : holiday || isSunday
+                    ? "bg-destructive/10 font-semibold text-destructive hover:bg-destructive/20"
+                    : "text-foreground hover:bg-muted"
+              )}
+            >
+              {day}
+              {holiday && !isSelected && (
+                <span className="absolute bottom-0.5 h-1 w-1 rounded-full bg-destructive" />
+              )}
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="mt-3 rounded-lg border border-border bg-muted/40 px-3 py-2 text-xs">
+        {selectedHoliday ? (
+          <p className="font-medium text-destructive">
+            {selectedDay} {MONTH_NAMES_ID[month - 1]}: {selectedHoliday.name}
+          </p>
+        ) : (
+          <p className="text-muted-foreground">
+            {selectedDay} {MONTH_NAMES_ID[month - 1]} 2026 · Hari Kerja Efektif (08.00–16.00 WIB)
+          </p>
+        )}
+      </div>
+    </Card>
+  );
+}
+
+export function NomorSuratBuilderPlayground({ defaultUnit = "SETJEN" }: { defaultUnit?: string }) {
+  const [sifat, setSifat] = React.useState<"B" | "R" | "SR" | "T">("B");
+  const [urut, setUrut] = React.useState("042");
+  const [unit, setUnit] = React.useState(defaultUnit);
+  const [klas, setKlas] = React.useState("TI.02");
+  const [month, setMonth] = React.useState(12);
+  const [copied, setCopied] = React.useState(false);
+
+  const nomor = buildNomorSurat({ sifat, urut, unit, klasifikasi: klas, month, year: 2026 });
+
+  const copyNomor = () => {
+    navigator.clipboard?.writeText(nomor);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1500);
+  };
+
+  return (
+    <Card className="space-y-3 p-4">
+      <div className="flex items-center justify-between gap-2">
+        <span className="text-xs font-semibold text-foreground">
+          Generator Nomor Naskah Dinas (ANRI)
+        </span>
+        <Button size="sm" variant="outline" onClick={copyNomor}>
+          {copied ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
+          {copied ? "Disalin" : "Salin"}
+        </Button>
+      </div>
+      <div className="rounded-lg border border-border bg-muted/50 px-3 py-2.5 text-center font-mono text-sm font-bold tracking-wide text-foreground">
+        {nomor}
+      </div>
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+        <Select aria-label="Sifat" value={sifat} onChange={(e) => setSifat(e.target.value as "B" | "R" | "SR" | "T")}>
+          <option value="B">B (Biasa)</option>
+          <option value="T">T (Terbatas)</option>
+          <option value="R">R (Khusus)</option>
+          <option value="SR">SR (Sangat)</option>
+        </Select>
+        <Input aria-label="Nomor urut" value={urut} onChange={(e) => setUrut(e.target.value)} placeholder="042" className="font-mono" />
+        <Input aria-label="Kode unit" value={unit} onChange={(e) => setUnit(e.target.value)} placeholder="SETJEN" className="font-mono uppercase" />
+        <Input aria-label="Klasifikasi" value={klas} onChange={(e) => setKlas(e.target.value)} placeholder="TI.02" className="font-mono uppercase" />
+      </div>
+      <div className="flex items-center justify-between text-[11px] text-muted-foreground">
+        <span>Bulan ({MONTH_NAMES_ID[month - 1]})</span>
+        <input
+          type="range"
+          min={1}
+          max={12}
+          value={month}
+          onChange={(e) => setMonth(Number(e.target.value))}
+          className="w-32 accent-primary"
+        />
+      </div>
+    </Card>
+  );
+}
+
+export function AntreanTicketPlayground({ instansi }: { instansi: string }) {
+  const [seq, setSeq] = React.useState(42);
+  const code = `A-${String(seq).padStart(3, "0")}`;
+
+  return (
+    <Card className="overflow-hidden border-dashed">
+      <div className="h-1.5 w-full bg-primary" />
+      <div className="p-4 text-center">
+        <div className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
+          <Ticket className="h-3.5 w-3.5 text-primary-ink" />
+          Antrean Mal Pelayanan Publik
+        </div>
+        <p className="mt-1 font-mono text-4xl font-extrabold tracking-tight text-foreground">
+          {code}
+        </p>
+        <p className="mt-1 text-xs font-medium text-primary-ink">
+          Loket 3 · {instansi}
+        </p>
+        <p className="mt-1 text-[11px] text-muted-foreground">
+          Estimasi panggilan: 6 menit (2 pemohon di depan)
+        </p>
+        <Button size="sm" variant="outline" className="mt-3 w-full" onClick={() => setSeq((s) => s + 1)}>
+          Ambil Nomor Berikutnya
+        </Button>
+      </div>
+    </Card>
+  );
+}
+
 const QR_MATRIX = [
   1,1,1,1,1,1,1,0,1,0,1,1,1,1,1,1,1,
   1,0,0,0,0,0,1,0,0,1,1,0,0,0,0,0,1,
@@ -302,11 +616,11 @@ export function QrisCardPlayground({
 
   return (
     <Card className="overflow-hidden">
-      <div className="h-1 w-full bg-primary" />
+      <div className="h-1.5 w-full bg-primary" />
       <div className="p-4">
         <div className="flex items-start justify-between gap-2 border-b border-border pb-3">
           <div className="min-w-0">
-            <div className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-widest text-primary">
+            <div className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-widest text-primary-ink">
               <QrCode className="h-3.5 w-3.5" />
               QRIS Nasional
             </div>
@@ -323,7 +637,7 @@ export function QrisCardPlayground({
               ))}
             </div>
           </div>
-          <div className="min-w-0 flex-1 space-y-2">
+          <div className="w-full min-w-0 flex-1 space-y-2">
             <div>
               <p className="text-[11px] text-muted-foreground">Total Tagihan</p>
               <p className="font-mono text-lg font-bold tracking-tight text-foreground">
@@ -331,7 +645,7 @@ export function QrisCardPlayground({
               </p>
             </div>
             <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
-              <Clock className="h-3 w-3 text-primary" />
+              <Clock className="h-3 w-3 text-primary-ink" />
               Berlaku 14:59 WIB
             </div>
             <Button size="sm" variant="outline" className="w-full" onClick={handleCopy}>
@@ -356,11 +670,12 @@ export function KopSuratPlayground({
 }) {
   return (
     <div className="rounded-xl border border-border bg-card p-5 text-card-foreground">
-      <div className="flex flex-col items-center gap-3 border-b-[3px] border-double border-foreground/80 pb-4 text-center sm:flex-row sm:text-left">
+      <LogoPaletteBar theme={theme} height="h-1.5" />
+      <div className="mt-4 flex flex-col items-center gap-3 border-b-[3px] border-double border-foreground/80 pb-4 text-center sm:flex-row sm:text-left">
         <GeometricEmblem
           motif={theme.seed.motif}
-          primary={theme.hex.light.primary}
-          accent={theme.hex.light["ragam-accent-strip"]}
+          primary={theme.seed.primary}
+          accent={theme.seed.accent}
           acronym={theme.seed.acronym}
           emblemSrc={emblemSrc}
           size={48}
@@ -374,7 +689,7 @@ export function KopSuratPlayground({
           </h4>
           <p className="mt-0.5 text-[11px] text-muted-foreground">
             Laman Resmi: {theme.seed.portalUrl?.replace(/^https?:\/\//, "") ?? "indonesia.go.id"} ·
-            Standar Tata Naskah Dinas Elektronik (SRIKANDI)
+            Tata Naskah Dinas Elektronik (SRIKANDI)
           </p>
         </div>
         <Badge variant="outline" className="shrink-0 font-mono text-[10px]">
@@ -382,8 +697,8 @@ export function KopSuratPlayground({
         </Badge>
       </div>
       <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-muted-foreground">
-        <span className="font-mono">Nomor: 042/RGM/XII/2026</span>
-        <span className="inline-flex items-center gap-1 text-primary">
+        <span className="font-mono">Nomor: B-042/SETJEN/TI.02/XII/2026</span>
+        <span className="inline-flex items-center gap-1 font-medium text-primary-ink">
           <ShieldCheck className="h-3.5 w-3.5" />
           Tersertifikasi TTE BSrE
         </span>
@@ -398,7 +713,7 @@ export function StatusPermohonanPlayground() {
     { title: "Diterima", time: "09:12 WIB" },
     { title: "Verifikasi", time: "09:28 WIB" },
     { title: "TTE BSrE", time: "Proses" },
-    { title: "Selesai", time: "Estimasi 15m" },
+    { title: "Selesai", time: "Est. 15m" },
   ];
 
   return (
@@ -455,11 +770,11 @@ export function LayananCardPlayground({
   badge?: string;
 }) {
   return (
-    <Card className="flex flex-col justify-between p-4 transition-colors hover:border-primary/50">
+    <Card className="flex flex-col justify-between p-4 transition-colors hover:border-primary/60">
       <div>
         <div className="flex items-start justify-between gap-2">
           <Badge variant="secondary">{badge}</Badge>
-          <span className="font-mono text-[11px] font-semibold text-primary">{fee}</span>
+          <span className="font-mono text-[11px] font-semibold text-primary-ink">{fee}</span>
         </div>
         <h4 className="mt-2.5 font-display text-sm font-semibold text-foreground">{title}</h4>
         <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{description}</p>
@@ -469,7 +784,7 @@ export function LayananCardPlayground({
           <Clock className="h-3 w-3" />
           SLA: {sla}
         </span>
-        <span className="inline-flex items-center gap-1 font-medium text-primary">
+        <span className="inline-flex items-center gap-1 font-medium text-primary-ink">
           Ajukan <ExternalLink className="h-3 w-3" />
         </span>
       </div>
@@ -485,7 +800,7 @@ export function SpbeToolbarPlayground() {
     <div className="space-y-2.5 rounded-xl border border-border bg-muted/35 p-3.5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="inline-flex items-center gap-1.5 text-xs font-medium text-foreground">
-          <Sparkles className="h-3.5 w-3.5 text-primary" />
+          <Sparkles className="h-3.5 w-3.5 text-primary-ink" />
           Bilah Aksesibilitas SPBE
         </span>
         <div className="flex flex-wrap items-center gap-1.5">
@@ -512,7 +827,7 @@ export function SpbeToolbarPlayground() {
         className="text-xs leading-relaxed text-muted-foreground transition-all"
       >
         Layanan informasi publik wajib mudah dibaca seluruh warga negara.{" "}
-        <span className={cn("font-medium text-primary", underlineLinks && "underline underline-offset-4")}>
+        <span className={cn("font-medium text-primary-ink", underlineLinks && "underline underline-offset-4")}>
           Lihat standar aksesibilitas WCAG 2.1 AA
         </span>
         .

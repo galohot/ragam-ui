@@ -1,12 +1,16 @@
 import { describe, expect, it } from "vitest";
 import {
   ALL_THEMES,
+  HARI_LIBUR_2026,
   PROVINCE_CODES,
   REGISTRY_COMPONENTS,
   THEME_COUNTS,
+  WILAYAH_SAMPLE,
+  buildNomorSurat,
   formatPhoneId,
   formatRupiah,
   parseNik,
+  parseNip,
   parseNpwp,
   parseRupiah,
   searchThemes,
@@ -52,16 +56,46 @@ describe("@ragam-ui/registry themes", () => {
     expect(searchThemes("spbe").some((t) => t.seed.id === "spbe")).toBe(true);
   });
 
-  it("includes component source files and AI usage rules", () => {
-    expect(REGISTRY_COMPONENTS.length).toBeGreaterThanOrEqual(10);
+  it("includes 40 open-code components with source files and AI usage rules", () => {
+    expect(REGISTRY_COMPONENTS.length).toBe(40);
     for (const comp of REGISTRY_COMPONENTS) {
       expect(comp.files.length).toBeGreaterThan(0);
       expect(comp.aiRules.length).toBeGreaterThan(0);
     }
   });
+
+  it("uses empirically extracted official Wikimedia logo colors for Kemlu and K/L/P/D", () => {
+    const kemlu = ALL_THEMES.find((t) => t.seed.id === "kemenlu")!;
+    expect(kemlu.seed.primary.toLowerCase()).toBe("#febc01");
+    expect(kemlu.seed.accent.toLowerCase()).toBe("#4a64c5");
+    expect(kemlu.seed.logoSource?.file).toContain("Ministry_of_Foreign_Affairs");
+    expect(kemlu.seed.logoPalette?.length).toBeGreaterThanOrEqual(3);
+  });
 });
 
 describe("@ragam-ui/registry Indonesian domain utilities", () => {
+  it("parses 18-digit ASN NIP and builds Tata Naskah Dinas letter numbers", () => {
+    const nip = parseNip("199004212015031002");
+    expect(nip.valid).toBe(true);
+    expect(nip.birthDate).toBe("21-04-1990");
+    expect(nip.tmtCpns).toBe("03-2015");
+    expect(nip.gender).toBe("Laki-laki");
+    expect(nip.estimatedRetirementYear).toBe(2048);
+
+    expect(
+      buildNomorSurat({
+        sifat: "B",
+        urut: "042",
+        unit: "SETJEN",
+        klasifikasi: "TI.02",
+        month: 8,
+        year: 2026,
+      })
+    ).toBe("B-042/SETJEN/TI.02/VIII/2026");
+
+    expect(WILAYAH_SAMPLE.length).toBe(38);
+    expect(HARI_LIBUR_2026.some((h) => h.date === "2026-08-17")).toBe(true);
+  });
   it("parses male and female NIK with Dukcapil +40 day rule and province lookup", () => {
     const male = parseNik("3171062104950001");
     expect(male.valid).toBe(true);

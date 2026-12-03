@@ -4,6 +4,27 @@ import { KEMENTERIAN_THEMES } from "./kementerian.js";
 import { LEMBAGA_THEMES } from "./lembaga.js";
 import { PROVINSI_THEMES } from "./provinsi.js";
 import { ECOSYSTEM_THEMES } from "./ecosystem.js";
+import { EXTRACTED_OFFICIAL_PALETTES } from "./extracted-palettes.js";
+
+function hydrateOfficialPalette(seed: ThemeSeed): ThemeSeed {
+  const extracted = EXTRACTED_OFFICIAL_PALETTES[seed.id];
+  if (!extracted) {
+    return {
+      ...seed,
+      logoPalette: seed.logoPalette ?? [
+        { hex: seed.primary, pct: 68 },
+        { hex: seed.accent, pct: 32 },
+      ],
+    };
+  }
+  return {
+    ...seed,
+    primary: extracted.primary,
+    accent: extracted.accent,
+    logoPalette: extracted.logoPalette,
+    logoSource: extracted.logoSource,
+  };
+}
 
 export const ALL_THEME_SEEDS: ThemeSeed[] = [
   ...NATIONAL_THEMES,
@@ -11,7 +32,7 @@ export const ALL_THEME_SEEDS: ThemeSeed[] = [
   ...LEMBAGA_THEMES,
   ...PROVINSI_THEMES,
   ...ECOSYSTEM_THEMES,
-];
+].map(hydrateOfficialPalette);
 
 export const ALL_THEMES: CompiledTheme[] = ALL_THEME_SEEDS.map(compileTheme);
 
@@ -65,4 +86,5 @@ export {
   LEMBAGA_THEMES,
   PROVINSI_THEMES,
   ECOSYSTEM_THEMES,
+  EXTRACTED_OFFICIAL_PALETTES,
 };

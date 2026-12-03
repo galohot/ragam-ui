@@ -1,0 +1,1770 @@
+{
+  "kemendagri": {
+    "file": "Seal_of_the_Ministry_of_Internal_Affairs_of_the_Republic_of_Indonesia_(2020_version).svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seal_of_the_Ministry_of_Internal_Affairs_of_the_Republic_of_Indonesia_%282020_version%29.svg",
+    "primary": "#053969",
+    "accent": "#f9b10d",
+    "palette": [
+      {
+        "hex": "#053969",
+        "pct": 50.3
+      },
+      {
+        "hex": "#f9b10d",
+        "pct": 17.5
+      },
+      {
+        "hex": "#a7892b",
+        "pct": 5.3
+      },
+      {
+        "hex": "#1c6c2b",
+        "pct": 5.2
+      },
+      {
+        "hex": "#ff0000",
+        "pct": 5.1
+      }
+    ]
+  },
+  "kemenkeu": {
+    "file": "Seal_of_the_Ministry_of_Finance_of_the_Republic_of_Indonesia.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seal_of_the_Ministry_of_Finance_of_the_Republic_of_Indonesia.svg",
+    "primary": "#275ab2",
+    "accent": "#fcb40a",
+    "palette": [
+      {
+        "hex": "#275ab2",
+        "pct": 46.8
+      },
+      {
+        "hex": "#fcb40a",
+        "pct": 22.9
+      },
+      {
+        "hex": "#a87a13",
+        "pct": 3.7
+      }
+    ]
+  },
+  "kemenkes": {
+    "file": "Logo_Kementerian_Kesehatan_Republik_Indonesia_(2024_rev).svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Logo_Kementerian_Kesehatan_Republik_Indonesia_%282024_rev%29.svg",
+    "primary": "#09b9a4",
+    "accent": "#cedc27",
+    "palette": [
+      {
+        "hex": "#09b9a4",
+        "pct": 69.3
+      },
+      {
+        "hex": "#cedc27",
+        "pct": 30.7
+      }
+    ]
+  },
+  "kemendikdasmen": {
+    "file": "Logo_of_Ministry_of_Education_and_Culture_of_Republic_of_Indonesia.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Logo_of_Ministry_of_Education_and_Culture_of_Republic_of_Indonesia.svg",
+    "primary": "#297bbf",
+    "accent": "#030406",
+    "palette": [
+      {
+        "hex": "#297bbf",
+        "pct": 73.6
+      },
+      {
+        "hex": "#030406",
+        "pct": 6.3
+      },
+      {
+        "hex": "#133858",
+        "pct": 2.4
+      }
+    ]
+  },
+  "kemdiktisaintek": {
+    "file": "Logo_of_Ministry_of_Education_and_Culture_of_Republic_of_Indonesia.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Logo_of_Ministry_of_Education_and_Culture_of_Republic_of_Indonesia.svg",
+    "primary": "#297bbf",
+    "accent": "#030406",
+    "palette": [
+      {
+        "hex": "#297bbf",
+        "pct": 73.6
+      },
+      {
+        "hex": "#030406",
+        "pct": 6.3
+      },
+      {
+        "hex": "#133858",
+        "pct": 2.4
+      }
+    ]
+  },
+  "kemenkomdigi": {
+    "file": "Logo_Kementerian_Komunikasi_dan_Digital_Republik_Indonesia_(2024).svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Logo_Kementerian_Komunikasi_dan_Digital_Republik_Indonesia_%282024%29.svg",
+    "primary": "#006db0",
+    "accent": "#edbc1b",
+    "palette": [
+      {
+        "hex": "#006db0",
+        "pct": 57.9
+      },
+      {
+        "hex": "#edbc1b",
+        "pct": 3.4
+      },
+      {
+        "hex": "#8f181b",
+        "pct": 3.3
+      }
+    ]
+  },
+  "kemenkum": {
+    "file": "Logo_of_the_Ministry_of_Law_and_Human_Rights_of_the_Republic_of_Indonesia.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Logo_of_the_Ministry_of_Law_and_Human_Rights_of_the_Republic_of_Indonesia.svg",
+    "primary": "#1f1f57",
+    "accent": "#fdef0c",
+    "palette": [
+      {
+        "hex": "#1f1f57",
+        "pct": 74.8
+      },
+      {
+        "hex": "#fdef0c",
+        "pct": 18.6
+      }
+    ]
+  },
+  "kemenimipas": {
+    "file": "Logo_Kementrian_Imigrasi_dan_Pemasyarakatan_(2024).png",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Logo_Kementrian_Imigrasi_dan_Pemasyarakatan_%282024%29.png",
+    "primary": "#06213e",
+    "accent": "#f8c262",
+    "palette": [
+      {
+        "hex": "#06213e",
+        "pct": 58.5
+      },
+      {
+        "hex": "#f8c262",
+        "pct": 16.4
+      },
+      {
+        "hex": "#887851",
+        "pct": 5.6
+      }
+    ]
+  },
+  "kemenhub": {
+    "file": "Logo_of_the_Ministry_of_Transportation_of_the_Republic_of_Indonesia.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Logo_of_the_Ministry_of_Transportation_of_the_Republic_of_Indonesia.svg",
+    "primary": "#301d6e",
+    "accent": "#ffc512",
+    "palette": [
+      {
+        "hex": "#301d6e",
+        "pct": 64.2
+      },
+      {
+        "hex": "#ffc512",
+        "pct": 28.6
+      },
+      {
+        "hex": "#5e4358",
+        "pct": 2.1
+      }
+    ]
+  },
+  "kemenlu": {
+    "file": "Seal_of_the_Ministry_of_Foreign_Affairs_of_the_Republic_of_Indonesia_(2023_rev).svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seal_of_the_Ministry_of_Foreign_Affairs_of_the_Republic_of_Indonesia_%282023_rev%29.svg",
+    "primary": "#febc01",
+    "accent": "#4a64c5",
+    "palette": [
+      {
+        "hex": "#febc01",
+        "pct": 41.4
+      },
+      {
+        "hex": "#4a64c5",
+        "pct": 33.4
+      },
+      {
+        "hex": "#006e27",
+        "pct": 5.9
+      },
+      {
+        "hex": "#098a02",
+        "pct": 2.9
+      }
+    ]
+  },
+  "kemenhan": {
+    "file": "Seal_of_the_Ministry_of_Defense_of_the_Republic_of_Indonesia_(2022).svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seal_of_the_Ministry_of_Defense_of_the_Republic_of_Indonesia_%282022%29.svg",
+    "primary": "#5b0100",
+    "accent": "#967533",
+    "palette": [
+      {
+        "hex": "#5b0100",
+        "pct": 51.1
+      },
+      {
+        "hex": "#967533",
+        "pct": 29.3
+      },
+      {
+        "hex": "#472808",
+        "pct": 3.7
+      }
+    ]
+  },
+  "kementan": {
+    "file": "Logo_Kementerian_Pertanian_Republik_Indonesia.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Logo_Kementerian_Pertanian_Republik_Indonesia.svg",
+    "primary": "#ffe000",
+    "accent": "#d40100",
+    "palette": [
+      {
+        "hex": "#ffe000",
+        "pct": 75.1
+      },
+      {
+        "hex": "#d40100",
+        "pct": 9.8
+      },
+      {
+        "hex": "#02a600",
+        "pct": 4.6
+      }
+    ]
+  },
+  "kemenperin": {
+    "file": "Logo_of_the_Ministry_of_Industries_of_the_Republic_of_Indonesia.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Logo_of_the_Ministry_of_Industries_of_the_Republic_of_Indonesia.svg",
+    "primary": "#09589e",
+    "accent": "#ee3d37",
+    "palette": [
+      {
+        "hex": "#09589e",
+        "pct": 41.3
+      },
+      {
+        "hex": "#ee3d37",
+        "pct": 25.1
+      },
+      {
+        "hex": "#7bc143",
+        "pct": 21.6
+      }
+    ]
+  },
+  "kemendag": {
+    "file": "Logo_Kementerian_Perdagangan_Republik_Indonesia_(2021).svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Logo_Kementerian_Perdagangan_Republik_Indonesia_%282021%29.svg",
+    "primary": "#256b8a",
+    "accent": "#12172a",
+    "palette": [
+      {
+        "hex": "#256b8a",
+        "pct": 44.7
+      },
+      {
+        "hex": "#12172a",
+        "pct": 35.9
+      },
+      {
+        "hex": "#368a6b",
+        "pct": 6.9
+      }
+    ]
+  },
+  "kemenpar": {
+    "file": "Lambang_Kementerian_Pariwisata_Republik_Indonesia_(2024).svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lambang_Kementerian_Pariwisata_Republik_Indonesia_%282024%29.svg",
+    "primary": "#0e213c",
+    "accent": "#edc371",
+    "palette": [
+      {
+        "hex": "#0e213c",
+        "pct": 52.3
+      },
+      {
+        "hex": "#edc371",
+        "pct": 27.1
+      },
+      {
+        "hex": "#998459",
+        "pct": 2.4
+      }
+    ]
+  },
+  "kemenekraf": {
+    "file": "Logo_Kementerian_Ekonomi_Kreatif_-_Badan_Ekonomi_Kreatif_(2024)_\u2013_flat.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Logo_Kementerian_Ekonomi_Kreatif_-_Badan_Ekonomi_Kreatif_%282024%29_%E2%80%93_flat.svg",
+    "primary": "#6fb6e2",
+    "accent": "#6fb6e2",
+    "palette": [
+      {
+        "hex": "#6fb6e2",
+        "pct": 36.8
+      }
+    ]
+  },
+  "kemenaker": {
+    "file": "Logo_of_the_Ministry_of_Manpower_of_the_Republic_of_Indonesia.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Logo_of_the_Ministry_of_Manpower_of_the_Republic_of_Indonesia.svg",
+    "primary": "#2c4c63",
+    "accent": "#2c4c63",
+    "palette": [
+      {
+        "hex": "#2c4c63",
+        "pct": 99.8
+      }
+    ]
+  },
+  "kemensos": {
+    "file": "Logo_of_the_Ministry_of_Social_Affairs_of_the_Republic_of_Indonesia.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Logo_of_the_Ministry_of_Social_Affairs_of_the_Republic_of_Indonesia.svg",
+    "primary": "#f9c401",
+    "accent": "#009a34",
+    "palette": [
+      {
+        "hex": "#f9c401",
+        "pct": 48.7
+      },
+      {
+        "hex": "#009a34",
+        "pct": 38.9
+      },
+      {
+        "hex": "#284a88",
+        "pct": 12.3
+      }
+    ]
+  },
+  "kemenag": {
+    "file": "Seal_of_the_Ministry_of_Religious_Affairs_of_the_Republic_of_Indonesia.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seal_of_the_Ministry_of_Religious_Affairs_of_the_Republic_of_Indonesia.svg",
+    "primary": "#006316",
+    "accent": "#f8da14",
+    "palette": [
+      {
+        "hex": "#006316",
+        "pct": 55.5
+      },
+      {
+        "hex": "#f8da14",
+        "pct": 20.3
+      }
+    ]
+  },
+  "kemenpu": {
+    "file": "Logo_Kementerian_Pekerjaan_Umum_Republik_Indonesia.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Logo_Kementerian_Pekerjaan_Umum_Republik_Indonesia.svg",
+    "primary": "#fcb717",
+    "accent": "#223468",
+    "palette": [
+      {
+        "hex": "#fcb717",
+        "pct": 68.8
+      },
+      {
+        "hex": "#223468",
+        "pct": 28.8
+      }
+    ]
+  },
+  "kemenlh": {
+    "file": "Logo_Kementerian_Lingkungan_Hidup_-_Badan_Pengendalian_Lingkungan_Hidup_(2024).png",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Logo_Kementerian_Lingkungan_Hidup_-_Badan_Pengendalian_Lingkungan_Hidup_%282024%29.png",
+    "primary": "#005952",
+    "accent": "#147def",
+    "palette": [
+      {
+        "hex": "#005952",
+        "pct": 67.5
+      },
+      {
+        "hex": "#147def",
+        "pct": 25.4
+      },
+      {
+        "hex": "#fa7a10",
+        "pct": 7.1
+      }
+    ]
+  },
+  "kemenhut": {
+    "file": "Logo_Kementerian_Kehutanan.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Logo_Kementerian_Kehutanan.svg",
+    "primary": "#009a33",
+    "accent": "#9c7a00",
+    "palette": [
+      {
+        "hex": "#009a33",
+        "pct": 63.2
+      },
+      {
+        "hex": "#9c7a00",
+        "pct": 36.7
+      }
+    ]
+  },
+  "kemenesdm": {
+    "file": "Logo_Kementerian_Energi_dan_Sumber_Daya_Mineral_Republik_Indonesia_(2025).svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Logo_Kementerian_Energi_dan_Sumber_Daya_Mineral_Republik_Indonesia_%282025%29.svg",
+    "primary": "#fef500",
+    "accent": "#070600",
+    "palette": [
+      {
+        "hex": "#fef500",
+        "pct": 80.4
+      },
+      {
+        "hex": "#070600",
+        "pct": 10.9
+      },
+      {
+        "hex": "#aba400",
+        "pct": 5.3
+      }
+    ]
+  },
+  "bappenas": {
+    "file": "Logo_Kementerian_PPN-Bappenas_(2023).png",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Logo_Kementerian_PPN-Bappenas_%282023%29.png",
+    "primary": "#33cd33",
+    "accent": "#cd9a33",
+    "palette": [
+      {
+        "hex": "#33cd33",
+        "pct": 32.4
+      },
+      {
+        "hex": "#cd9a33",
+        "pct": 23.8
+      },
+      {
+        "hex": "#00ccff",
+        "pct": 22.9
+      },
+      {
+        "hex": "#34679b",
+        "pct": 14.8
+      }
+    ]
+  },
+  "kemenpanrb": {
+    "file": "Logo_Ministry_of_Administrative_and_Bureaucratic_Reform_of_The_Republic_of_Indonesia_(2021).svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Logo_Ministry_of_Administrative_and_Bureaucratic_Reform_of_The_Republic_of_Indonesia_%282021%29.svg",
+    "primary": "#987902",
+    "accent": "#b42a2c",
+    "palette": [
+      {
+        "hex": "#987902",
+        "pct": 37.0
+      },
+      {
+        "hex": "#b42a2c",
+        "pct": 29.7
+      },
+      {
+        "hex": "#e7b804",
+        "pct": 6.5
+      }
+    ]
+  },
+  "kemenbumn": {
+    "file": "Kementerian_BUMN_(logo_only).png",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kementerian_BUMN_%28logo_only%29.png",
+    "primary": "#1c2954",
+    "accent": "#25a0ab",
+    "palette": [
+      {
+        "hex": "#1c2954",
+        "pct": 61.4
+      },
+      {
+        "hex": "#25a0ab",
+        "pct": 38.6
+      }
+    ]
+  },
+  "kemenpora": {
+    "file": "Logo_Kementerian_Pemuda_dan_Olahraga_RI_(2025).png",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Logo_Kementerian_Pemuda_dan_Olahraga_RI_%282025%29.png",
+    "primary": "#1a1b5b",
+    "accent": "#f10100",
+    "palette": [
+      {
+        "hex": "#1a1b5b",
+        "pct": 26.2
+      },
+      {
+        "hex": "#8786a7",
+        "pct": 8.8
+      },
+      {
+        "hex": "#f10100",
+        "pct": 7.5
+      },
+      {
+        "hex": "#fead01",
+        "pct": 6.9
+      },
+      {
+        "hex": "#a90151",
+        "pct": 3.4
+      }
+    ]
+  },
+  "kemenkkp": {
+    "file": "Emblem_of_Indonesia_and_Logo_of_the_Ministry_of_Maritime_Affairs_and_Fisheries_of_the_Republic_of_Indonesia_(Indonesian_version_2021).svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Emblem_of_Indonesia_and_Logo_of_the_Ministry_of_Maritime_Affairs_and_Fisheries_of_the_Republic_of_Indonesia_%28Indonesian_version_2021%29.svg",
+    "primary": "#00a3ea",
+    "accent": "#2f318b",
+    "palette": [
+      {
+        "hex": "#00a3ea",
+        "pct": 37.4
+      },
+      {
+        "hex": "#2f318b",
+        "pct": 28.7
+      },
+      {
+        "hex": "#dab658",
+        "pct": 15.4
+      },
+      {
+        "hex": "#acce22",
+        "pct": 3.6
+      }
+    ]
+  },
+  "kemenatr": {
+    "file": "The_Agrarian_Affairs_and_Spatial_Planning_(Indonesia).svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Agrarian_Affairs_and_Spatial_Planning_%28Indonesia%29.svg",
+    "primary": "#0e4069",
+    "accent": "#fec42e",
+    "palette": [
+      {
+        "hex": "#0e4069",
+        "pct": 43.2
+      },
+      {
+        "hex": "#fec42e",
+        "pct": 36.9
+      },
+      {
+        "hex": "#8ec643",
+        "pct": 3.6
+      },
+      {
+        "hex": "#1b91ce",
+        "pct": 2.1
+      }
+    ]
+  },
+  "kemendes": {
+    "file": "Logo_Kementerian_Desa_dan_Pembangunan_Daerah_Tertinggal_Republik_Indonesia_(2024).svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Logo_Kementerian_Desa_dan_Pembangunan_Daerah_Tertinggal_Republik_Indonesia_%282024%29.svg",
+    "primary": "#158f46",
+    "accent": "#283c83",
+    "palette": [
+      {
+        "hex": "#158f46",
+        "pct": 22.6
+      },
+      {
+        "hex": "#283c83",
+        "pct": 12.2
+      },
+      {
+        "hex": "#db282b",
+        "pct": 11.9
+      }
+    ]
+  },
+  "bps": {
+    "file": "Lambang_Badan_Pusat_Statistik_(BPS)_Indonesia.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lambang_Badan_Pusat_Statistik_%28BPS%29_Indonesia.svg",
+    "primary": "#0093dd",
+    "accent": "#eb891b",
+    "palette": [
+      {
+        "hex": "#0093dd",
+        "pct": 36.5
+      },
+      {
+        "hex": "#eb891b",
+        "pct": 34.7
+      },
+      {
+        "hex": "#68b92e",
+        "pct": 28.0
+      }
+    ]
+  },
+  "bkn": {
+    "file": "Badan_Kepegawaian_Negara_logo.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Badan_Kepegawaian_Negara_logo.svg",
+    "primary": "#269dd8",
+    "accent": "#de135e",
+    "palette": [
+      {
+        "hex": "#269dd8",
+        "pct": 36.7
+      },
+      {
+        "hex": "#de135e",
+        "pct": 27.3
+      }
+    ]
+  },
+  "bmkg": {
+    "file": "Logo_BMKG_(2010).png",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Logo_BMKG_%282010%29.png",
+    "primary": "#019701",
+    "accent": "#0133cb",
+    "palette": [
+      {
+        "hex": "#019701",
+        "pct": 49.5
+      },
+      {
+        "hex": "#0133cb",
+        "pct": 31.1
+      }
+    ]
+  },
+  "brin": {
+    "file": "Main_Logo_of_National_Research_and_Innovation_Agency_of_Indonesia.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Main_Logo_of_National_Research_and_Innovation_Agency_of_Indonesia.svg",
+    "primary": "#eb2425",
+    "accent": "#eb2425",
+    "palette": [
+      {
+        "hex": "#eb2425",
+        "pct": 76.1
+      }
+    ]
+  },
+  "bpom": {
+    "file": "BADAN_POM.png",
+    "sourceUrl": "https://id.wikipedia.org/wiki/File:BADAN_POM.png",
+    "primary": "#004282",
+    "accent": "#01a652",
+    "palette": [
+      {
+        "hex": "#004282",
+        "pct": 67.3
+      },
+      {
+        "hex": "#01a652",
+        "pct": 19.5
+      }
+    ]
+  },
+  "bnpb": {
+    "file": "Logo_BNPB.png",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Logo_BNPB.png",
+    "primary": "#00499d",
+    "accent": "#ef8200",
+    "palette": [
+      {
+        "hex": "#00499d",
+        "pct": 34.6
+      },
+      {
+        "hex": "#ef8200",
+        "pct": 30.2
+      },
+      {
+        "hex": "#e50213",
+        "pct": 19.0
+      }
+    ]
+  },
+  "kpk": {
+    "file": "KPK_Logo.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:KPK_Logo.svg",
+    "primary": "#d71920",
+    "accent": "#dab557",
+    "palette": [
+      {
+        "hex": "#d71920",
+        "pct": 53.7
+      },
+      {
+        "hex": "#dab557",
+        "pct": 19.2
+      }
+    ]
+  },
+  "ojk": {
+    "file": "OJK_Logo.png",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:OJK_Logo.png",
+    "primary": "#e93337",
+    "accent": "#752f30",
+    "palette": [
+      {
+        "hex": "#e93337",
+        "pct": 38.1
+      },
+      {
+        "hex": "#752f30",
+        "pct": 20.2
+      }
+    ]
+  },
+  "bi": {
+    "file": "BI_Logo.png",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:BI_Logo.png",
+    "primary": "#005596",
+    "accent": "#b6cee1",
+    "palette": [
+      {
+        "hex": "#005596",
+        "pct": 92.8
+      },
+      {
+        "hex": "#b6cee1",
+        "pct": 3.7
+      }
+    ]
+  },
+  "kpu": {
+    "file": "KPU_Logo.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:KPU_Logo.svg",
+    "primary": "#da251d",
+    "accent": "#dab557",
+    "palette": [
+      {
+        "hex": "#da251d",
+        "pct": 38.3
+      },
+      {
+        "hex": "#dab557",
+        "pct": 24.5
+      }
+    ]
+  },
+  "anri": {
+    "file": "Logo_ANRI.png",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Logo_ANRI.png",
+    "primary": "#a1daf7",
+    "accent": "#a1daf7",
+    "palette": [
+      {
+        "hex": "#a1daf7",
+        "pct": 58.9
+      }
+    ]
+  },
+  "bssn": {
+    "file": "Seal_of_the_National_Cyber_and_Crypto_Agency_of_the_Republic_Indonesia_(2020_Indonesian_version).png",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seal_of_the_National_Cyber_and_Crypto_Agency_of_the_Republic_Indonesia_%282020_Indonesian_version%29.png",
+    "primary": "#083455",
+    "accent": "#fcc51d",
+    "palette": [
+      {
+        "hex": "#083455",
+        "pct": 60.3
+      },
+      {
+        "hex": "#fcc51d",
+        "pct": 13.1
+      },
+      {
+        "hex": "#987717",
+        "pct": 4.6
+      },
+      {
+        "hex": "#348ab6",
+        "pct": 4.6
+      },
+      {
+        "hex": "#364b45",
+        "pct": 1.7
+      }
+    ]
+  },
+  "bpjs-kesehatan": {
+    "file": "BPJS_Kesehatan_logo.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:BPJS_Kesehatan_logo.svg",
+    "primary": "#009e3c",
+    "accent": "#2b3179",
+    "palette": [
+      {
+        "hex": "#009e3c",
+        "pct": 56.5
+      },
+      {
+        "hex": "#2b3179",
+        "pct": 41.8
+      }
+    ]
+  },
+  "lkpp": {
+    "file": "Lambang_LKPP.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lambang_LKPP.svg",
+    "primary": "#967a4a",
+    "accent": "#ed2328",
+    "palette": [
+      {
+        "hex": "#967a4a",
+        "pct": 43.0
+      },
+      {
+        "hex": "#ed2328",
+        "pct": 30.3
+      },
+      {
+        "hex": "#473a23",
+        "pct": 1.6
+      }
+    ]
+  },
+  "prov-aceh": {
+    "file": "Coat_of_arms_of_Aceh.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Aceh.svg",
+    "primary": "#008d3b",
+    "accent": "#fedb01",
+    "palette": [
+      {
+        "hex": "#008d3b",
+        "pct": 43.2
+      },
+      {
+        "hex": "#fedb01",
+        "pct": 26.0
+      }
+    ]
+  },
+  "prov-sumut": {
+    "file": "Coat_of_arms_of_North_Sumatra.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_North_Sumatra.svg",
+    "primary": "#009d54",
+    "accent": "#ffc517",
+    "palette": [
+      {
+        "hex": "#009d54",
+        "pct": 21.0
+      },
+      {
+        "hex": "#ffc517",
+        "pct": 12.9
+      },
+      {
+        "hex": "#75bee9",
+        "pct": 12.6
+      },
+      {
+        "hex": "#d9161d",
+        "pct": 7.6
+      },
+      {
+        "hex": "#a88203",
+        "pct": 4.0
+      }
+    ]
+  },
+  "prov-sumbar": {
+    "file": "Coat_of_arms_West_Sumatera.png",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_West_Sumatera.png",
+    "primary": "#449a50",
+    "accent": "#fa1427",
+    "palette": [
+      {
+        "hex": "#449a50",
+        "pct": 53.2
+      },
+      {
+        "hex": "#fa1427",
+        "pct": 12.9
+      },
+      {
+        "hex": "#f5f604",
+        "pct": 6.2
+      },
+      {
+        "hex": "#040603",
+        "pct": 1.5
+      }
+    ]
+  },
+  "prov-riau": {
+    "file": "Coat_of_arms_of_Riau.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Riau.svg",
+    "primary": "#00ab4e",
+    "accent": "#d7a916",
+    "palette": [
+      {
+        "hex": "#00ab4e",
+        "pct": 57.2
+      },
+      {
+        "hex": "#d7a916",
+        "pct": 14.9
+      },
+      {
+        "hex": "#486b1c",
+        "pct": 5.6
+      },
+      {
+        "hex": "#887913",
+        "pct": 2.0
+      }
+    ]
+  },
+  "prov-jambi": {
+    "file": "Logo_Resmi_Provinsi_Jambi.png",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Logo_Resmi_Provinsi_Jambi.png",
+    "primary": "#fef602",
+    "accent": "#007cc4",
+    "palette": [
+      {
+        "hex": "#fef602",
+        "pct": 42.9
+      },
+      {
+        "hex": "#007cc4",
+        "pct": 17.8
+      },
+      {
+        "hex": "#68671c",
+        "pct": 6.1
+      },
+      {
+        "hex": "#da251c",
+        "pct": 5.5
+      }
+    ]
+  },
+  "prov-sumsel": {
+    "file": "Coat_of_arms_of_South_Sumatra.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_South_Sumatra.svg",
+    "primary": "#50b848",
+    "accent": "#eac41e",
+    "palette": [
+      {
+        "hex": "#50b848",
+        "pct": 50.1
+      },
+      {
+        "hex": "#eac41e",
+        "pct": 17.4
+      },
+      {
+        "hex": "#f7a5a5",
+        "pct": 10.0
+      },
+      {
+        "hex": "#5ba8dd",
+        "pct": 3.4
+      }
+    ]
+  },
+  "prov-bengkulu": {
+    "file": "Coat_of_arms_of_Bengkulu.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Bengkulu.svg",
+    "primary": "#fbcc00",
+    "accent": "#018b46",
+    "palette": [
+      {
+        "hex": "#fbcc00",
+        "pct": 31.7
+      },
+      {
+        "hex": "#018b46",
+        "pct": 26.7
+      },
+      {
+        "hex": "#00688d",
+        "pct": 7.1
+      },
+      {
+        "hex": "#5a9526",
+        "pct": 2.4
+      }
+    ]
+  },
+  "prov-lampung": {
+    "file": "Coat_of_arms_of_Lampung.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Lampung.svg",
+    "primary": "#f5c307",
+    "accent": "#09a245",
+    "palette": [
+      {
+        "hex": "#f5c307",
+        "pct": 23.4
+      },
+      {
+        "hex": "#09a245",
+        "pct": 17.6
+      },
+      {
+        "hex": "#1b9ad7",
+        "pct": 16.5
+      },
+      {
+        "hex": "#c5151b",
+        "pct": 14.0
+      }
+    ]
+  },
+  "prov-babel": {
+    "file": "Coat_of_arms_of_Bangka_Belitung_Islands.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Bangka_Belitung_Islands.svg",
+    "primary": "#034ea2",
+    "accent": "#a4dbdc",
+    "palette": [
+      {
+        "hex": "#034ea2",
+        "pct": 69.4
+      },
+      {
+        "hex": "#a4dbdc",
+        "pct": 8.5
+      }
+    ]
+  },
+  "prov-kepri": {
+    "file": "Coat_of_arms_of_Riau_Islands.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Riau_Islands.svg",
+    "primary": "#03428b",
+    "accent": "#74bc29",
+    "palette": [
+      {
+        "hex": "#03428b",
+        "pct": 34.5
+      },
+      {
+        "hex": "#74bc29",
+        "pct": 15.5
+      },
+      {
+        "hex": "#fff602",
+        "pct": 7.1
+      },
+      {
+        "hex": "#050802",
+        "pct": 5.0
+      }
+    ]
+  },
+  "prov-jakarta": {
+    "file": "Coat_of_arms_of_Jakarta.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Jakarta.svg",
+    "primary": "#024ea3",
+    "accent": "#fedc00",
+    "palette": [
+      {
+        "hex": "#024ea3",
+        "pct": 42.4
+      },
+      {
+        "hex": "#fedc00",
+        "pct": 31.0
+      },
+      {
+        "hex": "#0ba846",
+        "pct": 4.9
+      }
+    ]
+  },
+  "prov-jabar": {
+    "file": "Coat_of_arms_of_West_Java.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_West_Java.svg",
+    "primary": "#009b4c",
+    "accent": "#fff400",
+    "palette": [
+      {
+        "hex": "#009b4c",
+        "pct": 36.5
+      },
+      {
+        "hex": "#fff400",
+        "pct": 26.2
+      },
+      {
+        "hex": "#00a3ea",
+        "pct": 6.9
+      },
+      {
+        "hex": "#3a3416",
+        "pct": 6.1
+      },
+      {
+        "hex": "#b7aa07",
+        "pct": 3.2
+      }
+    ]
+  },
+  "prov-jateng": {
+    "file": "Coat_of_arms_of_Central_Java.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Central_Java.svg",
+    "primary": "#ffd731",
+    "accent": "#00a75d",
+    "palette": [
+      {
+        "hex": "#ffd731",
+        "pct": 21.6
+      },
+      {
+        "hex": "#00a75d",
+        "pct": 17.1
+      },
+      {
+        "hex": "#d3081e",
+        "pct": 11.2
+      },
+      {
+        "hex": "#3a87c8",
+        "pct": 4.8
+      }
+    ]
+  },
+  "prov-diy": {
+    "file": "Coat_of_arms_of_Yogyakarta.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Yogyakarta.svg",
+    "primary": "#eb2727",
+    "accent": "#ffe500",
+    "palette": [
+      {
+        "hex": "#eb2727",
+        "pct": 21.3
+      },
+      {
+        "hex": "#ffe500",
+        "pct": 19.4
+      },
+      {
+        "hex": "#b59b2a",
+        "pct": 8.6
+      },
+      {
+        "hex": "#080701",
+        "pct": 5.0
+      },
+      {
+        "hex": "#675919",
+        "pct": 3.0
+      }
+    ]
+  },
+  "prov-jatim": {
+    "file": "Coat_of_arms_of_East_Java.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_East_Java.svg",
+    "primary": "#00b5ef",
+    "accent": "#454239",
+    "palette": [
+      {
+        "hex": "#00b5ef",
+        "pct": 34.0
+      },
+      {
+        "hex": "#454239",
+        "pct": 12.4
+      },
+      {
+        "hex": "#fef900",
+        "pct": 8.7
+      },
+      {
+        "hex": "#02a700",
+        "pct": 5.5
+      }
+    ]
+  },
+  "prov-banten": {
+    "file": "Coat_of_arms_of_Banten.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Banten.svg",
+    "primary": "#049558",
+    "accent": "#fff300",
+    "palette": [
+      {
+        "hex": "#049558",
+        "pct": 32.4
+      },
+      {
+        "hex": "#fff300",
+        "pct": 26.2
+      },
+      {
+        "hex": "#292b88",
+        "pct": 2.8
+      }
+    ]
+  },
+  "prov-bali": {
+    "file": "Official_seal_of_the_Province_of_Bali.png",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Official_seal_of_the_Province_of_Bali.png",
+    "primary": "#0153a8",
+    "accent": "#f4c201",
+    "palette": [
+      {
+        "hex": "#0153a8",
+        "pct": 51.3
+      },
+      {
+        "hex": "#f4c201",
+        "pct": 22.6
+      },
+      {
+        "hex": "#788a58",
+        "pct": 3.4
+      },
+      {
+        "hex": "#03b347",
+        "pct": 1.7
+      },
+      {
+        "hex": "#a49d38",
+        "pct": 1.5
+      }
+    ]
+  },
+  "prov-ntb": {
+    "file": "Coat_of_arms_of_West_Nusa_Tenggara.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_West_Nusa_Tenggara.svg",
+    "primary": "#21409a",
+    "accent": "#0db14b",
+    "palette": [
+      {
+        "hex": "#21409a",
+        "pct": 54.0
+      },
+      {
+        "hex": "#0db14b",
+        "pct": 9.4
+      },
+      {
+        "hex": "#6ccff6",
+        "pct": 3.8
+      },
+      {
+        "hex": "#eac41e",
+        "pct": 2.2
+      }
+    ]
+  },
+  "prov-ntt": {
+    "file": "Coat_of_Arms_of_East_Nusa_Tenggara_NEW.png",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coat_of_Arms_of_East_Nusa_Tenggara_NEW.png",
+    "primary": "#e72129",
+    "accent": "#fff100",
+    "palette": [
+      {
+        "hex": "#e72129",
+        "pct": 28.1
+      },
+      {
+        "hex": "#fff100",
+        "pct": 24.1
+      },
+      {
+        "hex": "#faa749",
+        "pct": 3.4
+      },
+      {
+        "hex": "#96880a",
+        "pct": 3.2
+      }
+    ]
+  },
+  "prov-kalbar": {
+    "file": "Coat_of_arms_of_West_Kalimantan.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_West_Kalimantan.svg",
+    "primary": "#6bb56b",
+    "accent": "#00a94c",
+    "palette": [
+      {
+        "hex": "#6bb56b",
+        "pct": 61.8
+      },
+      {
+        "hex": "#00a94c",
+        "pct": 1.8
+      }
+    ]
+  },
+  "prov-kalteng": {
+    "file": "Coat_of_arms_of_Central_Kalimantan.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Central_Kalimantan.svg",
+    "primary": "#d30202",
+    "accent": "#58ba47",
+    "palette": [
+      {
+        "hex": "#d30202",
+        "pct": 28.4
+      },
+      {
+        "hex": "#58ba47",
+        "pct": 23.6
+      },
+      {
+        "hex": "#ffe300",
+        "pct": 3.8
+      },
+      {
+        "hex": "#3d6c39",
+        "pct": 1.9
+      },
+      {
+        "hex": "#060404",
+        "pct": 1.8
+      }
+    ]
+  },
+  "prov-kalsel": {
+    "file": "Coat_of_arms_of_South_Kalimantan.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_South_Kalimantan.svg",
+    "primary": "#d9261c",
+    "accent": "#e9c21e",
+    "palette": [
+      {
+        "hex": "#d9261c",
+        "pct": 32.2
+      },
+      {
+        "hex": "#e9c21e",
+        "pct": 20.9
+      },
+      {
+        "hex": "#018002",
+        "pct": 20.3
+      },
+      {
+        "hex": "#9e6807",
+        "pct": 1.7
+      }
+    ]
+  },
+  "prov-kaltim": {
+    "file": "Coat_of_arms_of_East_Kalimantan.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_East_Kalimantan.svg",
+    "primary": "#00a859",
+    "accent": "#f9d935",
+    "palette": [
+      {
+        "hex": "#00a859",
+        "pct": 64.8
+      },
+      {
+        "hex": "#f9d935",
+        "pct": 12.0
+      }
+    ]
+  },
+  "prov-kaltara": {
+    "file": "Coat_of_arms_of_North_Kalimantan_(2021_version).svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_North_Kalimantan_%282021_version%29.svg",
+    "primary": "#49d8fa",
+    "accent": "#010066",
+    "palette": [
+      {
+        "hex": "#49d8fa",
+        "pct": 35.4
+      },
+      {
+        "hex": "#010066",
+        "pct": 15.2
+      },
+      {
+        "hex": "#fdcb00",
+        "pct": 6.2
+      },
+      {
+        "hex": "#42c151",
+        "pct": 5.1
+      },
+      {
+        "hex": "#f90302",
+        "pct": 3.2
+      }
+    ]
+  },
+  "prov-sulut": {
+    "file": "Coat_of_arms_of_North_Sulawesi.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_North_Sulawesi.svg",
+    "primary": "#34a3dc",
+    "accent": "#f35b22",
+    "palette": [
+      {
+        "hex": "#34a3dc",
+        "pct": 49.1
+      },
+      {
+        "hex": "#f35b22",
+        "pct": 10.3
+      },
+      {
+        "hex": "#e9a609",
+        "pct": 1.6
+      }
+    ]
+  },
+  "prov-sulteng": {
+    "file": "Coat_of_arms_of_Central_Sulawesi.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Central_Sulawesi.svg",
+    "primary": "#0000cc",
+    "accent": "#fed701",
+    "palette": [
+      {
+        "hex": "#0000cc",
+        "pct": 27.5
+      },
+      {
+        "hex": "#fed701",
+        "pct": 24.3
+      },
+      {
+        "hex": "#217531",
+        "pct": 7.5
+      }
+    ]
+  },
+  "prov-sulsel": {
+    "file": "Coat_of_arms_of_South_Sulawesi.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_South_Sulawesi.svg",
+    "primary": "#e8b907",
+    "accent": "#009042",
+    "palette": [
+      {
+        "hex": "#e8b907",
+        "pct": 17.2
+      },
+      {
+        "hex": "#009042",
+        "pct": 11.3
+      },
+      {
+        "hex": "#d81920",
+        "pct": 9.9
+      },
+      {
+        "hex": "#0172bc",
+        "pct": 3.6
+      }
+    ]
+  },
+  "prov-sultra": {
+    "file": "Coat_of_arms_of_Southeast_Sulawesi.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Southeast_Sulawesi.svg",
+    "primary": "#fff300",
+    "accent": "#00ab4e",
+    "palette": [
+      {
+        "hex": "#fff300",
+        "pct": 41.7
+      },
+      {
+        "hex": "#00ab4e",
+        "pct": 16.9
+      },
+      {
+        "hex": "#c5371c",
+        "pct": 1.6
+      }
+    ]
+  },
+  "prov-gorontalo": {
+    "file": "Coat_of_arms_of_Gorontalo.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Gorontalo.svg",
+    "primary": "#715386",
+    "accent": "#fd0101",
+    "palette": [
+      {
+        "hex": "#715386",
+        "pct": 58.7
+      },
+      {
+        "hex": "#fd0101",
+        "pct": 3.7
+      },
+      {
+        "hex": "#b3acd2",
+        "pct": 2.8
+      }
+    ]
+  },
+  "prov-sulbar": {
+    "file": "Coat_of_arms_of_West_Sulawesi.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_West_Sulawesi.svg",
+    "primary": "#ff0101",
+    "accent": "#228459",
+    "palette": [
+      {
+        "hex": "#ff0101",
+        "pct": 19.8
+      },
+      {
+        "hex": "#228459",
+        "pct": 14.2
+      },
+      {
+        "hex": "#eadab7",
+        "pct": 9.2
+      },
+      {
+        "hex": "#50adf3",
+        "pct": 7.0
+      },
+      {
+        "hex": "#330000",
+        "pct": 3.0
+      }
+    ]
+  },
+  "prov-maluku": {
+    "file": "Coat_of_arms_of_Maluku.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Maluku.svg",
+    "primary": "#01ad47",
+    "accent": "#cec969",
+    "palette": [
+      {
+        "hex": "#01ad47",
+        "pct": 35.3
+      },
+      {
+        "hex": "#cec969",
+        "pct": 21.6
+      },
+      {
+        "hex": "#da251d",
+        "pct": 20.5
+      }
+    ]
+  },
+  "prov-malut": {
+    "file": "Coat_of_arms_of_North_Maluku.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_North_Maluku.svg",
+    "primary": "#00923f",
+    "accent": "#db241c",
+    "palette": [
+      {
+        "hex": "#00923f",
+        "pct": 49.2
+      },
+      {
+        "hex": "#db241c",
+        "pct": 9.2
+      },
+      {
+        "hex": "#28166f",
+        "pct": 5.3
+      },
+      {
+        "hex": "#ebc31d",
+        "pct": 5.2
+      },
+      {
+        "hex": "#22c9c1",
+        "pct": 4.2
+      }
+    ]
+  },
+  "prov-papua": {
+    "file": "Coat_of_arms_of_Papua_2.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Papua_2.svg",
+    "primary": "#ffd757",
+    "accent": "#2857a4",
+    "palette": [
+      {
+        "hex": "#ffd757",
+        "pct": 51.5
+      },
+      {
+        "hex": "#2857a4",
+        "pct": 15.8
+      },
+      {
+        "hex": "#007745",
+        "pct": 6.5
+      }
+    ]
+  },
+  "prov-papbar": {
+    "file": "Coat_of_arms_of_West_Papua.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_West_Papua.svg",
+    "primary": "#71cfeb",
+    "accent": "#fedd00",
+    "palette": [
+      {
+        "hex": "#71cfeb",
+        "pct": 30.6
+      },
+      {
+        "hex": "#fedd00",
+        "pct": 17.7
+      },
+      {
+        "hex": "#0db34c",
+        "pct": 6.9
+      },
+      {
+        "hex": "#7d7857",
+        "pct": 3.6
+      },
+      {
+        "hex": "#070601",
+        "pct": 2.4
+      }
+    ]
+  },
+  "prov-papsel": {
+    "file": "Logo_Papua_Selatan.png",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Logo_Papua_Selatan.png",
+    "primary": "#024ca2",
+    "accent": "#ec1c25",
+    "palette": [
+      {
+        "hex": "#024ca2",
+        "pct": 43.5
+      },
+      {
+        "hex": "#ec1c25",
+        "pct": 8.4
+      },
+      {
+        "hex": "#ffe400",
+        "pct": 3.8
+      },
+      {
+        "hex": "#0bb34b",
+        "pct": 1.6
+      },
+      {
+        "hex": "#b67725",
+        "pct": 1.5
+      }
+    ]
+  },
+  "prov-papteng": {
+    "file": "Lambang_Papua_Tengah.png",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lambang_Papua_Tengah.png",
+    "primary": "#fddb00",
+    "accent": "#63bcea",
+    "palette": [
+      {
+        "hex": "#fddb00",
+        "pct": 21.0
+      },
+      {
+        "hex": "#63bcea",
+        "pct": 16.5
+      },
+      {
+        "hex": "#062b8d",
+        "pct": 9.3
+      },
+      {
+        "hex": "#0bae4c",
+        "pct": 8.4
+      },
+      {
+        "hex": "#d50202",
+        "pct": 6.4
+      }
+    ]
+  },
+  "prov-pappeg": {
+    "file": "Lambang_Papua_Pegunungan.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lambang_Papua_Pegunungan.svg",
+    "primary": "#008efe",
+    "accent": "#fff301",
+    "palette": [
+      {
+        "hex": "#008efe",
+        "pct": 37.1
+      },
+      {
+        "hex": "#fff301",
+        "pct": 20.8
+      },
+      {
+        "hex": "#038916",
+        "pct": 10.0
+      },
+      {
+        "hex": "#4b4700",
+        "pct": 6.1
+      }
+    ]
+  },
+  "prov-papbarda": {
+    "file": "Logo_Papua_Barat_Daya1.png",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Logo_Papua_Barat_Daya1.png",
+    "primary": "#35a2db",
+    "accent": "#015b15",
+    "palette": [
+      {
+        "hex": "#35a2db",
+        "pct": 25.3
+      },
+      {
+        "hex": "#015b15",
+        "pct": 14.7
+      },
+      {
+        "hex": "#e51d24",
+        "pct": 10.5
+      },
+      {
+        "hex": "#fecc02",
+        "pct": 5.8
+      },
+      {
+        "hex": "#040304",
+        "pct": 1.6
+      }
+    ]
+  },
+  "kampus-ui": {
+    "file": "Universitas_Indonesia_logo.svg",
+    "sourceUrl": "https://id.wikipedia.org/wiki/File:Universitas_Indonesia_logo.svg",
+    "primary": "#fddd04",
+    "accent": "#fddd04",
+    "palette": [
+      {
+        "hex": "#fddd04",
+        "pct": 84.4
+      }
+    ]
+  },
+  "kampus-itb": {
+    "file": "ITB_Logo_with_Name_Style.svg",
+    "sourceUrl": "https://id.wikipedia.org/wiki/File:ITB_Logo_with_Name_Style.svg",
+    "primary": "#0d62af",
+    "accent": "#0d62af",
+    "palette": [
+      {
+        "hex": "#0d62af",
+        "pct": 100.0
+      }
+    ]
+  },
+  "kampus-ugm": {
+    "file": "Emblem_of_Universitas_Gadjah_Mada.svg",
+    "sourceUrl": "https://id.wikipedia.org/wiki/File:Emblem_of_Universitas_Gadjah_Mada.svg",
+    "primary": "#d5c9a7",
+    "accent": "#873827",
+    "palette": [
+      {
+        "hex": "#d5c9a7",
+        "pct": 34.7
+      },
+      {
+        "hex": "#873827",
+        "pct": 3.1
+      }
+    ]
+  }
+}

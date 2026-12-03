@@ -10,6 +10,7 @@ import { ALL_THEMES, THEME_COUNTS, searchThemes } from "@ragam-ui/registry";
 import { useRagamTheme } from "@/lib/theme-context";
 import { Badge, Button, Card, Input } from "@/components/ui/primitives";
 import { GeometricEmblem } from "@/components/id/emblem";
+import { LogoPaletteBar } from "@/components/id/indonesian-components";
 import { CodeBlock, CliInstallTabs } from "@/components/docs/code-block";
 import { cn } from "@/lib/cn";
 
@@ -53,15 +54,16 @@ export function ThemesPage() {
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
       <div className="mb-8 flex flex-col gap-3 border-b border-border pb-6 md:flex-row md:items-end md:justify-between">
         <div className="space-y-1.5">
-          <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-primary">
-            Indonesia First, Then Everyone
+          <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-primary-ink">
+            Empirically Extracted from Official Public Logos
           </p>
           <h1 className="font-display text-3xl font-extrabold tracking-tight text-foreground">
             {ALL_THEMES.length} Indonesian &amp; K/L/P/D Themes
           </h1>
           <p className="max-w-2xl text-sm text-muted-foreground">
-            Klik instansi mana saja untuk menerapkan token OKLCH secara langsung ke seluruh situs.
-            Setiap tema telah diuji otomatis lulus kontras WCAG 2.1 AA (&ge; 4.5:1) di mode terang dan gelap.
+            Sebanyak 85 palet Kementerian, Lembaga, 38 Provinsi, dan PTN diekstrak langsung dari
+            berkas logo resmi di Wikimedia Commons — menjaga warna asli instansi (seperti emas &amp;
+            biru Caraka Bhuwana Kemlu) sambil tetap menjamin kontras WCAG 2.1 AA (&ge; 4.5:1).
           </p>
         </div>
         <div className="relative w-full md:w-72">
@@ -69,7 +71,7 @@ export function ThemesPage() {
           <Input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Cari Kemenkeu, Aceh, Papua, BPS..."
+            placeholder="Cari Kemlu, Kemenkeu, Aceh, Papua..."
             className="pl-9"
           />
         </div>
@@ -92,8 +94,8 @@ export function ThemesPage() {
             <span>{cat.label}</span>
             <span
               className={cn(
-                "rounded px-1.5 py-0.2 font-mono text-[10px]",
-                category === cat.id ? "bg-white/20 text-primary-foreground" : "bg-muted text-muted-foreground"
+                "rounded px-1.5 font-mono text-[10px]",
+                category === cat.id ? "bg-black/15" : "bg-muted text-muted-foreground"
               )}
             >
               {cat.count}
@@ -123,57 +125,47 @@ export function ThemesPage() {
                   className={cn(
                     "group relative flex cursor-pointer flex-col justify-between rounded-xl border bg-card p-4 text-left transition-all",
                     isSelected
-                      ? "border-primary ring-2 ring-primary/20"
-                      : "border-border hover:border-primary/40"
+                      ? "border-primary ring-2 ring-primary/25"
+                      : "border-border hover:border-primary/45"
                   )}
                 >
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="flex min-w-0 items-center gap-3">
-                      <GeometricEmblem
-                        motif={theme.seed.motif}
-                        primary={theme.hex.light.primary}
-                        accent={theme.hex.light["ragam-accent-strip"]}
-                        acronym={theme.seed.acronym}
-                        size={36}
-                      />
-                      <div className="min-w-0">
-                        <p className="truncate font-display text-sm font-semibold text-foreground">
-                          {theme.seed.shortName}
-                        </p>
-                        <p className="truncate text-[11px] text-muted-foreground">
-                          {theme.seed.name}
-                        </p>
+                  <div className="space-y-3">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="flex min-w-0 items-center gap-3">
+                        <GeometricEmblem
+                          motif={theme.seed.motif}
+                          primary={theme.seed.primary}
+                          accent={theme.seed.accent}
+                          acronym={theme.seed.acronym}
+                          size={36}
+                        />
+                        <div className="min-w-0">
+                          <p className="truncate font-display text-sm font-semibold text-foreground">
+                            {theme.seed.shortName}
+                          </p>
+                          <p className="truncate text-[11px] text-muted-foreground">
+                            {theme.seed.name}
+                          </p>
+                        </div>
                       </div>
+                      <Badge variant={isSelected ? "default" : "muted"} className="shrink-0 font-mono text-[10px]">
+                        {theme.seed.provinceCode ? theme.seed.provinceCode : theme.seed.acronym}
+                      </Badge>
                     </div>
-                    <Badge variant={isSelected ? "default" : "muted"} className="shrink-0 font-mono text-[10px]">
-                      {theme.seed.provinceCode ? `${theme.seed.provinceCode}` : theme.seed.acronym}
-                    </Badge>
+
+                    {/* Authentic Proportional Logo Palette Bar */}
+                    <LogoPaletteBar theme={theme} height="h-2" />
+
+                    <p className="line-clamp-2 text-xs leading-relaxed text-muted-foreground">
+                      {theme.seed.tagline}
+                    </p>
                   </div>
 
-                  <p className="mt-2.5 line-clamp-2 text-xs leading-relaxed text-muted-foreground">
-                    {theme.seed.tagline}
-                  </p>
-
                   <div className="mt-3.5 flex items-center justify-between border-t border-border pt-2.5">
-                    <div className="flex items-center gap-1.5">
-                      <span
-                        className="h-4 w-4 rounded-full ring-1 ring-black/10"
-                        style={{ backgroundColor: theme.hex.light.primary }}
-                        title={`Light Primary: ${theme.hex.light.primary}`}
-                      />
-                      <span
-                        className="h-4 w-4 rounded-full ring-1 ring-black/10"
-                        style={{ backgroundColor: theme.hex.light["ragam-accent-strip"] }}
-                        title={`Accent: ${theme.hex.light["ragam-accent-strip"]}`}
-                      />
-                      <span
-                        className="h-4 w-4 rounded-full ring-1 ring-black/10"
-                        style={{ backgroundColor: theme.hex.dark.primary }}
-                        title={`Dark Primary: ${theme.hex.dark.primary}`}
-                      />
-                      <span className="ml-1 font-mono text-[10px] text-muted-foreground">
-                        AA {theme.audit.light.primaryOnBackground}:1
-                      </span>
+                    <div className="flex items-center gap-1.5 font-mono text-[10px] text-muted-foreground">
+                      <span className="font-semibold text-foreground">{theme.seed.primary}</span>
+                      <span>·</span>
+                      <span>AA {theme.audit.light.primaryForegroundOnPrimary}:1</span>
                     </div>
 
                     <button
@@ -212,26 +204,24 @@ export function ThemesPage() {
           )}
         </div>
 
-        {/* Sticky Live Theme Inspector */}
+        {/* Sticky Live Theme Inspector with Provenance */}
         <div className="min-w-0 lg:col-span-5 xl:col-span-4">
           <div className="sticky top-20 space-y-4">
             <Card className="overflow-hidden">
-              <div className="h-1.5 w-full bg-primary" />
+              <LogoPaletteBar theme={activeTheme} height="h-2" />
               <div className="space-y-4 p-5">
                 <div className="flex items-start gap-3">
                   <GeometricEmblem
                     motif={activeTheme.seed.motif}
-                    primary={activeTheme.hex.light.primary}
-                    accent={activeTheme.hex.light["ragam-accent-strip"]}
+                    primary={activeTheme.seed.primary}
+                    accent={activeTheme.seed.accent}
                     acronym={activeTheme.seed.acronym}
                     size={44}
                   />
                   <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-2">
-                      <h2 className="truncate font-display text-base font-bold text-foreground">
-                        {activeTheme.seed.name}
-                      </h2>
-                    </div>
+                    <h2 className="truncate font-display text-base font-bold text-foreground">
+                      {activeTheme.seed.name}
+                    </h2>
                     <p className="font-mono text-[11px] text-muted-foreground">
                       id: {activeTheme.seed.id} · {activeTheme.seed.category}
                       {activeTheme.seed.region ? ` · ${activeTheme.seed.region}` : ""}
@@ -241,7 +231,7 @@ export function ThemesPage() {
                         href={activeTheme.seed.portalUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="mt-1 inline-flex items-center gap-1 text-[11px] font-medium text-primary hover:underline"
+                        className="mt-1 inline-flex items-center gap-1 text-[11px] font-medium text-primary-ink hover:underline"
                       >
                         {activeTheme.seed.portalUrl.replace(/^https?:\/\//, "")}
                         <ExternalLink className="h-3 w-3" />
@@ -250,11 +240,34 @@ export function ThemesPage() {
                   </div>
                 </div>
 
+                {/* Logo Extraction Provenance */}
+                <div className="space-y-2 rounded-lg border border-border bg-muted/35 p-3">
+                  <div className="flex items-center justify-between gap-2 text-[11px]">
+                    <span className="font-semibold text-foreground">Ekstraksi Warna Logo Asli</span>
+                    {activeTheme.seed.logoSource && (
+                      <a
+                        href={activeTheme.seed.logoSource.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 font-mono text-[10px] text-primary-ink hover:underline"
+                      >
+                        Sumber Logo <ExternalLink className="h-2.5 w-2.5" />
+                      </a>
+                    )}
+                  </div>
+                  <LogoPaletteBar theme={activeTheme} height="h-2.5" showLabels />
+                  {activeTheme.seed.logoSource && (
+                    <p className="truncate font-mono text-[10px] text-muted-foreground" title={activeTheme.seed.logoSource.file}>
+                      {activeTheme.seed.logoSource.file}
+                    </p>
+                  )}
+                </div>
+
                 {/* WCAG Contrast Telemetry */}
                 <div className="rounded-lg border border-border bg-muted/40 p-3">
                   <div className="mb-2 flex items-center justify-between text-[11px]">
                     <span className="inline-flex items-center gap-1.5 font-semibold text-foreground">
-                      <SlidersHorizontal className="h-3.5 w-3.5 text-primary" />
+                      <SlidersHorizontal className="h-3.5 w-3.5 text-primary-ink" />
                       WCAG 2.1 Audit ({mode})
                     </span>
                     <Badge variant="secondary">
@@ -264,12 +277,12 @@ export function ThemesPage() {
                   </div>
                   <div className="grid grid-cols-3 gap-2 font-mono text-[11px]">
                     <div className="rounded bg-background p-2 text-center">
-                      <p className="text-[10px] text-muted-foreground">Primary/Bg</p>
-                      <p className="font-bold text-foreground">{activeAudit.primaryOnBackground}:1</p>
+                      <p className="text-[10px] text-muted-foreground">Btn Fg/Bg</p>
+                      <p className="font-bold text-foreground">{activeAudit.primaryForegroundOnPrimary}:1</p>
                     </div>
                     <div className="rounded bg-background p-2 text-center">
-                      <p className="text-[10px] text-muted-foreground">Fg/Primary</p>
-                      <p className="font-bold text-foreground">{activeAudit.primaryForegroundOnPrimary}:1</p>
+                      <p className="text-[10px] text-muted-foreground">Ink/Bg</p>
+                      <p className="font-bold text-foreground">{activeAudit.primaryInkOnBackground}:1</p>
                     </div>
                     <div className="rounded bg-background p-2 text-center">
                       <p className="text-[10px] text-muted-foreground">Text/Bg</p>
@@ -296,7 +309,7 @@ export function ThemesPage() {
                     {["chart-1", "chart-2", "chart-3", "chart-4", "chart-5"].map((token) => (
                       <div
                         key={token}
-                        className="h-5 rounded"
+                        className="h-5 rounded ring-1 ring-black/10"
                         style={{ backgroundColor: `var(--${token})` }}
                         title={`--${token}`}
                       />

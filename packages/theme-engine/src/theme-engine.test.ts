@@ -41,11 +41,35 @@ describe("@ragam-ui/theme-engine", () => {
 
       expect(compiled.audit.light.passesAA).toBe(true);
       expect(compiled.audit.dark.passesAA).toBe(true);
-      expect(compiled.audit.light.primaryOnBackground).toBeGreaterThanOrEqual(4.5);
+      expect(compiled.audit.light.primaryInkOnBackground).toBeGreaterThanOrEqual(4.5);
       expect(compiled.audit.light.primaryForegroundOnPrimary).toBeGreaterThanOrEqual(4.5);
-      expect(compiled.audit.dark.primaryOnBackground).toBeGreaterThanOrEqual(4.5);
+      expect(compiled.audit.dark.primaryInkOnBackground).toBeGreaterThanOrEqual(4.5);
       expect(compiled.audit.dark.primaryForegroundOnPrimary).toBeGreaterThanOrEqual(4.5);
     }
+  });
+
+  it("preserves authentic bright gold/yellow brand colors like Kemlu without muddying them", () => {
+    const kemlu = compileTheme({
+      id: "kemenlu",
+      name: "Kementerian Luar Negeri",
+      shortName: "Kemenlu",
+      acronym: "KEMENLU",
+      category: "kementerian",
+      primary: "#febc01",
+      accent: "#4a64c5",
+      logoPalette: [
+        { hex: "#febc01", pct: 41.4 },
+        { hex: "#4a64c5", pct: 33.4 },
+        { hex: "#006e27", pct: 5.9 },
+      ],
+      tagline: "Caraka Bhuwana.",
+      motif: "compass",
+    });
+    expect(kemlu.hex.light.primary).toBe("#febc01");
+    expect(kemlu.hex.light["primary-foreground"]).toBe("#09090b");
+    expect(kemlu.hex.light["primary-ink"]).toBe("#4a64c5");
+    expect(kemlu.audit.light.passesAA).toBe(true);
+    expect(kemlu.audit.dark.passesAA).toBe(true);
   });
 
   it("extracts dominant primary and distinct accent from pixel buffer", () => {

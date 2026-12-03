@@ -58,8 +58,8 @@ export function BlocksPage() {
             <div className="flex items-center gap-3">
               <GeometricEmblem
                 motif={activeTheme.seed.motif}
-                primary={activeTheme.hex.light.primary}
-                accent={activeTheme.hex.light["ragam-accent-strip"]}
+                primary={activeTheme.seed.primary}
+                accent={activeTheme.seed.accent}
                 acronym={activeTheme.seed.acronym}
                 emblemSrc={customEmblemUrl}
                 size={32}
