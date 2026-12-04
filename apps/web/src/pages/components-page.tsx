@@ -343,7 +343,10 @@ export function ComponentsPage({
               <p className="text-sm leading-relaxed text-muted-foreground">{active.description}</p>
             </div>
 
-            <CliInstallTabs command={`ragam-ui add ${active.name}`} />
+            <CliInstallTabs
+              command={`ragam-ui add ${active.name}`}
+              shadcnUrl={`https://staging.ragam-ui.pages.dev/r/styles/default/${active.name}.json`}
+            />
 
             {/* Preview / Code Switcher */}
             <div className="space-y-3">

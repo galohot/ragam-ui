@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Check, CheckCircle2, Copy, ExternalLink, Search, SlidersHorizontal } from "lucide-react";
+import { ArrowLeftRight, Check, CheckCircle2, Copy, ExternalLink, Link2, Search, SlidersHorizontal } from "lucide-react";
 import {
   emitShadcnThemeJson,
   emitThemeCss,
@@ -24,17 +24,23 @@ const CATEGORIES: { id: ThemeCategory | "all"; label: string; count: number }[] 
 ];
 
 export function ThemesPage() {
-  const { activeTheme, setThemeById, mode } = useRagamTheme();
+  const { activeTheme, setThemeById, mode, swapped, toggleSwap, getShareUrl } = useRagamTheme();
   const [category, setCategory] = React.useState<ThemeCategory | "all">("all");
   const [query, setQuery] = React.useState("");
   const [exportTab, setExportTab] = React.useState<"css" | "json" | "cli">("css");
+  const [cssFormat, setCssFormat] = React.useState<"oklch" | "hsl" | "hex">("oklch");
   const [copiedId, setCopiedId] = React.useState<string | null>(null);
+  const [copiedShare, setCopiedShare] = React.useState(false);
 
   const filtered = React.useMemo(() => searchThemes(query, category), [query, category]);
 
   const cssOutput = React.useMemo(
-    () => emitThemeCss(activeTheme, { includeThemeBlock: true }),
-    [activeTheme]
+    () =>
+      emitThemeCss(activeTheme, {
+        format: cssFormat,
+        includeThemeBlock: cssFormat === "oklch",
+      }),
+    [activeTheme, cssFormat]
   );
 
   const jsonOutput = React.useMemo(
@@ -291,6 +297,26 @@ export function ThemesPage() {
                   </div>
                 </div>
 
+                {/* Swap Primary/Accent & Copy Share URL */}
+                <div className="flex flex-wrap gap-2">
+                  <Button size="sm" variant={swapped ? "default" : "outline"} onClick={toggleSwap} className="flex-1">
+                    <ArrowLeftRight className="h-3.5 w-3.5" />
+                    {swapped ? "Swapped (Accent Primary)" : "Swap Primary / Accent"}
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    onClick={() => {
+                      navigator.clipboard?.writeText(getShareUrl());
+                      setCopiedShare(true);
+                      setTimeout(() => setCopiedShare(false), 1600);
+                    }}
+                  >
+                    {copiedShare ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <Link2 className="h-3.5 w-3.5" />}
+                    {copiedShare ? "Copied" : "Share"}
+                  </Button>
+                </div>
+
                 {/* Live Mini Preview */}
                 <div className="space-y-2.5 rounded-lg border border-border bg-background p-3.5">
                   <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
@@ -344,11 +370,36 @@ export function ThemesPage() {
                   </div>
 
                   {exportTab === "css" && (
-                    <CodeBlock
-                      code={cssOutput}
-                      label={`${activeTheme.seed.id}.css (OKLCH)`}
-                      maxHeight="max-h-60"
-                    />
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-1 text-[11px]">
+                        {(
+                          [
+                            { id: "oklch", label: "Tailwind v4 (OKLCH)" },
+                            { id: "hsl", label: "Tailwind v3 (HSL)" },
+                            { id: "hex", label: "Plain Hex" },
+                          ] as const
+                        ).map((fmt) => (
+                          <button
+                            key={fmt.id}
+                            type="button"
+                            onClick={() => setCssFormat(fmt.id)}
+                            className={cn(
+                              "cursor-pointer rounded border px-2 py-0.5 font-mono text-[10px]",
+                              cssFormat === fmt.id
+                                ? "border-primary bg-secondary text-secondary-foreground"
+                                : "border-border text-muted-foreground hover:bg-muted"
+                            )}
+                          >
+                            {fmt.label}
+                          </button>
+                        ))}
+                      </div>
+                      <CodeBlock
+                        code={cssOutput}
+                        label={`${activeTheme.seed.id}.css (${cssFormat.toUpperCase()})`}
+                        maxHeight="max-h-60"
+                      />
+                    </div>
                   )}
                   {exportTab === "json" && (
                     <CodeBlock
@@ -359,8 +410,13 @@ export function ThemesPage() {
                   )}
                   {exportTab === "cli" && (
                     <div className="space-y-2">
-                      <CliInstallTabs command={`ragam-ui init --theme ${activeTheme.seed.id}`} />
-                      <CliInstallTabs command={`ragam-ui theme ${activeTheme.seed.id} --css`} />
+                      <CliInstallTabs
+                        command={`ragam-ui init --theme ${activeTheme.seed.id}${swapped ? " --swap" : ""}`}
+                        shadcnUrl={`https://staging.ragam-ui.pages.dev/r/themes/${activeTheme.seed.id}.json`}
+                      />
+                      <CliInstallTabs
+                        command={`ragam-ui theme ${activeTheme.seed.id} --format ${cssFormat}${swapped ? " --swap" : ""}`}
+                      />
                     </div>
                   )}
                 </div>
