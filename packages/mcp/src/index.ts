@@ -15,6 +15,7 @@ import {
   getThemeById,
   searchThemes,
 } from "@ragam-ui/registry";
+import { getRegistryLibs } from "@ragam-ui/registry/node";
 
 export interface JsonRpcRequest {
   jsonrpc: "2.0";
@@ -76,7 +77,11 @@ export const MCP_TOOLS = [
       type: "object",
       required: ["name"],
       properties: {
-        name: { type: "string", description: "Component name, e.g. nik-input, rupiah-input, kop-surat." },
+        name: {
+          type: "string",
+          description:
+            "Component or lib name, e.g. nik-input, rupiah-input, kop-surat, utils, id-utils.",
+        },
       },
     },
   },
@@ -189,12 +194,20 @@ export function handleMcpRequest(req: JsonRpcRequest): JsonRpcResponse | null {
             {
               type: "text",
               text: JSON.stringify(
-                REGISTRY_COMPONENTS.map((c) => ({
-                  name: c.name,
-                  title: c.title,
-                  category: c.category,
-                  description: c.description,
-                })),
+                [
+                  ...REGISTRY_COMPONENTS.map((c) => ({
+                    name: c.name,
+                    title: c.title,
+                    category: c.category,
+                    description: c.description,
+                  })),
+                  ...getRegistryLibs().map((l) => ({
+                    name: l.name,
+                    title: l.title,
+                    category: "lib",
+                    description: l.description,
+                  })),
+                ],
                 null,
                 2
               ),
@@ -205,7 +218,10 @@ export function handleMcpRequest(req: JsonRpcRequest): JsonRpcResponse | null {
     }
 
     if (toolName === "get_component") {
-      const comp = COMPONENTS_BY_NAME[String(args.name ?? "")];
+      const name = String(args.name ?? "");
+      // Components import @/lib/utils and @/lib/ragam-id, so their registryDependencies
+      // name the "utils" and "id-utils" libs; serve those too.
+      const comp = COMPONENTS_BY_NAME[name] ?? getRegistryLibs().find((l) => l.name === name);
       if (!comp) {
         return {
           jsonrpc: "2.0",

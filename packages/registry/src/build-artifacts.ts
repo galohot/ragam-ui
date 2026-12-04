@@ -120,8 +120,13 @@ const masterIndex = {
     category: t.seed.category,
     region: t.seed.region,
     provinceCode: t.seed.provinceCode,
-    primaryHex: t.seed.primary,
-    accentHex: t.seed.accent,
+    // primaryHex/accentHex are the colours the theme CSS actually ships (WCAG-tuned), so
+    // they agree with wcagAA below and with MCP list_themes. The raw logo colours stay
+    // available as seedPrimaryHex/seedAccentHex.
+    primaryHex: t.hex.light.primary,
+    accentHex: t.hex.light["ragam-accent-strip"],
+    seedPrimaryHex: t.seed.primary,
+    seedAccentHex: t.seed.accent,
     wcagAA: t.audit.light.passesAA && t.audit.dark.passesAA,
     url: `/r/themes/${t.seed.id}.json`,
   })),
