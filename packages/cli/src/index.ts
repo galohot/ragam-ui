@@ -198,13 +198,24 @@ export function runCli(argv: string[], cwd = process.cwd()): { exitCode: number;
     }
 
     const lines = [
-      `Added ${resolved.resolvedNames.length} item(s) [${resolved.resolvedNames.join(", ")}]:`,
+      `Resolved ${resolved.resolvedNames.length} item(s) [${resolved.resolvedNames.join(", ")}].`,
+      `Wrote ${written.length} file(s)${written.length > 0 ? ":" : "."}`,
       ...written.map((p) => `- ${p}`),
     ];
     if (skipped.length > 0) {
       lines.push(
         `Skipped ${skipped.length} existing file(s) (re-run with --overwrite to replace):`,
         ...skipped.map((p) => `- ${p}`)
+      );
+    }
+    // A kept lib/utils.ts without cn() leaves every added component unable to compile.
+    const utilsPath = resolve(baseDir, "lib/utils.ts");
+    if (skipped.includes(utilsPath) && !/\bcn\b/.test(readFileSync(utilsPath, "utf8"))) {
+      lines.push(
+        `Warning: ${utilsPath} has no cn() export, which the added components import. Add:`,
+        `  import { clsx, type ClassValue } from "clsx";`,
+        `  import { twMerge } from "tailwind-merge";`,
+        `  export function cn(...inputs: ClassValue[]) { return twMerge(clsx(inputs)); }`
       );
     }
     if (resolved.dependencies.length > 0) {

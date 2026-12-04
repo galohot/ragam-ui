@@ -22,7 +22,7 @@ describe("@ragam-ui/cli", () => {
 
     const swappedFirst = runCli(["theme", "--swap", "kemenlu", "--format", "hsl"]);
     expect(swappedFirst.exitCode).toBe(0);
-    expect(swappedFirst.output).toContain("Kementerian Luar Negeri");
+    expect(swappedFirst.output).toBe(hslSwapped.output);
 
     const typo = runCli(["theme", "kemenlu", "--format", "hls"]);
     expect(typo.exitCode).toBe(1);
@@ -93,6 +93,7 @@ describe("@ragam-ui/cli", () => {
       const add = runCli(["add", "qris-card"], workDir);
       expect(add.exitCode).toBe(0);
       expect(add.output).toContain("Skipped 2 existing file(s)");
+      expect(add.output).toContain("has no cn() export");
       expect(add.output).toContain("Install dependencies: npm install");
       expect(readFileSync(utilsPath, "utf8")).toContain("slugify");
       expect(readFileSync(cardPath, "utf8")).toContain("user customization");
