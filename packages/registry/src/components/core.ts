@@ -499,13 +499,16 @@ export function Dialog({
   );
 }
 
-export function DialogContent({ className, ...props }: React.ComponentProps<"div">) {
+export function DialogContent({ className, onClick, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="dialog-content"
-      onClick={(e) => e.stopPropagation()}
       className={cn("grid w-full max-w-lg gap-4 rounded-xl border border-border bg-popover p-6 text-popover-foreground shadow-2xl", className)}
       {...props}
+      onClick={(e) => {
+        e.stopPropagation();
+        onClick?.(e);
+      }}
     />
   );
 }
@@ -997,7 +1000,7 @@ export function TabsList({ className, ...props }: React.ComponentProps<"div">) {
   return <div data-slot="tabs-list" role="tablist" className={cn("inline-flex w-fit items-center gap-1 rounded-lg bg-muted p-1", className)} {...props} />;
 }
 
-export function TabsTrigger({ value, className, ...props }: React.ComponentProps<"button"> & { value: string }) {
+export function TabsTrigger({ value, className, onClick, ...props }: React.ComponentProps<"button"> & { value: string }) {
   const ctx = React.useContext(TabsCtx)!;
   const active = ctx.value === value;
   return (
@@ -1007,9 +1010,12 @@ export function TabsTrigger({ value, className, ...props }: React.ComponentProps
       role="tab"
       aria-selected={active}
       data-state={active ? "active" : "inactive"}
-      onClick={() => ctx.setValue(value)}
       className={cn("rounded-md px-3 py-1 text-xs font-medium transition-colors", active ? "bg-background text-foreground shadow-2xs" : "text-muted-foreground hover:text-foreground", className)}
       {...props}
+      onClick={(e) => {
+        onClick?.(e);
+        if (!e.defaultPrevented) ctx.setValue(value);
+      }}
     />
   );
 }
