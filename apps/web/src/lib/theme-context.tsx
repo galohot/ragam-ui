@@ -1,5 +1,12 @@
 import * as React from "react";
-import { swapPrimaryAccent, type CompiledTheme } from "@ragam-ui/theme-engine";
+import {
+  DEFAULT_GOV_DEGREE,
+  GOV_DEGREES_BY_ID,
+  isGovDegree,
+  swapPrimaryAccent,
+  type CompiledTheme,
+  type GovDegree,
+} from "@ragam-ui/theme-engine";
 import { DEFAULT_THEME_ID, getThemeById } from "@ragam-ui/registry";
 
 export type ColorMode = "light" | "dark";
@@ -10,12 +17,14 @@ interface ThemeContextValue {
   customEmblemUrl: string | null;
   mode: ColorMode;
   radius: string;
+  govDegree: GovDegree;
   swapped: boolean;
   setThemeById: (id: string) => void;
   applyCustomTheme: (theme: CompiledTheme, emblemUrl?: string | null) => void;
   toggleMode: () => void;
   setMode: (mode: ColorMode) => void;
   setRadius: (radius: string) => void;
+  setGovDegree: (degree: GovDegree) => void;
   toggleSwap: () => void;
   getShareUrl: () => string;
 }
@@ -24,14 +33,15 @@ const ThemeContext = React.createContext<ThemeContextValue | null>(null);
 
 function readInitialQuery() {
   if (typeof window === "undefined") {
-    return { theme: null, mode: null, swap: false, radius: null };
+    return { theme: null, mode: null, swap: false, radius: null, gov: null };
   }
   const params = new URLSearchParams(window.location.search);
   const theme = params.get("theme");
   const mode = params.get("mode");
   const swap = params.get("swap") === "1";
   const radius = params.get("radius");
-  return { theme, mode, swap, radius };
+  const gov = params.get("gov");
+  return { theme, mode, swap, radius, gov };
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
@@ -59,11 +69,24 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     return saved === "dark" ? "dark" : "light";
   });
 
+  const [govDegree, setGovDegreeState] = React.useState<GovDegree>(() => {
+    if (isGovDegree(initialQuery.gov)) return initialQuery.gov;
+    if (typeof window === "undefined") return DEFAULT_GOV_DEGREE;
+    const saved = window.localStorage.getItem("ragam:gov");
+    return isGovDegree(saved) ? saved : DEFAULT_GOV_DEGREE;
+  });
+
   const [radius, setRadiusState] = React.useState<string>(() => {
-    const allowed = ["0rem", "0.375rem", "0.5rem", "0.75rem"];
-    return initialQuery.radius && allowed.includes(initialQuery.radius)
-      ? initialQuery.radius
-      : "0.5rem";
+    const allowed = ["0rem", "0.1875rem", "0.375rem", "0.5rem", "0.625rem", "0.75rem"];
+    if (initialQuery.radius && allowed.includes(initialQuery.radius)) {
+      return initialQuery.radius;
+    }
+    const initGov = isGovDegree(initialQuery.gov)
+      ? initialQuery.gov
+      : typeof window !== "undefined" && isGovDegree(window.localStorage.getItem("ragam:gov"))
+        ? (window.localStorage.getItem("ragam:gov") as GovDegree)
+        : DEFAULT_GOV_DEGREE;
+    return GOV_DEGREES_BY_ID[initGov].radius;
   });
 
   const baseTheme = React.useMemo(() => {
@@ -84,7 +107,9 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       root.style.setProperty(`--${key}`, key === "radius" ? radius : value);
     }
     root.dataset.ragamTheme = activeTheme.seed.id;
+    root.dataset.ragamGov = govDegree;
     window.localStorage.setItem("ragam:mode", mode);
+    window.localStorage.setItem("ragam:gov", govDegree);
     if (themeId !== "__custom__") {
       window.localStorage.setItem("ragam:theme-id", themeId);
       // Sync URL search params cleanly for shareable links without creating history spam
@@ -95,7 +120,9 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       else url.searchParams.set("mode", mode);
       if (!swapped) url.searchParams.delete("swap");
       else url.searchParams.set("swap", "1");
-      if (radius === "0.5rem") url.searchParams.delete("radius");
+      if (govDegree === DEFAULT_GOV_DEGREE) url.searchParams.delete("gov");
+      else url.searchParams.set("gov", govDegree);
+      if (radius === GOV_DEGREES_BY_ID[govDegree].radius) url.searchParams.delete("radius");
       else url.searchParams.set("radius", radius);
       const nextSearch = url.searchParams.toString();
       const nextUrl = `${url.pathname}${nextSearch ? `?${nextSearch}` : ""}`;
@@ -103,13 +130,18 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
         window.history.replaceState({}, "", nextUrl);
       }
     }
-  }, [activeTheme, mode, radius, themeId, swapped]);
+  }, [activeTheme, mode, radius, govDegree, themeId, swapped]);
 
   const setThemeById = React.useCallback((id: string) => {
     if (getThemeById(id)) {
       setThemeId(id);
       setSwapped(false);
     }
+  }, []);
+
+  const setGovDegree = React.useCallback((degree: GovDegree) => {
+    setGovDegreeState(degree);
+    setRadiusState(GOV_DEGREES_BY_ID[degree].radius);
   }, []);
 
   const applyCustomTheme = React.useCallback(
@@ -136,8 +168,9 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     if (themeId !== "__custom__") url.searchParams.set("theme", themeId);
     if (mode === "dark") url.searchParams.set("mode", "dark");
     if (swapped) url.searchParams.set("swap", "1");
+    url.searchParams.set("gov", govDegree);
     return url.toString();
-  }, [themeId, mode, swapped]);
+  }, [themeId, mode, swapped, govDegree]);
 
   const value = React.useMemo(
     () => ({
@@ -146,12 +179,14 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       customEmblemUrl: themeId === "__custom__" ? customEmblemUrl : null,
       mode,
       radius,
+      govDegree,
       swapped,
       setThemeById,
       applyCustomTheme,
       toggleMode,
       setMode: setModeState,
       setRadius: setRadiusState,
+      setGovDegree,
       toggleSwap,
       getShareUrl,
     }),
@@ -161,10 +196,12 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       customEmblemUrl,
       mode,
       radius,
+      govDegree,
       swapped,
       setThemeById,
       applyCustomTheme,
       toggleMode,
+      setGovDegree,
       toggleSwap,
       getShareUrl,
       themeId,

@@ -6,7 +6,9 @@ import {
   emitShadcnThemeJson,
   emitThemeCss,
   extractPaletteFromSvg,
+  isGovDegree,
   swapPrimaryAccent,
+  type GovDegree,
   type ThemeCategory,
 } from "@ragam-ui/theme-engine";
 import {
@@ -103,9 +105,9 @@ export function runCli(argv: string[], cwd = process.cwd()): { exitCode: number;
         "ragam-ui — AI-first Indonesian UI component registry & K/L/P/D theme CLI",
         "",
         "Commands:",
-        "  ragam init [--theme indonesia] [--format oklch|hsl|hex] [--swap]  Initialize config + CSS theme",
+        "  ragam init [--theme indonesia] [--format oklch|hsl|hex] [--gov modern|civic|birokrasi|protokoler] [--swap]  Initialize config + CSS theme",
         "  ragam add <component...> [--dir src] [--overwrite]                Copy components + libs (keeps existing files)",
-        "  ragam theme <id|list> [--format oklch|hsl|hex] [--swap] [--json]  Inspect or emit a K/L/P/D theme",
+        "  ragam theme <id|list> [--format oklch|hsl|hex] [--gov ...] [--swap] [--json]  Inspect or emit a K/L/P/D theme",
         "  ragam extract --name <n> [--svg file.svg|--primary #..]           Extract WCAG AA theme from logo",
         "  ragam search <query>                                              Search 96 themes & 71 components",
       ].join("\n"),
@@ -121,6 +123,17 @@ export function runCli(argv: string[], cwd = process.cwd()): { exitCode: number;
     };
   }
   const format: "oklch" | "hsl" | "hex" = formatRaw;
+
+  let govFlag: GovDegree | undefined;
+  if (flags.gov !== undefined) {
+    if (typeof flags.gov !== "string" || !isGovDegree(flags.gov)) {
+      return {
+        exitCode: 1,
+        output: `Unknown --gov "${String(flags.gov)}". Use one of: modern, civic, birokrasi, protokoler.`,
+      };
+    }
+    govFlag = flags.gov;
+  }
 
   if (command === "init") {
     const themeId = typeof flags.theme === "string" ? flags.theme : DEFAULT_THEME_ID;
@@ -143,6 +156,7 @@ export function runCli(argv: string[], cwd = process.cwd()): { exitCode: number;
             $schema: "https://staging.ragam-ui.pages.dev/r/index.json",
             theme: theme.seed.id,
             format,
+            gov: govFlag ?? "civic",
             swapped: Boolean(flags.swap),
             tailwindCss: "src/ragam-theme.css",
             componentsDir: "src/components",
@@ -154,7 +168,7 @@ export function runCli(argv: string[], cwd = process.cwd()): { exitCode: number;
       );
       writeFileSync(
         cssPath,
-        emitThemeCss(theme, { format, includeThemeBlock: format === "oklch" }) + "\n",
+        emitThemeCss(theme, { format, includeThemeBlock: format === "oklch", gov: govFlag }) + "\n",
         "utf8"
       );
     }
@@ -244,7 +258,7 @@ export function runCli(argv: string[], cwd = process.cwd()): { exitCode: number;
     }
     return {
       exitCode: 0,
-      output: emitThemeCss(theme, { format, includeThemeBlock: format === "oklch" }),
+      output: emitThemeCss(theme, { format, includeThemeBlock: format === "oklch", gov: govFlag }),
     };
   }
 

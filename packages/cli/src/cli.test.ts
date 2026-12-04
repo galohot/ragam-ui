@@ -20,6 +20,15 @@ describe("@ragam-ui/cli", () => {
     expect(hslSwapped.exitCode).toBe(0);
     expect(hslSwapped.output).toContain("Tailwind CSS v3 HSL");
 
+    const govProto = runCli(["theme", "kemenlu", "--gov", "protokoler"]);
+    expect(govProto.exitCode).toBe(0);
+    expect(govProto.output).toContain('[data-ragam-gov="protokoler"]');
+    expect(govProto.output).toContain("Newsreader");
+
+    const badGov = runCli(["theme", "kemenlu", "--gov", "invalid"]);
+    expect(badGov.exitCode).toBe(1);
+    expect(badGov.output).toContain('Unknown --gov "invalid"');
+
     const swappedFirst = runCli(["theme", "--swap", "kemenlu", "--format", "hsl"]);
     expect(swappedFirst.exitCode).toBe(0);
     expect(swappedFirst.output).toBe(hslSwapped.output);

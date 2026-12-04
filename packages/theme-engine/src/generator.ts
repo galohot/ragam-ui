@@ -8,6 +8,7 @@ import {
   oklchToHex,
   tuneLightnessForContrast,
 } from "./color.js";
+import { emitGovDegreeCss, type GovDegree } from "./gov-degree.js";
 
 export type ThemeCategory =
   | "national"
@@ -477,7 +478,12 @@ export function swapPrimaryAccent(theme: CompiledTheme): CompiledTheme {
 
 export function emitThemeCss(
   theme: CompiledTheme,
-  options: { selector?: string; format?: "oklch" | "hsl" | "hex"; includeThemeBlock?: boolean } = {}
+  options: {
+    selector?: string;
+    format?: "oklch" | "hsl" | "hex";
+    includeThemeBlock?: boolean;
+    gov?: GovDegree;
+  } = {}
 ): string {
   const format = options.format ?? "oklch";
   const tokens = format === "oklch" ? theme.oklch : format === "hsl" ? theme.hsl : theme.hex;
@@ -536,6 +542,10 @@ export function emitThemeCss(
         `  --radius-xl: calc(var(--radius) + 4px);\n` +
         `}`
     );
+  }
+
+  if (options.gov) {
+    blocks.push(emitGovDegreeCss(options.gov));
   }
 
   return blocks.join("\n\n");

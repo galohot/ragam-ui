@@ -1,5 +1,6 @@
 import * as React from "react";
 import { Menu, Moon, Search, Sun, X } from "lucide-react";
+import { GOV_DEGREES_BY_ID } from "@ragam-ui/theme-engine";
 import { useRagamTheme } from "@/lib/theme-context";
 import { GeometricEmblem } from "@/components/id/emblem";
 import { Button } from "@/components/ui/primitives";
@@ -32,7 +33,8 @@ export function SiteHeader({
   onNavigate: (path: RoutePath) => void;
   onOpenSearch: () => void;
 }) {
-  const { activeTheme, customEmblemUrl, mode, toggleMode } = useRagamTheme();
+  const { activeTheme, customEmblemUrl, mode, toggleMode, govDegree } = useRagamTheme();
+  const activeGov = GOV_DEGREES_BY_ID[govDegree];
   const [mobileOpen, setMobileOpen] = React.useState(false);
 
   const navigate = (path: RoutePath) => {
@@ -121,6 +123,9 @@ export function SiteHeader({
             <span className="max-w-28 truncate font-medium text-foreground">
               {activeTheme.seed.shortName}
             </span>
+            <span className="rounded bg-muted px-1 py-0.5 font-mono text-[10px] text-muted-foreground">
+              {activeGov.percent}%
+            </span>
           </button>
 
           <Button
@@ -147,8 +152,10 @@ export function SiteHeader({
       {mobileOpen && (
         <div className="border-t border-border bg-background px-4 py-3 md:hidden">
           <div className="mb-3 flex items-center justify-between rounded-lg border border-border bg-muted/40 px-3 py-2 text-xs">
-            <span className="text-muted-foreground">Tema Aktif</span>
-            <span className="font-semibold text-foreground">{activeTheme.seed.shortName}</span>
+            <span className="text-muted-foreground">Tema &amp; Register</span>
+            <span className="font-semibold text-foreground">
+              {activeTheme.seed.shortName} · {activeGov.percent}% {activeGov.shortLabel}
+            </span>
           </div>
           <nav className="grid grid-cols-2 gap-1.5">
             {NAV_ITEMS.map((item) => (

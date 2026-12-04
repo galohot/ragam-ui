@@ -116,3 +116,171 @@
     linear-gradient(to bottom, color-mix(in oklab, var(--border) 55%, transparent) 1px, transparent 1px);
   background-size: 36px 36px;
 }
+
+/* ============================================================================
+   Gov Formality / Register Degrees (0% Modern -> 35% Civic -> 70% Birokrasi -> 100% Protokoler)
+   Orthogonal to K/L/P/D color tokens: transforms radius, framing, typography,
+   table hierarchy, button gravitas, and subtle Indonesian heritage patterns.
+   ============================================================================ */
+
+[data-ragam-gov="modern"] {
+  --ragam-font-heading: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* 35% Civic Digital (INA Digital / JAKI / GOV.UK) */
+[data-ragam-gov="civic"] {
+  --ragam-font-heading: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 10px;
+}
+[data-ragam-gov="civic"] .ragam-gov-hero {
+  border-top: 3px solid var(--primary);
+}
+[data-ragam-gov="civic"] [data-slot="card"] {
+  border-width: 1.5px;
+  border-top: 3px solid var(--primary);
+  border-radius: 8px;
+}
+[data-ragam-gov="civic"] [data-slot="button"][data-variant="default"] {
+  box-shadow: inset 0 -2px 0 color-mix(in oklab, black 18%, transparent);
+}
+[data-ragam-gov="civic"] [data-slot="input"]:focus-visible,
+[data-ragam-gov="civic"] [data-slot="select"]:focus-visible,
+[data-ragam-gov="civic"] [data-slot="button"]:focus-visible {
+  outline: 3px solid color-mix(in oklab, var(--ring) 45%, transparent);
+  outline-offset: 1px;
+}
+
+/* 70% Birokrasi SPBE (.go.id Ministry & Pemda Portal) */
+[data-ragam-gov="birokrasi"] {
+  --ragam-font-heading: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
+  --radius-xl: 4px;
+}
+[data-ragam-gov="birokrasi"] .ragam-gov-hero {
+  border-top: 4px solid var(--primary);
+  border-bottom: 2px solid color-mix(in oklab, var(--primary) 35%, var(--border));
+  background-image:
+    radial-gradient(circle at 0 0, color-mix(in oklab, var(--primary) 7%, transparent) 12px, transparent 13px),
+    radial-gradient(circle at 24px 24px, color-mix(in oklab, var(--primary) 7%, transparent) 12px, transparent 13px),
+    radial-gradient(circle at 24px 0, color-mix(in oklab, var(--ragam-gold) 6%, transparent) 10px, transparent 11px),
+    radial-gradient(circle at 0 24px, color-mix(in oklab, var(--ragam-gold) 6%, transparent) 10px, transparent 11px);
+  background-size: 48px 48px;
+}
+[data-ragam-gov="birokrasi"] [data-slot="card"] {
+  border-radius: 4px;
+  border-width: 1.5px;
+  border-top: 4px solid var(--primary);
+  box-shadow: inset 0 1px 0 var(--ragam-accent-strip), 0 1px 2px color-mix(in oklab, black 6%, transparent);
+}
+[data-ragam-gov="birokrasi"] [data-slot="card-header"] {
+  background-color: color-mix(in oklab, var(--secondary) 55%, var(--card));
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 0.75rem;
+}
+[data-ragam-gov="birokrasi"] [data-slot="card-title"] {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.8125rem;
+}
+[data-ragam-gov="birokrasi"] [data-slot="button"] {
+  border-radius: 3px;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+[data-ragam-gov="birokrasi"] [data-slot="button"][data-variant="default"] {
+  border-bottom: 2px solid color-mix(in oklab, var(--ragam-accent-strip) 70%, black);
+}
+[data-ragam-gov="birokrasi"] [data-slot="input"],
+[data-ragam-gov="birokrasi"] [data-slot="select"] {
+  border-radius: 3px;
+  border-width: 1.5px;
+}
+[data-ragam-gov="birokrasi"] [data-slot="badge"] {
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-radius: 2px;
+}
+[data-ragam-gov="birokrasi"] table thead {
+  background-color: color-mix(in oklab, var(--secondary) 75%, var(--muted));
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.6875rem;
+}
+[data-ragam-gov="birokrasi"] table tbody tr:nth-child(even) {
+  background-color: color-mix(in oklab, var(--muted) 45%, transparent);
+}
+
+/* 100% Protokoler Kenegaraan (State & Diplomatic Ceremonial Register) */
+[data-ragam-gov="protokoler"] {
+  --ragam-font-heading: "Newsreader", "Georgia", "Times New Roman", serif;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+}
+[data-ragam-gov="protokoler"] .ragam-gov-hero {
+  border-top: 5px solid var(--primary);
+  box-shadow: inset 0 2px 0 var(--ragam-gold);
+  border-bottom: 3px double color-mix(in oklab, var(--foreground) 30%, var(--border));
+  background-color: color-mix(in oklab, var(--background) 96%, oklch(0.84 0.12 85));
+  background-image: none;
+}
+.dark[data-ragam-gov="protokoler"] .ragam-gov-hero {
+  background-color: color-mix(in oklab, var(--background) 95%, oklch(0.32 0.05 85));
+}
+[data-ragam-gov="protokoler"] h1,
+[data-ragam-gov="protokoler"] h2,
+[data-ragam-gov="protokoler"] h3,
+[data-ragam-gov="protokoler"] [data-slot="card-title"] {
+  font-family: var(--ragam-font-heading);
+  letter-spacing: -0.015em;
+}
+[data-ragam-gov="protokoler"] [data-slot="card"] {
+  border-radius: 0px;
+  background-color: color-mix(in oklab, var(--card) 96%, oklch(0.84 0.12 85));
+  border: 1px solid color-mix(in oklab, var(--foreground) 24%, var(--border));
+  border-top: 4px double var(--ragam-kop-border);
+  outline: 1px solid color-mix(in oklab, var(--ragam-gold) 38%, transparent);
+  outline-offset: -5px;
+}
+.dark[data-ragam-gov="protokoler"] [data-slot="card"] {
+  background-color: color-mix(in oklab, var(--card) 94%, oklch(0.32 0.04 85));
+}
+[data-ragam-gov="protokoler"] [data-slot="card-header"] {
+  border-bottom: 3px double color-mix(in oklab, var(--foreground) 22%, var(--border));
+  margin-bottom: 0.75rem;
+}
+[data-ragam-gov="protokoler"] [data-slot="button"] {
+  border-radius: 0px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+[data-ragam-gov="protokoler"] [data-slot="button"][data-variant="default"] {
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ragam-gold) 45%, transparent);
+}
+[data-ragam-gov="protokoler"] [data-slot="input"],
+[data-ragam-gov="protokoler"] [data-slot="select"],
+[data-ragam-gov="protokoler"] [data-slot="badge"] {
+  border-radius: 0px;
+}
+[data-ragam-gov="protokoler"] [data-slot="badge"] {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border: 1px solid color-mix(in oklab, var(--ragam-gold) 40%, var(--border));
+}
+[data-ragam-gov="protokoler"] table {
+  border-collapse: collapse;
+}
+[data-ragam-gov="protokoler"] table thead {
+  border-bottom: 3px double var(--foreground);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-family: var(--ragam-font-heading);
+}

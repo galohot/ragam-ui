@@ -19,12 +19,14 @@ describe("@ragam-ui/mcp", () => {
       jsonrpc: "2.0",
       id: 3,
       method: "tools/call",
-      params: { name: "get_theme", arguments: { id: "prov-jakarta" } },
+      params: { name: "get_theme", arguments: { id: "prov-jakarta", gov: "birokrasi" } },
     });
     const text = (themeRes?.result as { content: { text: string }[] }).content[0]!.text;
     const payload = JSON.parse(text);
     expect(payload.audit.light.passesAA).toBe(true);
     expect(payload.css).toContain("DKI Jakarta");
+    expect(payload.css).toContain('[data-ragam-gov="birokrasi"]');
+    expect(payload.govDegree).toBe("birokrasi");
 
     const compRes = handleMcpRequest({
       jsonrpc: "2.0",

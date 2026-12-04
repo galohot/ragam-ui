@@ -1,7 +1,12 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { emitShadcnThemeJson, emitThemeCss } from "@ragam-ui/theme-engine";
+import {
+  GOV_DEGREES,
+  emitGovDegreeCss,
+  emitShadcnThemeJson,
+  emitThemeCss,
+} from "@ragam-ui/theme-engine";
 import { ALL_THEMES, THEME_COUNTS } from "./themes/index.js";
 import { REGISTRY_COMPONENTS } from "./components/index.js";
 import { getRegistryLibs } from "./components/libs.js";
@@ -91,7 +96,16 @@ const masterIndex = {
     themes: THEME_COUNTS,
     components: REGISTRY_COMPONENTS.length,
     libs: libs.length,
+    govDegrees: GOV_DEGREES.length,
   },
+  govDegrees: GOV_DEGREES.map((g) => ({
+    id: g.id,
+    level: g.level,
+    percent: g.percent,
+    label: g.label,
+    tagline: g.tagline,
+    useCase: g.useCase,
+  })),
   libs: libs.map((l) => ({
     name: l.name,
     title: l.title,
@@ -143,6 +157,7 @@ const cssBundle = [
 ].join("\n\n");
 
 writeFileSync(resolve(rDir, "themes.css"), cssBundle + "\n", "utf8");
+writeFileSync(resolve(rDir, "gov-degrees.css"), emitGovDegreeCss() + "\n", "utf8");
 
 // 6. Write /llms.txt (concise AI discovery index)
 const llmsTxt = `# ragam/ui
@@ -152,6 +167,7 @@ const llmsTxt = `# ragam/ui
 ## Machine-Readable Endpoints
 - Registry Index: /r/index.json
 - All Themes CSS: /r/themes.css
+- Gov Formality Degrees CSS: /r/gov-degrees.css (data-ragam-gov="modern|civic|birokrasi|protokoler")
 - Standalone Libs: /r/styles/default/utils.json, /r/styles/default/id-utils.json
 - Individual Theme JSON (shadcn schema): /r/themes/{id}.json
 - Individual Component JSON (shadcn schema): /r/styles/default/{name}.json

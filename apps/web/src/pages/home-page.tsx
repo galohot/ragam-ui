@@ -38,6 +38,7 @@ import {
   WilayahSelectPlayground,
 } from "@/components/id/indonesian-components";
 import { CoreComponentPlayground, DataTablePlayground } from "@/components/ui/shadcn-playgrounds";
+import { GovDegreeDial } from "@/components/docs/gov-degree-dial";
 import type { RoutePath } from "@/components/layout/site-chrome";
 import { cn } from "@/lib/cn";
 
@@ -64,12 +65,12 @@ const MONTHLY_SERIES = [
 type ExampleTab = "saas" | "dashboard" | "identitas" | "pembayaran" | "naskah";
 
 export function HomePage({ onNavigate }: { onNavigate: (path: RoutePath) => void }) {
-  const { activeTheme, customEmblemUrl, setThemeById, radius, setRadius } = useRagamTheme();
+  const { activeTheme, customEmblemUrl, setThemeById, govDegree } = useRagamTheme();
   const [exampleTab, setExampleTab] = React.useState<ExampleTab>("saas");
   const [amount, setAmount] = React.useState(1_750_000);
   const [copiedCmd, setCopiedCmd] = React.useState(false);
 
-  const cliCmd = `npx ragam-ui init --theme ${activeTheme.seed.id}`;
+  const cliCmd = `npx ragam-ui init --theme ${activeTheme.seed.id} --gov ${govDegree}`;
   const featuredThemes = FEATURED_THEME_IDS.map(
     (id) => ALL_THEMES.find((t) => t.seed.id === id)!
   ).filter(Boolean);
@@ -110,7 +111,7 @@ export function HomePage({ onNavigate }: { onNavigate: (path: RoutePath) => void
   return (
     <div className="space-y-14">
       {/* Hero Section */}
-      <section className="relative overflow-hidden border-b border-border bg-grid-hairline">
+      <section className="ragam-gov-hero relative overflow-hidden border-b border-border bg-grid-hairline transition-colors">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16">
           <div className="max-w-3xl space-y-5">
             <button
@@ -170,62 +171,51 @@ export function HomePage({ onNavigate }: { onNavigate: (path: RoutePath) => void
         </div>
       </section>
 
-      {/* Live Quick-Switch Identity Ribbon + shadcn-style Examples Showcase */}
+      {/* Live Quick-Switch Identity Ribbon + Gov Degree Dial + shadcn-style Examples Showcase */}
       <section className="mx-auto max-w-7xl space-y-5 px-4 sm:px-6">
-        <div className="flex flex-col gap-3 rounded-xl border border-border bg-card p-3.5 shadow-2xs lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex min-w-0 items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0">
-            <span className="shrink-0 pr-1 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-              Identity:
-            </span>
-            {featuredThemes.map((t) => {
-              const isActive = activeTheme.seed.id === t.seed.id;
-              return (
-                <button
-                  key={t.seed.id}
-                  type="button"
-                  onClick={() => setThemeById(t.seed.id)}
-                  className={cn(
-                    "inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-all",
-                    isActive
-                      ? "border-primary bg-secondary text-secondary-foreground shadow-2xs"
-                      : "border-transparent bg-muted/50 text-muted-foreground hover:bg-muted hover:text-foreground"
-                  )}
-                >
-                  <span className="inline-flex shrink-0 overflow-hidden rounded-full ring-1 ring-black/15">
-                    <span className="h-2.5 w-1.5" style={{ backgroundColor: t.seed.primary }} />
-                    <span className="h-2.5 w-1.5" style={{ backgroundColor: t.seed.accent }} />
-                  </span>
-                  {t.seed.shortName}
-                </button>
-              );
-            })}
-            <button
-              type="button"
-              onClick={() => onNavigate("/themes")}
-              className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-medium text-primary-ink hover:bg-muted"
-            >
-              +{ALL_THEMES.length - featuredThemes.length}
-            </button>
+        <div className="space-y-3 rounded-xl border border-border bg-card p-3.5 shadow-2xs">
+          <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+            <div className="flex min-w-0 items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0">
+              <span className="shrink-0 pr-1 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                Identity:
+              </span>
+              {featuredThemes.map((t) => {
+                const isActive = activeTheme.seed.id === t.seed.id;
+                return (
+                  <button
+                    key={t.seed.id}
+                    type="button"
+                    onClick={() => setThemeById(t.seed.id)}
+                    className={cn(
+                      "inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-all",
+                      isActive
+                        ? "border-primary bg-secondary text-secondary-foreground shadow-2xs"
+                        : "border-transparent bg-muted/50 text-muted-foreground hover:bg-muted hover:text-foreground"
+                    )}
+                  >
+                    <span className="inline-flex shrink-0 overflow-hidden rounded-full ring-1 ring-black/15">
+                      <span className="h-2.5 w-1.5" style={{ backgroundColor: t.seed.primary }} />
+                      <span className="h-2.5 w-1.5" style={{ backgroundColor: t.seed.accent }} />
+                    </span>
+                    {t.seed.shortName}
+                  </button>
+                );
+              })}
+              <button
+                type="button"
+                onClick={() => onNavigate("/themes")}
+                className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-medium text-primary-ink hover:bg-muted"
+              >
+                +{ALL_THEMES.length - featuredThemes.length}
+              </button>
+            </div>
+
+            <div className="shrink-0 border-t border-border pt-2.5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-3">
+              <GovDegreeDial compact />
+            </div>
           </div>
 
-          <div className="flex shrink-0 items-center gap-2 border-t border-border pt-2.5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-3">
-            <span className="text-[11px] text-muted-foreground">Radius:</span>
-            {["0rem", "0.375rem", "0.5rem", "0.75rem"].map((r) => (
-              <button
-                key={r}
-                type="button"
-                onClick={() => setRadius(r)}
-                className={cn(
-                  "cursor-pointer rounded border px-2 py-0.5 font-mono text-[11px]",
-                  radius === r
-                    ? "border-primary bg-primary text-primary-foreground"
-                    : "border-border text-muted-foreground hover:bg-muted"
-                )}
-              >
-                {r.replace("rem", "")}
-              </button>
-            ))}
-          </div>
+          <GovDegreeDial showDescription className="[&>div:first-child]:hidden" />
         </div>
 
         {/* Examples Navigation Tabs (shadcn/ui style) */}
