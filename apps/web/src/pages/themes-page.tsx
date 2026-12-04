@@ -12,6 +12,7 @@ import { Badge, Button, Card, Input } from "@/components/ui/primitives";
 import { GeometricEmblem } from "@/components/id/emblem";
 import { LogoPaletteBar } from "@/components/id/indonesian-components";
 import { CodeBlock, CliInstallTabs } from "@/components/docs/code-block";
+import { GovDegreeDial } from "@/components/docs/gov-degree-dial";
 import { cn } from "@/lib/cn";
 
 const CATEGORIES: { id: ThemeCategory | "all"; label: string; count: number }[] = [
@@ -24,7 +25,7 @@ const CATEGORIES: { id: ThemeCategory | "all"; label: string; count: number }[] 
 ];
 
 export function ThemesPage() {
-  const { activeTheme, setThemeById, mode, swapped, toggleSwap, getShareUrl } = useRagamTheme();
+  const { activeTheme, setThemeById, mode, govDegree, swapped, toggleSwap, getShareUrl } = useRagamTheme();
   const [category, setCategory] = React.useState<ThemeCategory | "all">("all");
   const [query, setQuery] = React.useState("");
   const [exportTab, setExportTab] = React.useState<"css" | "json" | "cli">("css");
@@ -39,8 +40,9 @@ export function ThemesPage() {
       emitThemeCss(activeTheme, {
         format: cssFormat,
         includeThemeBlock: cssFormat === "oklch",
+        gov: govDegree,
       }),
-    [activeTheme, cssFormat]
+    [activeTheme, cssFormat, govDegree]
   );
 
   const jsonOutput = React.useMemo(
@@ -297,6 +299,11 @@ export function ThemesPage() {
                   </div>
                 </div>
 
+                {/* Gov Formality Degree Dial */}
+                <div className="rounded-lg border border-border bg-muted/35 p-3">
+                  <GovDegreeDial showDescription />
+                </div>
+
                 {/* Swap Primary/Accent & Copy Share URL */}
                 <div className="flex flex-wrap gap-2">
                   <Button size="sm" variant={swapped ? "default" : "outline"} onClick={toggleSwap} className="flex-1">
@@ -411,11 +418,11 @@ export function ThemesPage() {
                   {exportTab === "cli" && (
                     <div className="space-y-2">
                       <CliInstallTabs
-                        command={`ragam-ui init --theme ${activeTheme.seed.id}${swapped ? " --swap" : ""}`}
+                        command={`ragam-ui init --theme ${activeTheme.seed.id} --gov ${govDegree}${swapped ? " --swap" : ""}`}
                         shadcnUrl={`https://staging.ragam-ui.pages.dev/r/themes/${activeTheme.seed.id}.json`}
                       />
                       <CliInstallTabs
-                        command={`ragam-ui theme ${activeTheme.seed.id} --format ${cssFormat}${swapped ? " --swap" : ""}`}
+                        command={`ragam-ui theme ${activeTheme.seed.id} --format ${cssFormat} --gov ${govDegree}${swapped ? " --swap" : ""}`}
                       />
                     </div>
                   )}

@@ -4,6 +4,8 @@ import {
   compileTheme,
   emitShadcnThemeJson,
   emitThemeCss,
+  isGovDegree,
+  type GovDegree,
   type ThemeCategory,
 } from "@ragam-ui/theme-engine";
 import {
@@ -52,7 +54,12 @@ export const MCP_TOOLS = [
       type: "object",
       required: ["id"],
       properties: {
-        id: { type: "string", description: "Theme ID, e.g. indonesia, kemenkeu, prov-jakarta, bps." },
+        id: { type: "string", description: "Theme ID, e.g. indonesia, kemenlu, kemenkeu, prov-jakarta." },
+        gov: {
+          type: "string",
+          enum: ["modern", "civic", "birokrasi", "protokoler"],
+          description: "Optional Gov Formality Degree (0% modern -> 35% civic -> 70% birokrasi -> 100% protokoler).",
+        },
       },
     },
   },
@@ -149,6 +156,7 @@ export function handleMcpRequest(req: JsonRpcRequest): JsonRpcResponse | null {
           error: { code: -32602, message: `Theme "${String(args.id)}" not found.` },
         };
       }
+      const gov = typeof args.gov === "string" && isGovDegree(args.gov) ? (args.gov as GovDegree) : undefined;
       return {
         jsonrpc: "2.0",
         id,
@@ -159,7 +167,8 @@ export function handleMcpRequest(req: JsonRpcRequest): JsonRpcResponse | null {
               text: JSON.stringify(
                 {
                   registryJson: emitShadcnThemeJson(theme),
-                  css: emitThemeCss(theme, { includeThemeBlock: true }),
+                  govDegree: gov ?? null,
+                  css: emitThemeCss(theme, { includeThemeBlock: true, gov }),
                   audit: theme.audit,
                 },
                 null,

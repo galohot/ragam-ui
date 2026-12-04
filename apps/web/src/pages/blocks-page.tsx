@@ -18,6 +18,7 @@ import {
 } from "@/components/id/indonesian-components";
 import { CoreComponentPlayground, DataTablePlayground } from "@/components/ui/shadcn-playgrounds";
 import { CliInstallTabs, CodeBlock } from "@/components/docs/code-block";
+import { GovDegreeDial } from "@/components/docs/gov-degree-dial";
 import { cn } from "@/lib/cn";
 
 type ViewportSize = "desktop" | "tablet" | "mobile";
@@ -150,6 +151,9 @@ export function BlocksPage() {
           Blok halaman siap pakai (SaaS umum maupun portal K/L/P/D) dengan tab Preview/Code,
           penguji responsif Desktop/Tablet/Mobile, dan pewarisan token OKLCH penuh.
         </p>
+        <div className="pt-2">
+          <GovDegreeDial showDescription />
+        </div>
       </div>
 
       {/* Block 1: General SaaS Workspace & Billing */}

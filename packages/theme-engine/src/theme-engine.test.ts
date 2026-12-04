@@ -158,4 +158,20 @@ describe("@ragam-ui/theme-engine", () => {
     expect(swapped.audit.light.passesAA).toBe(true);
     expect(swapped.audit.dark.passesAA).toBe(true);
   });
+
+  it("emits all 4 Gov Register degrees (modern, civic, birokrasi, protokoler)", async () => {
+    const { GOV_DEGREES, emitGovDegreeCss } = await import("./index.js");
+    expect(GOV_DEGREES.map((g) => g.id)).toEqual([
+      "modern",
+      "civic",
+      "birokrasi",
+      "protokoler",
+    ]);
+    const allCss = emitGovDegreeCss();
+    expect(allCss).toContain('[data-ragam-gov="modern"]');
+    expect(allCss).toContain('[data-ragam-gov="civic"]');
+    expect(allCss).toContain('[data-ragam-gov="birokrasi"]');
+    expect(allCss).toContain('[data-ragam-gov="protokoler"]');
+    expect(allCss).toContain("Newsreader");
+  });
 });

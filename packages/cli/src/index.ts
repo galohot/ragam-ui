@@ -6,7 +6,9 @@ import {
   emitShadcnThemeJson,
   emitThemeCss,
   extractPaletteFromSvg,
+  isGovDegree,
   swapPrimaryAccent,
+  type GovDegree,
   type ThemeCategory,
 } from "@ragam-ui/theme-engine";
 import {
@@ -110,6 +112,7 @@ export function runCli(argv: string[], cwd = process.cwd()): { exitCode: number;
     | "oklch"
     | "hsl"
     | "hex";
+  const govFlag = typeof flags.gov === "string" && isGovDegree(flags.gov) ? (flags.gov as GovDegree) : undefined;
 
   if (command === "init") {
     const themeId = typeof flags.theme === "string" ? flags.theme : DEFAULT_THEME_ID;
@@ -132,6 +135,7 @@ export function runCli(argv: string[], cwd = process.cwd()): { exitCode: number;
             $schema: "https://staging.ragam-ui.pages.dev/r/index.json",
             theme: theme.seed.id,
             format,
+            gov: govFlag ?? "civic",
             swapped: Boolean(flags.swap),
             tailwindCss: "src/ragam-theme.css",
             componentsDir: "src/components",
@@ -143,7 +147,7 @@ export function runCli(argv: string[], cwd = process.cwd()): { exitCode: number;
       );
       writeFileSync(
         cssPath,
-        emitThemeCss(theme, { format, includeThemeBlock: format === "oklch" }) + "\n",
+        emitThemeCss(theme, { format, includeThemeBlock: format === "oklch", gov: govFlag }) + "\n",
         "utf8"
       );
     }
@@ -202,7 +206,7 @@ export function runCli(argv: string[], cwd = process.cwd()): { exitCode: number;
     }
     return {
       exitCode: 0,
-      output: emitThemeCss(theme, { format, includeThemeBlock: format === "oklch" }),
+      output: emitThemeCss(theme, { format, includeThemeBlock: format === "oklch", gov: govFlag }),
     };
   }
 

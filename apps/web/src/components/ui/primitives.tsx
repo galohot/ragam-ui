@@ -31,6 +31,8 @@ export function Button({
   return (
     <button
       type={type}
+      data-slot="button"
+      data-variant={variant}
       className={cn(
         "inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50",
         BUTTON_VARIANTS[variant],
@@ -56,6 +58,8 @@ export function Badge({
 }: React.HTMLAttributes<HTMLSpanElement> & { variant?: keyof typeof BADGE_VARIANTS }) {
   return (
     <span
+      data-slot="badge"
+      data-variant={variant}
       className={cn(
         "inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[11px] font-medium tracking-tight transition-colors",
         BADGE_VARIANTS[variant],
@@ -69,6 +73,7 @@ export function Badge({
 export function Card({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
+      data-slot="card"
       className={cn(
         "min-w-0 max-w-full rounded-xl border border-border bg-card text-card-foreground shadow-2xs",
         className
@@ -79,12 +84,13 @@ export function Card({ className, ...props }: React.HTMLAttributes<HTMLDivElemen
 }
 
 export function CardHeader({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn("flex flex-col space-y-1 p-5 pb-3", className)} {...props} />;
+  return <div data-slot="card-header" className={cn("flex flex-col space-y-1 p-5 pb-3", className)} {...props} />;
 }
 
 export function CardTitle({ className, ...props }: React.HTMLAttributes<HTMLHeadingElement>) {
   return (
     <h3
+      data-slot="card-title"
       className={cn("font-display text-sm font-semibold tracking-tight text-card-foreground", className)}
       {...props}
     />
@@ -92,11 +98,11 @@ export function CardTitle({ className, ...props }: React.HTMLAttributes<HTMLHead
 }
 
 export function CardDescription({ className, ...props }: React.HTMLAttributes<HTMLParagraphElement>) {
-  return <p className={cn("text-xs text-muted-foreground", className)} {...props} />;
+  return <p data-slot="card-description" className={cn("text-xs text-muted-foreground", className)} {...props} />;
 }
 
 export function CardContent({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn("p-5 pt-2", className)} {...props} />;
+  return <div data-slot="card-content" className={cn("p-5 pt-2", className)} {...props} />;
 }
 
 export function Input({
@@ -105,6 +111,7 @@ export function Input({
 }: React.InputHTMLAttributes<HTMLInputElement>) {
   return (
     <input
+      data-slot="input"
       className={cn(
         "flex h-9 w-full rounded-md border border-input bg-background px-3 py-1.5 text-sm text-foreground shadow-2xs transition-colors placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50",
         className
@@ -120,6 +127,7 @@ export function Select({
 }: React.SelectHTMLAttributes<HTMLSelectElement>) {
   return (
     <select
+      data-slot="select"
       className={cn(
         "flex h-9 w-full min-w-0 max-w-full rounded-md border border-input bg-background px-2.5 py-1.5 text-sm text-foreground shadow-2xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50",
         className

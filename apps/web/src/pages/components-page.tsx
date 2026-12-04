@@ -4,6 +4,7 @@ import { REGISTRY_COMPONENTS } from "@ragam-ui/registry";
 import { useRagamTheme } from "@/lib/theme-context";
 import { Badge, Card, Input } from "@/components/ui/primitives";
 import { CliInstallTabs, CodeBlock } from "@/components/docs/code-block";
+import { GovDegreeDial } from "@/components/docs/gov-degree-dial";
 import { GeometricEmblem } from "@/components/id/emblem";
 import {
   AntreanTicketPlayground,
@@ -348,9 +349,9 @@ export function ComponentsPage({
               shadcnUrl={`https://staging.ragam-ui.pages.dev/r/styles/default/${active.name}.json`}
             />
 
-            {/* Preview / Code Switcher */}
+            {/* Preview / Code Switcher + Live Gov Degree Dial */}
             <div className="space-y-3">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="inline-flex gap-1 rounded-lg bg-muted p-1">
                   <button
                     type="button"
@@ -377,9 +378,7 @@ export function ComponentsPage({
                     Code
                   </button>
                 </div>
-                <span className="text-xs text-muted-foreground">
-                  Active theme: <strong className="text-foreground">{activeTheme.seed.shortName}</strong>
-                </span>
+                <GovDegreeDial compact />
               </div>
 
               {tab === "preview" ? (
