@@ -36,3 +36,6 @@ jobs:
 
       - name: Build packages, registry artifacts, and web app
         run: pnpm build
+
+      - name: Run WCAG 2.1 AA axe-core accessibility gate
+        run: pnpm a11y:check

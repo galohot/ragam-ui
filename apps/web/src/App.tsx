@@ -3,6 +3,7 @@ import { COMPONENTS_BY_NAME } from "@ragam-ui/registry";
 import { ThemeProvider } from "@/lib/theme-context";
 import { SiteFooter, SiteHeader, type RoutePath } from "@/components/layout/site-chrome";
 import { CommandPalette } from "@/components/layout/command-palette";
+import { LiveGovMasthead } from "@/components/id/national-gov-playgrounds";
 
 const HomePage = React.lazy(() =>
   import("@/pages/home-page").then((m) => ({ default: m.HomePage }))
@@ -119,13 +120,20 @@ function AppShell() {
 
   return (
     <div className="flex min-h-screen flex-col overflow-x-clip bg-background text-foreground">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-primary-foreground focus:shadow-md focus:outline-none focus:ring-2 focus:ring-ring"
+      >
+        Lewati ke konten utama
+      </a>
+      <LiveGovMasthead />
       <SiteHeader
         currentPath={route}
         onNavigate={navigate}
         onOpenSearch={() => setSearchOpen(true)}
       />
 
-      <main className="min-w-0 flex-1">
+      <main id="main-content" tabIndex={-1} className="min-w-0 flex-1 outline-none">
         <React.Suspense fallback={<PageFallback />}>
           {route === "/" && <HomePage onNavigate={navigate} />}
           {route === "/themes" && <ThemesPage />}

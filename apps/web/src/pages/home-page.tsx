@@ -642,7 +642,11 @@ export function HomePage({ onNavigate }: { onNavigate: (path: RoutePath) => void
                   registry:theme
                 </span>
               </div>
-              <pre className="max-h-72 overflow-auto p-4 font-mono text-[11px] leading-relaxed text-zinc-200">
+              <pre
+                tabIndex={0}
+                aria-label="Theme registry JSON preview"
+                className="max-h-72 overflow-auto p-4 font-mono text-[11px] leading-relaxed text-zinc-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
                 <code>{registryPreview}</code>
               </pre>
             </div>

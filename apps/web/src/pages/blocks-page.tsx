@@ -17,6 +17,15 @@ import {
   WilayahSelectPlayground,
 } from "@/components/id/indonesian-components";
 import { CoreComponentPlayground, DataTablePlayground } from "@/components/ui/shadcn-playgrounds";
+import {
+  ConfirmationPanelPlayground,
+  ErrorSummaryPlayground,
+  ExitPageButtonPlayground,
+  GovFooterPlayground,
+  PhaseBannerPlayground,
+  SummaryListPlayground,
+  TaskListPlayground,
+} from "@/components/id/national-gov-playgrounds";
 import { CliInstallTabs, CodeBlock } from "@/components/docs/code-block";
 import { GovDegreeDial } from "@/components/docs/gov-degree-dial";
 import { cn } from "@/lib/cn";
@@ -413,6 +422,55 @@ export function PnbpCheckoutBlock() {
               amount={pnbpAmount}
             />
           </div>
+        </div>
+      </BlockFrame>
+
+      {/* Block 6: Citizen Transactional Journey (GOV.UK / KRDS / SPBE Patterns) */}
+      <BlockFrame
+        index="06"
+        id="block:citizen-service-journey"
+        title="Alur Layanan Warga Lengkap (SPBE / GOV.UK Pattern)"
+        description="Pola end-to-end berstandar internasional: Phase Banner, Task List, Error Summary, Check Your Answers (Summary List), Keluar Cepat, Confirmation Panel siap cetak A4, dan Footer Instansi."
+        installCommand="ragam-ui add gov-masthead phase-banner task-list error-summary summary-list confirmation-panel exit-page-button gov-footer"
+        code={`import { PhaseBanner } from "@/components/ragam/phase-banner";
+import { TaskList } from "@/components/ragam/task-list";
+import { ErrorSummary } from "@/components/ragam/error-summary";
+import { SummaryList } from "@/components/ragam/summary-list";
+import { ConfirmationPanel } from "@/components/ragam/confirmation-panel";
+import { GovFooter } from "@/components/ragam/gov-footer";
+
+export function CitizenServiceJourneyBlock() {
+  return (
+    <div className="space-y-6">
+      <PhaseBanner phase="BETA" />
+      <TaskList items={[{ id: "1", title: "Verifikasi NIK", status: "done" }]} />
+      <SummaryList rows={[{ key: "Nama", value: "Siti Rahmawati" }]} />
+      <ConfirmationPanel referenceCode="REG-2026-08142" />
+      <GovFooter institution="${activeTheme.seed.name}" />
+    </div>
+  );
+}`}
+      >
+        <div className="space-y-5">
+          <PhaseBannerPlayground />
+          <div className="grid gap-5 lg:grid-cols-12">
+            <div className="min-w-0 space-y-5 lg:col-span-6">
+              <Card className="p-5">
+                <TaskListPlayground />
+              </Card>
+              <Card className="p-5">
+                <ErrorSummaryPlayground />
+              </Card>
+              <ExitPageButtonPlayground />
+            </div>
+            <div className="min-w-0 space-y-5 lg:col-span-6">
+              <Card className="p-5">
+                <SummaryListPlayground />
+              </Card>
+              <ConfirmationPanelPlayground />
+            </div>
+          </div>
+          <GovFooterPlayground />
         </div>
       </BlockFrame>
     </div>

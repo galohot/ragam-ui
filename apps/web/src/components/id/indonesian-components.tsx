@@ -31,6 +31,7 @@ import type { CompiledTheme } from "@ragam-ui/theme-engine";
 import { Badge, Button, Card, Input, Select } from "@/components/ui/primitives";
 import { GeometricEmblem } from "./emblem";
 import { cn } from "@/lib/cn";
+import { useRagamTheme } from "@/lib/theme-context";
 
 export function LogoPaletteBar({
   theme,
@@ -793,44 +794,69 @@ export function LayananCardPlayground({
 }
 
 export function SpbeToolbarPlayground() {
-  const [scale, setScale] = React.useState(100);
-  const [underlineLinks, setUnderlineLinks] = React.useState(false);
+  const {
+    fontScale,
+    setFontScale,
+    highContrast,
+    setHighContrast,
+    reducedMotion,
+    setReducedMotion,
+    locale,
+    setLocale,
+  } = useRagamTheme();
 
   return (
-    <div className="space-y-2.5 rounded-xl border border-border bg-muted/35 p-3.5">
+    <div
+      role="region"
+      aria-label="Pengaturan Aksesibilitas SPBE"
+      className="space-y-2.5 rounded-xl border border-border bg-muted/35 p-3.5"
+    >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="inline-flex items-center gap-1.5 text-xs font-medium text-foreground">
           <Sparkles className="h-3.5 w-3.5 text-primary-ink" />
-          Bilah Aksesibilitas SPBE
+          {locale === "en" ? "SPBE Accessibility Controls (Live)" : "Bilah Aksesibilitas SPBE (Aktif)"}
         </span>
         <div className="flex flex-wrap items-center gap-1.5">
-          <Button size="sm" variant="outline" onClick={() => setScale((s) => Math.max(90, s - 10))}>
-            A-
-          </Button>
-          <Button size="sm" variant="outline" onClick={() => setScale(100)}>
-            {scale}%
-          </Button>
-          <Button size="sm" variant="outline" onClick={() => setScale((s) => Math.min(130, s + 10))}>
-            A+
+          {([100, 115, 130] as const).map((pct) => (
+            <Button
+              key={pct}
+              size="sm"
+              variant={fontScale === pct ? "default" : "outline"}
+              aria-pressed={fontScale === pct}
+              onClick={() => setFontScale(pct)}
+            >
+              {pct}%
+            </Button>
+          ))}
+          <Button
+            size="sm"
+            variant={highContrast ? "default" : "outline"}
+            aria-pressed={highContrast}
+            onClick={() => setHighContrast(!highContrast)}
+          >
+            {locale === "en" ? "AAA Contrast" : "Kontras AAA"}
           </Button>
           <Button
             size="sm"
-            variant={underlineLinks ? "default" : "outline"}
-            onClick={() => setUnderlineLinks((v) => !v)}
+            variant={reducedMotion ? "default" : "outline"}
+            aria-pressed={reducedMotion}
+            onClick={() => setReducedMotion(!reducedMotion)}
           >
-            Garis Tautan
+            {locale === "en" ? "Reduce Motion" : "Kurangi Gerak"}
+          </Button>
+          <Button
+            size="sm"
+            variant="outline"
+            onClick={() => setLocale(locale === "id" ? "en" : "id")}
+          >
+            {locale.toUpperCase()}
           </Button>
         </div>
       </div>
-      <p
-        style={{ fontSize: `${scale}%` }}
-        className="text-xs leading-relaxed text-muted-foreground transition-all"
-      >
-        Layanan informasi publik wajib mudah dibaca seluruh warga negara.{" "}
-        <span className={cn("font-medium text-primary-ink", underlineLinks && "underline underline-offset-4")}>
-          Lihat standar aksesibilitas WCAG 2.1 AA
-        </span>
-        .
+      <p className="text-xs leading-relaxed text-muted-foreground">
+        {locale === "en"
+          ? "Changes apply live to the entire portal root (font scale, AAA contrast borders, reduced motion, and lang) and persist in localStorage."
+          : "Pengaturan di atas aktif langsung ke seluruh halaman (skala teks, kontras tinggi AAA, kurangi gerak, dan bahasa) serta tersimpan otomatis."}
       </p>
     </div>
   );

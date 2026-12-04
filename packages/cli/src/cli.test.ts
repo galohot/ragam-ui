@@ -29,6 +29,12 @@ describe("@ragam-ui/cli", () => {
     expect(badGov.exitCode).toBe(1);
     expect(badGov.output).toContain('Unknown --gov "invalid"');
 
+    const dtcg = runCli(["theme", "kemenlu", "--format", "tokens", "--gov", "protokoler"]);
+    expect(dtcg.exitCode).toBe(0);
+    const parsedTokens = JSON.parse(dtcg.output);
+    expect(parsedTokens.$extensions["dev.ragam-ui"].govDegree).toBe("protokoler");
+    expect(parsedTokens.color.light.primary.$type).toBe("color");
+
     const swappedFirst = runCli(["theme", "--swap", "kemenlu", "--format", "hsl"]);
     expect(swappedFirst.exitCode).toBe(0);
     expect(swappedFirst.output).toBe(hslSwapped.output);

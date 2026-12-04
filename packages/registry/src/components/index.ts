@@ -1,4 +1,5 @@
 import { CORE_SHADCN_COMPONENTS } from "./core.js";
+import { NATIONAL_GOV_PATTERNS } from "./national-patterns.js";
 
 export interface ComponentPropSpec {
   name: string;
@@ -506,24 +507,62 @@ export function NomorSuratPreview() {
   },
   {
     name: "spbe-toolbar",
-    title: "SPBE Accessibility Bar",
+    title: "SPBE Accessibility & Display Bar",
     category: "public-sector",
     description:
-      "Bilah aksesibilitas standar portal publik Indonesia untuk skala huruf (A-/A/A+) dan garis bawah tautan.",
+      "Bilah pengaturan aksesibilitas & bahasa aktif (setara DSFR Paramètres d'affichage / India UX4G) untuk skala huruf 100%/115%/130%, mode kontras tinggi AAA, kurangi animasi, dan pengalih ID/EN.",
     dependencies: ["lucide-react"],
     registryDependencies: ["button"],
-    aiRules: ["Provide SPBE accessibility controls on citizen-facing portals."],
-    props: [{ name: "onScaleChange", type: "(pct: number) => void", description: "Adjusts reading scale." }],
+    aiRules: [
+      "Wire spbe-toolbar controls directly to document.documentElement data attributes (data-ragam-scale, data-ragam-contrast, data-ragam-motion, and lang) persisted in localStorage.",
+    ],
+    props: [
+      { name: "scale", type: "100 | 115 | 130", defaultValue: "100", description: "Root font scale percentage." },
+      { name: "highContrast", type: "boolean", defaultValue: "false", description: "Enables high-contrast AAA borders and underlined links." },
+      { name: "reducedMotion", type: "boolean", defaultValue: "false", description: "Disables CSS transitions and animations." },
+      { name: "locale", type: "'id' | 'en'", defaultValue: "'id'", description: "Active ID/EN language." },
+    ],
     files: [
       {
         path: "components/ragam/spbe-toolbar.tsx",
-        content: `export function SpbeToolbar({ scale, onScaleChange }: { scale: number; onScaleChange: (n: number) => void }) {
+        content: `export function SpbeToolbar({
+  scale,
+  onScaleChange,
+  highContrast,
+  onHighContrastChange,
+  reducedMotion,
+  onReducedMotionChange,
+  locale = "id",
+  onLocaleChange,
+}: {
+  scale: 100 | 115 | 130;
+  onScaleChange: (n: 100 | 115 | 130) => void;
+  highContrast: boolean;
+  onHighContrastChange: (v: boolean) => void;
+  reducedMotion: boolean;
+  onReducedMotionChange: (v: boolean) => void;
+  locale?: "id" | "en";
+  onLocaleChange?: (l: "id" | "en") => void;
+}) {
   return (
-    <div className="flex items-center gap-2 rounded-lg border border-border bg-muted/40 px-3 py-2 text-xs">
-      <span>Aksesibilitas SPBE:</span>
-      <button onClick={() => onScaleChange(scale - 10)} className="rounded border px-2 py-0.5">A-</button>
-      <button onClick={() => onScaleChange(100)} className="rounded border px-2 py-0.5">{scale}%</button>
-      <button onClick={() => onScaleChange(scale + 10)} className="rounded border px-2 py-0.5">A+</button>
+    <div role="region" aria-label="Pengaturan Aksesibilitas SPBE" className="flex flex-wrap items-center gap-2 rounded-lg border border-border bg-muted/40 px-3 py-2 text-xs">
+      <span className="font-semibold text-foreground">Aksesibilitas SPBE:</span>
+      {([100, 115, 130] as const).map((pct) => (
+        <button key={pct} type="button" aria-pressed={scale === pct} onClick={() => onScaleChange(pct)} className={\`cursor-pointer rounded border px-2 py-0.5 font-mono \${scale === pct ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background"}\`}>
+          {pct}%
+        </button>
+      ))}
+      <button type="button" aria-pressed={highContrast} onClick={() => onHighContrastChange(!highContrast)} className={\`cursor-pointer rounded border px-2 py-0.5 \${highContrast ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background"}\`}>
+        Kontras AAA
+      </button>
+      <button type="button" aria-pressed={reducedMotion} onClick={() => onReducedMotionChange(!reducedMotion)} className={\`cursor-pointer rounded border px-2 py-0.5 \${reducedMotion ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background"}\`}>
+        Kurangi Gerak
+      </button>
+      {onLocaleChange && (
+        <button type="button" onClick={() => onLocaleChange(locale === "id" ? "en" : "id")} className="cursor-pointer rounded border border-border bg-background px-2 py-0.5 font-mono">
+          {locale.toUpperCase()}
+        </button>
+      )}
     </div>
   );
 }`,
@@ -585,6 +624,9 @@ export function NomorSuratPreview() {
       },
     ],
   },
+
+  // ======================== NATIONAL TRUST CHROME & CITIZEN PATTERNS (9) ========================
+  ...NATIONAL_GOV_PATTERNS,
 
   // ======================== CORE SHADCN PRIMITIVES (55) ========================
   ...CORE_SHADCN_COMPONENTS,

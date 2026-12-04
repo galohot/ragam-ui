@@ -928,7 +928,7 @@ export function CoreComponentPlayground({ name }: { name: string }) {
           </div>
           <div className="flex items-center gap-3 text-xs text-muted-foreground">
             <span>Adjust split:</span>
-            <input type="range" min={20} max={75} value={split} onChange={(e) => setSplit(Number(e.target.value))} className="w-44 accent-primary" />
+            <input type="range" aria-label="Split panel width percentage" min={20} max={75} value={split} onChange={(e) => setSplit(Number(e.target.value))} className="w-44 accent-primary" />
           </div>
         </div>
       );
@@ -1057,7 +1057,7 @@ export function CoreComponentPlayground({ name }: { name: string }) {
             <span className="font-medium text-foreground">Max Budget Filter</span>
             <span className="font-mono font-semibold text-foreground">{formatRupiah(sliderVal * 100_000)}</span>
           </div>
-          <input type="range" min={10} max={100} value={sliderVal} onChange={(e) => setSliderVal(Number(e.target.value))} className="w-full accent-primary" />
+          <input type="range" aria-label="Maximum budget filter" min={10} max={100} value={sliderVal} onChange={(e) => setSliderVal(Number(e.target.value))} className="w-full accent-primary" />
         </div>
       );
 

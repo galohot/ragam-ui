@@ -23,6 +23,17 @@ import {
   TanggalMerahCalendarPlayground,
   WilayahSelectPlayground,
 } from "@/components/id/indonesian-components";
+import {
+  ConfirmationPanelPlayground,
+  ErrorSummaryPlayground,
+  ExitPageButtonPlayground,
+  GovFooterPlayground,
+  LiveGovMasthead,
+  PhaseBannerPlayground,
+  SkipLinkPlayground,
+  SummaryListPlayground,
+  TaskListPlayground,
+} from "@/components/id/national-gov-playgrounds";
 import { CoreComponentPlayground } from "@/components/ui/shadcn-playgrounds";
 import { cn } from "@/lib/cn";
 
@@ -166,6 +177,24 @@ export function ComponentsPage({
             <LogoPaletteBar theme={activeTheme} height="h-2" showLabels />
           </div>
         );
+      case "gov-masthead":
+        return <LiveGovMasthead forceShow />;
+      case "gov-footer":
+        return <GovFooterPlayground />;
+      case "phase-banner":
+        return <PhaseBannerPlayground />;
+      case "skip-link":
+        return <SkipLinkPlayground />;
+      case "exit-page-button":
+        return <ExitPageButtonPlayground />;
+      case "error-summary":
+        return <ErrorSummaryPlayground />;
+      case "summary-list":
+        return <SummaryListPlayground />;
+      case "task-list":
+        return <TaskListPlayground />;
+      case "confirmation-panel":
+        return <ConfirmationPanelPlayground />;
       default:
         return <CoreComponentPlayground name={name} />;
     }

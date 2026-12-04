@@ -43,7 +43,7 @@ export function GovDegreeDial({
                     : "text-muted-foreground hover:bg-background/70 hover:text-foreground"
                 )}
               >
-                <span className="font-mono text-[10px] opacity-80">{deg.percent}%</span>
+                <span className="font-mono text-[10px]">{deg.percent}%</span>
                 <span>{compact ? deg.shortLabel : deg.shortLabel}</span>
               </button>
             );

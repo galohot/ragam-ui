@@ -34,7 +34,11 @@ export function CodeBlock({
           {copied ? "Copied" : "Copy"}
         </button>
       </div>
-      <pre className={cn("w-full max-w-full overflow-auto p-4 font-mono text-xs leading-relaxed text-zinc-200", maxHeight)}>
+      <pre
+        tabIndex={0}
+        aria-label={label ?? "Code snippet"}
+        className={cn("w-full max-w-full overflow-auto p-4 font-mono text-xs leading-relaxed text-zinc-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring", maxHeight)}
+      >
         <code>{code}</code>
       </pre>
     </div>

@@ -12,10 +12,13 @@
     "build": "pnpm build:packages && pnpm build:web",
     "dev": "pnpm --filter @ragam-ui/web dev",
     "test": "vitest run",
-    "typecheck": "pnpm -r typecheck"
+    "typecheck": "pnpm -r typecheck",
+    "a11y:check": "node scripts/a11y-check.mjs"
   },
   "devDependencies": {
     "@types/node": "^22.15.0",
+    "axe-core": "^4.14.1",
+    "playwright-core": "^1.65.2",
     "tsx": "^4.19.3",
     "typescript": "^5.8.3",
     "vitest": "^3.1.2"

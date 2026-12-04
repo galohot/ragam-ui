@@ -1,8 +1,9 @@
 import * as React from "react";
-import { ArrowLeftRight, Check, CheckCircle2, Copy, ExternalLink, Link2, Search, SlidersHorizontal } from "lucide-react";
+import { ArrowLeftRight, Check, CheckCircle2, Copy, Download, ExternalLink, Link2, Search, SlidersHorizontal } from "lucide-react";
 import {
   emitShadcnThemeJson,
   emitThemeCss,
+  emitW3cDesignTokens,
   type CompiledTheme,
   type ThemeCategory,
 } from "@ragam-ui/theme-engine";
@@ -28,7 +29,7 @@ export function ThemesPage() {
   const { activeTheme, setThemeById, mode, govDegree, swapped, toggleSwap, getShareUrl } = useRagamTheme();
   const [category, setCategory] = React.useState<ThemeCategory | "all">("all");
   const [query, setQuery] = React.useState("");
-  const [exportTab, setExportTab] = React.useState<"css" | "json" | "cli">("css");
+  const [exportTab, setExportTab] = React.useState<"css" | "tokens" | "json" | "cli">("css");
   const [cssFormat, setCssFormat] = React.useState<"oklch" | "hsl" | "hex">("oklch");
   const [copiedId, setCopiedId] = React.useState<string | null>(null);
   const [copiedShare, setCopiedShare] = React.useState(false);
@@ -49,6 +50,21 @@ export function ThemesPage() {
     () => JSON.stringify(emitShadcnThemeJson(activeTheme), null, 2),
     [activeTheme]
   );
+
+  const tokensOutput = React.useMemo(
+    () => JSON.stringify(emitW3cDesignTokens(activeTheme, govDegree), null, 2),
+    [activeTheme, govDegree]
+  );
+
+  const downloadTokensFile = () => {
+    const blob = new Blob([tokensOutput + "\n"], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${activeTheme.seed.id}-${govDegree}.tokens.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
 
   const copyQuickCss = (theme: CompiledTheme) => {
     navigator.clipboard?.writeText(emitThemeCss(theme, { includeThemeBlock: true }));
@@ -121,23 +137,19 @@ export function ThemesPage() {
               return (
                 <div
                   key={theme.seed.id}
-                  onClick={() => setThemeById(theme.seed.id)}
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      setThemeById(theme.seed.id);
-                    }
-                  }}
                   className={cn(
-                    "group relative flex cursor-pointer flex-col justify-between rounded-xl border bg-card p-4 text-left transition-all",
+                    "group relative flex flex-col justify-between rounded-xl border bg-card p-4 text-left transition-all",
                     isSelected
                       ? "border-primary ring-2 ring-primary/25"
                       : "border-border hover:border-primary/45"
                   )}
                 >
-                  <div className="space-y-3">
+                  <button
+                    type="button"
+                    onClick={() => setThemeById(theme.seed.id)}
+                    aria-pressed={isSelected}
+                    className="w-full cursor-pointer space-y-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex min-w-0 items-center gap-3">
                         <GeometricEmblem
@@ -167,7 +179,7 @@ export function ThemesPage() {
                     <p className="line-clamp-2 text-xs leading-relaxed text-muted-foreground">
                       {theme.seed.tagline}
                     </p>
-                  </div>
+                  </button>
 
                   <div className="mt-3.5 flex items-center justify-between border-t border-border pt-2.5">
                     <div className="flex items-center gap-1.5 font-mono text-[10px] text-muted-foreground">
@@ -178,10 +190,7 @@ export function ThemesPage() {
 
                     <button
                       type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        copyQuickCss(theme);
-                      }}
+                      onClick={() => copyQuickCss(theme)}
                       className="inline-flex cursor-pointer items-center gap-1 rounded px-2 py-1 font-mono text-[10px] text-muted-foreground hover:bg-muted hover:text-foreground"
                     >
                       {copiedId === theme.seed.id ? (
@@ -355,8 +364,9 @@ export function ThemesPage() {
                   <div className="flex gap-1 rounded-lg bg-muted p-1">
                     {(
                       [
-                        { id: "css", label: "Tailwind v4 CSS" },
-                        { id: "json", label: "Registry JSON" },
+                        { id: "css", label: "CSS" },
+                        { id: "tokens", label: "Figma DTCG" },
+                        { id: "json", label: "JSON" },
                         { id: "cli", label: "CLI" },
                       ] as const
                     ).map((tab) => (
@@ -404,6 +414,22 @@ export function ThemesPage() {
                       <CodeBlock
                         code={cssOutput}
                         label={`${activeTheme.seed.id}.css (${cssFormat.toUpperCase()})`}
+                        maxHeight="max-h-60"
+                      />
+                    </div>
+                  )}
+                  {exportTab === "tokens" && (
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between gap-2 text-[11px] text-muted-foreground">
+                        <span>W3C DTCG (.tokens.json) for Figma Variables</span>
+                        <Button size="sm" variant="outline" onClick={downloadTokensFile}>
+                          <Download className="h-3 w-3" />
+                          Download
+                        </Button>
+                      </div>
+                      <CodeBlock
+                        code={tokensOutput}
+                        label={`/r/themes/${activeTheme.seed.id}.tokens.json`}
                         maxHeight="max-h-60"
                       />
                     </div>

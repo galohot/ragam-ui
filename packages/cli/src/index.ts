@@ -5,6 +5,7 @@ import {
   compileTheme,
   emitShadcnThemeJson,
   emitThemeCss,
+  emitW3cDesignTokens,
   extractPaletteFromSvg,
   isGovDegree,
   swapPrimaryAccent,
@@ -107,7 +108,7 @@ export function runCli(argv: string[], cwd = process.cwd()): { exitCode: number;
         "Commands:",
         "  ragam init [--theme indonesia] [--format oklch|hsl|hex] [--gov modern|civic|birokrasi|protokoler] [--swap]  Initialize config + CSS theme",
         "  ragam add <component...> [--dir src] [--overwrite]                Copy components + libs (keeps existing files)",
-        "  ragam theme <id|list> [--format oklch|hsl|hex] [--gov ...] [--swap] [--json]  Inspect or emit a K/L/P/D theme",
+        "  ragam theme <id|list> [--format oklch|hsl|hex|tokens] [--gov ...] [--swap] [--json]  Inspect or emit a K/L/P/D theme",
         "  ragam extract --name <n> [--svg file.svg|--primary #..]           Extract WCAG AA theme from logo",
         "  ragam search <query>                                              Search 96 themes & 71 components",
       ].join("\n"),
@@ -115,14 +116,20 @@ export function runCli(argv: string[], cwd = process.cwd()): { exitCode: number;
   }
 
   const formatRaw = flags.format === undefined ? "oklch" : flags.format;
-  if (formatRaw !== "oklch" && formatRaw !== "hsl" && formatRaw !== "hex") {
+  const allowTokensFormat = command === "theme";
+  if (
+    formatRaw !== "oklch" &&
+    formatRaw !== "hsl" &&
+    formatRaw !== "hex" &&
+    !(allowTokensFormat && formatRaw === "tokens")
+  ) {
     // A typo must not silently emit OKLCH into a Tailwind v3 project that reads hsl(var(--x)).
     return {
       exitCode: 1,
-      output: `Unknown --format "${String(formatRaw)}". Use one of: oklch, hsl, hex.`,
+      output: `Unknown --format "${String(formatRaw)}". Use one of: ${allowTokensFormat ? "oklch, hsl, hex, tokens" : "oklch, hsl, hex"}.`,
     };
   }
-  const format: "oklch" | "hsl" | "hex" = formatRaw;
+  const format = formatRaw as "oklch" | "hsl" | "hex" | "tokens";
 
   let govFlag: GovDegree | undefined;
   if (flags.gov !== undefined) {
@@ -168,7 +175,11 @@ export function runCli(argv: string[], cwd = process.cwd()): { exitCode: number;
       );
       writeFileSync(
         cssPath,
-        emitThemeCss(theme, { format, includeThemeBlock: format === "oklch", gov: govFlag }) + "\n",
+        emitThemeCss(theme, {
+          format: format === "tokens" ? "oklch" : format,
+          includeThemeBlock: format === "oklch",
+          gov: govFlag,
+        }) + "\n",
         "utf8"
       );
     }
@@ -256,6 +267,12 @@ export function runCli(argv: string[], cwd = process.cwd()): { exitCode: number;
     if (flags.json) {
       return { exitCode: 0, output: JSON.stringify(emitShadcnThemeJson(theme), null, 2) };
     }
+    if (format === "tokens") {
+      return {
+        exitCode: 0,
+        output: JSON.stringify(emitW3cDesignTokens(theme, govFlag), null, 2),
+      };
+    }
     return {
       exitCode: 0,
       output: emitThemeCss(theme, { format, includeThemeBlock: format === "oklch", gov: govFlag }),
@@ -300,7 +317,10 @@ export function runCli(argv: string[], cwd = process.cwd()): { exitCode: number;
 
     const output = flags.json
       ? JSON.stringify(emitShadcnThemeJson(compiled), null, 2)
-      : emitThemeCss(compiled, { format, includeThemeBlock: format === "oklch" });
+      : emitThemeCss(compiled, {
+          format: format === "tokens" ? "oklch" : format,
+          includeThemeBlock: format === "oklch",
+        });
     return { exitCode: 0, output };
   }
 

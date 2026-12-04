@@ -4,6 +4,7 @@ import {
   contrastRatio,
   emitShadcnThemeJson,
   emitThemeCss,
+  emitW3cDesignTokens,
   extractPaletteFromPixels,
   extractPaletteFromSvg,
   hexToOklch,
@@ -173,5 +174,26 @@ describe("@ragam-ui/theme-engine", () => {
     expect(allCss).toContain('[data-ragam-gov="birokrasi"]');
     expect(allCss).toContain('[data-ragam-gov="protokoler"]');
     expect(allCss).toContain("Newsreader");
+  });
+
+  it("emits W3C DTCG design tokens JSON compatible with Figma Variables", () => {
+    const kemlu = compileTheme({
+      id: "kemenlu",
+      name: "Kementerian Luar Negeri",
+      shortName: "Kemenlu",
+      acronym: "KEMLU",
+      category: "kementerian",
+      primary: "#FEBC01",
+      accent: "#4A64C5",
+      tagline: "Diplomatic identity",
+      motif: "compass",
+    });
+    const tokens = emitW3cDesignTokens(kemlu, "protokoler");
+    expect(tokens.$extensions["dev.ragam-ui"].govDegree).toBe("protokoler");
+    expect(tokens.$extensions["dev.ragam-ui"].wcagAA).toBe(true);
+    expect(tokens.color.light.primary?.$type).toBe("color");
+    expect(tokens.color.light.primary?.$value).toMatch(/^#[0-9a-f]{6}$/i);
+    expect(tokens.gov.radius.$value).toBe("0rem");
+    expect(tokens.gov.fontHeading.$value).toContain("Newsreader");
   });
 });

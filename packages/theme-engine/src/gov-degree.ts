@@ -242,5 +242,19 @@ ${sel} table thead {
   return [
     "/* ragam/ui Gov Register Degrees (0% Modern -> 35% Civic -> 70% Birokrasi -> 100% Protokoler) */",
     ...blocks,
+    `/* SPBE Accessibility Scale, High Contrast & A4 Official Print Rules */
+[data-ragam-scale="115"] { font-size: 112.5%; }
+[data-ragam-scale="130"] { font-size: 122%; }
+[data-ragam-motion="reduce"] *,
+[data-ragam-motion="reduce"] *::before,
+[data-ragam-motion="reduce"] *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+}
+@media print {
+  @page { size: A4; margin: 18mm; }
+  body { background: #ffffff !important; color: #000000 !important; }
+  .ragam-print-surface { box-shadow: none !important; border-color: #000000 !important; break-inside: avoid; }
+}`,
   ].join("\n\n");
 }
