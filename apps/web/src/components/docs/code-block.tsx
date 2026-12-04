@@ -41,16 +41,28 @@ export function CodeBlock({
   );
 }
 
-export function CliInstallTabs({ command }: { command: string }) {
-  const [pm, setPm] = React.useState<"pnpm" | "npm" | "bun">("pnpm");
+export function CliInstallTabs({
+  command,
+  shadcnUrl,
+}: {
+  command: string;
+  shadcnUrl?: string;
+}) {
+  const [pm, setPm] = React.useState<"pnpm" | "npm" | "bun" | "shadcn">("pnpm");
   const [copied, setCopied] = React.useState(false);
 
+  const tabs = shadcnUrl
+    ? (["pnpm", "npm", "bun", "shadcn"] as const)
+    : (["pnpm", "npm", "bun"] as const);
+
   const fullCommand =
-    pm === "pnpm"
-      ? `pnpm dlx ${command}`
-      : pm === "bun"
-        ? `bunx --bun ${command}`
-        : `npx ${command}`;
+    pm === "shadcn" && shadcnUrl
+      ? `npx shadcn@latest add ${shadcnUrl}`
+      : pm === "pnpm"
+        ? `pnpm dlx ${command}`
+        : pm === "bun"
+          ? `bunx --bun ${command}`
+          : `npx ${command}`;
 
   const onCopy = () => {
     navigator.clipboard?.writeText(fullCommand);
@@ -62,7 +74,7 @@ export function CliInstallTabs({ command }: { command: string }) {
     <div className="w-full min-w-0 max-w-full overflow-hidden rounded-lg border border-border bg-zinc-950 text-zinc-100">
       <div className="flex items-center justify-between border-b border-zinc-800 px-3 py-1.5">
         <div className="flex items-center gap-1">
-          {(["pnpm", "npm", "bun"] as const).map((tab) => (
+          {tabs.map((tab) => (
             <button
               key={tab}
               type="button"
@@ -72,7 +84,7 @@ export function CliInstallTabs({ command }: { command: string }) {
                 pm === tab ? "bg-zinc-800 text-white" : "text-zinc-400 hover:text-zinc-200"
               )}
             >
-              {tab}
+              {tab === "shadcn" ? "shadcn CLI" : tab}
             </button>
           ))}
         </div>
