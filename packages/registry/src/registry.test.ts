@@ -66,6 +66,13 @@ describe("@ragam-ui/registry themes", () => {
       for (const f of comp.files) {
         expect(f.content).not.toContain("@ragam-ui/");
       }
+      // Every component that imports @/lib/ragam-id must pull in the id-utils lib, and
+      // no component should install that lib without using it.
+      const usesIdUtils = comp.files.some((f) => f.content.includes("@/lib/ragam-id"));
+      expect(comp.registryDependencies.includes("id-utils"), comp.name).toBe(usesIdUtils);
+      if (comp.files.some((f) => f.content.includes("@/lib/utils"))) {
+        expect(comp.registryDependencies, comp.name).toContain("utils");
+      }
     }
   });
 

@@ -1,4 +1,4 @@
-import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -19,6 +19,14 @@ describe("@ragam-ui/cli", () => {
     const hslSwapped = runCli(["theme", "kemenlu", "--format", "hsl", "--swap"]);
     expect(hslSwapped.exitCode).toBe(0);
     expect(hslSwapped.output).toContain("Tailwind CSS v3 HSL");
+
+    const swappedFirst = runCli(["theme", "--swap", "kemenlu", "--format", "hsl"]);
+    expect(swappedFirst.exitCode).toBe(0);
+    expect(swappedFirst.output).toBe(hslSwapped.output);
+
+    const typo = runCli(["theme", "kemenlu", "--format", "hls"]);
+    expect(typo.exitCode).toBe(1);
+    expect(typo.output).toContain('Unknown --format "hls"');
   });
 
   it("extracts a custom K/L/P/D theme via CLI", () => {
@@ -66,6 +74,35 @@ describe("@ragam-ui/cli", () => {
 
       expect(readFileSync(nikPath, "utf8")).toContain('@/lib/ragam-id');
       expect(readFileSync(buttonPath, "utf8")).toContain('data-slot="button"');
+      expect(readFileSync(cardPath, "utf8")).toContain("CardHeader");
+    } finally {
+      rmSync(workDir, { recursive: true, force: true });
+    }
+  });
+
+  it("keeps existing user files unless --overwrite is passed", () => {
+    const workDir = mkdtempSync(join(tmpdir(), "ragam-cli-test-"));
+    try {
+      const utilsPath = join(workDir, "src/lib/utils.ts");
+      const cardPath = join(workDir, "src/components/ui/card.tsx");
+      mkdirSync(join(workDir, "src/lib"), { recursive: true });
+      mkdirSync(join(workDir, "src/components/ui"), { recursive: true });
+      writeFileSync(utilsPath, "export function slugify(s: string) { return s; }\n", "utf8");
+      writeFileSync(cardPath, "// user customization\n", "utf8");
+
+      const add = runCli(["add", "qris-card"], workDir);
+      expect(add.exitCode).toBe(0);
+      expect(add.output).toContain("Skipped 2 existing file(s)");
+      expect(add.output).toContain("has no cn() export");
+      expect(add.output).toContain("Install dependencies: npm install");
+      expect(readFileSync(utilsPath, "utf8")).toContain("slugify");
+      expect(readFileSync(cardPath, "utf8")).toContain("user customization");
+      expect(existsSync(join(workDir, "src/components/ragam/qris-card.tsx"))).toBe(true);
+      expect(existsSync(join(workDir, "src/lib/ragam-id.ts"))).toBe(true);
+
+      const forced = runCli(["add", "--overwrite", "qris-card"], workDir);
+      expect(forced.exitCode).toBe(0);
+      expect(readFileSync(utilsPath, "utf8")).toContain("twMerge");
       expect(readFileSync(cardPath, "utf8")).toContain("CardHeader");
     } finally {
       rmSync(workDir, { recursive: true, force: true });

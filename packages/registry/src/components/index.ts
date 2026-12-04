@@ -450,7 +450,7 @@ export function NomorSuratPreview() {
     description:
       "Kartu katalog layanan SPBE menampilkan waktu penyelesaian (SLA), transparansi biaya (Gratis / PNBP), dan kanal daring.",
     dependencies: ["lucide-react"],
-    registryDependencies: ["id-utils", "utils", "card", "badge"],
+    registryDependencies: ["utils", "card", "badge"],
     aiRules: ["Always include explicit SLA and tariff transparency on public service cards."],
     props: [
       { name: "title", type: "string", description: "Service title." },
@@ -564,7 +564,7 @@ export function NomorSuratPreview() {
     description:
       "Tiket antrean digital Mal Pelayanan Publik (MPP) dengan nomor loket, estimasi waktu tunggu, dan status panggilan real-time.",
     dependencies: [],
-    registryDependencies: ["id-utils", "utils", "card", "badge"],
+    registryDependencies: ["utils", "card", "badge"],
     aiRules: ["Use large tabular monospace numbers for queue codes (e.g. A-042) so tickets are scannable from a phone screen."],
     props: [
       { name: "code", type: "string", defaultValue: "'A-042'", description: "Queue ticket number." },

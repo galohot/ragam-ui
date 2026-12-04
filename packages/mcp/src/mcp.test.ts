@@ -34,5 +34,17 @@ describe("@ragam-ui/mcp", () => {
     });
     const compText = (compRes?.result as { content: { text: string }[] }).content[0]!.text;
     expect(compText).toContain("parseNik");
+
+    for (const lib of ["utils", "id-utils"]) {
+      const libRes = handleMcpRequest({
+        jsonrpc: "2.0",
+        id: 5,
+        method: "tools/call",
+        params: { name: "get_component", arguments: { name: lib } },
+      });
+      expect(libRes?.error).toBeUndefined();
+      const libText = (libRes?.result as { content: { text: string }[] }).content[0]!.text;
+      expect(JSON.parse(libText).files.length).toBeGreaterThan(0);
+    }
   });
 });
