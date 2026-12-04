@@ -139,6 +139,40 @@ export function hexToOklchCss(hex: string): string {
   return formatOklch(hexToOklch(hex));
 }
 
+export function rgbToHslChannels(rgb: Rgb): string {
+  const r = clamp(rgb.r / 255, 0, 1);
+  const g = clamp(rgb.g / 255, 0, 1);
+  const b = clamp(rgb.b / 255, 0, 1);
+  const max = Math.max(r, g, b);
+  const min = Math.min(r, g, b);
+  const d = max - min;
+  const l = (max + min) / 2;
+
+  let h = 0;
+  let s = 0;
+  if (d !== 0) {
+    s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+    switch (max) {
+      case r:
+        h = (g - b) / d + (g < b ? 6 : 0);
+        break;
+      case g:
+        h = (b - r) / d + 2;
+        break;
+      default:
+        h = (r - g) / d + 4;
+        break;
+    }
+    h *= 60;
+  }
+
+  return `${h.toFixed(1)} ${(s * 100).toFixed(1)}% ${(l * 100).toFixed(1)}%`;
+}
+
+export function hexToHslChannels(hex: string): string {
+  return rgbToHslChannels(hexToRgb(hex));
+}
+
 export function pickReadableForeground(
   bgHex: string,
   lightCandidate = "#fafafa",

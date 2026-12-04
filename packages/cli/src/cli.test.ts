@@ -1,17 +1,24 @@
+import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { runCli } from "./index.js";
 
 describe("@ragam-ui/cli", () => {
-  it("lists themes and emits valid CSS for kemenkeu", () => {
+  it("lists themes and emits OKLCH, Tailwind v3 HSL, and swapped primary/accent CSS", () => {
     const list = runCli(["theme", "list"]);
     expect(list.exitCode).toBe(0);
     expect(list.output).toContain("indonesia");
-    expect(list.output).toContain("prov-jakarta");
+    expect(list.output).toContain("kemenlu");
 
-    const css = runCli(["theme", "kemenkeu"]);
+    const css = runCli(["theme", "kemenlu"]);
     expect(css.exitCode).toBe(0);
-    expect(css.output).toContain("Kementerian Keuangan");
+    expect(css.output).toContain("Kementerian Luar Negeri");
     expect(css.output).toContain("oklch(");
+
+    const hslSwapped = runCli(["theme", "kemenlu", "--format", "hsl", "--swap"]);
+    expect(hslSwapped.exitCode).toBe(0);
+    expect(hslSwapped.output).toContain("Tailwind CSS v3 HSL");
   });
 
   it("extracts a custom K/L/P/D theme via CLI", () => {
@@ -33,11 +40,35 @@ describe("@ragam-ui/cli", () => {
     expect(parsed.name).toBe("ragam-theme-pemkot-bandung");
   });
 
-  it("supports dry-run init and add", () => {
-    const init = runCli(["init", "--theme", "indonesia", "--dry-run"]);
-    expect(init.exitCode).toBe(0);
-    const add = runCli(["add", "nik-input", "rupiah-input", "--dry-run"]);
-    expect(add.exitCode).toBe(0);
-    expect(add.output).toContain("nik-input.tsx");
+  it("recursively resolves registryDependencies and writes standalone files to disk", () => {
+    const workDir = mkdtempSync(join(tmpdir(), "ragam-cli-test-"));
+    try {
+      const init = runCli(["init", "--theme", "kemenlu", "--format", "oklch"], workDir);
+      expect(init.exitCode).toBe(0);
+      expect(existsSync(join(workDir, "ragam.json"))).toBe(true);
+      expect(existsSync(join(workDir, "src/ragam-theme.css"))).toBe(true);
+
+      const add = runCli(["add", "nik-input", "card", "button"], workDir);
+      expect(add.exitCode).toBe(0);
+
+      // Verify transitive lib dependencies were installed cleanly
+      const utilsPath = join(workDir, "src/lib/utils.ts");
+      const idUtilsPath = join(workDir, "src/lib/ragam-id.ts");
+      const nikPath = join(workDir, "src/components/ragam/nik-input.tsx");
+      const cardPath = join(workDir, "src/components/ui/card.tsx");
+      const buttonPath = join(workDir, "src/components/ui/button.tsx");
+
+      for (const p of [utilsPath, idUtilsPath, nikPath, cardPath, buttonPath]) {
+        expect(existsSync(p)).toBe(true);
+        const content = readFileSync(p, "utf8");
+        expect(content).not.toContain("@ragam-ui/");
+      }
+
+      expect(readFileSync(nikPath, "utf8")).toContain('@/lib/ragam-id');
+      expect(readFileSync(buttonPath, "utf8")).toContain('data-slot="button"');
+      expect(readFileSync(cardPath, "utf8")).toContain("CardHeader");
+    } finally {
+      rmSync(workDir, { recursive: true, force: true });
+    }
   });
 });

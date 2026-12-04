@@ -8,6 +8,7 @@ import {
   extractPaletteFromSvg,
   hexToOklch,
   oklchToHex,
+  swapPrimaryAccent,
 } from "./index.js";
 
 describe("@ragam-ui/theme-engine", () => {
@@ -21,9 +22,9 @@ describe("@ragam-ui/theme-engine", () => {
 
   it("enforces WCAG AA >= 4.5:1 for very dark and very bright brand primaries in both modes", () => {
     const extremeSeeds = [
-      { primary: "#001b44", accent: "#f5c518" }, // very dark navy + bright yellow
-      { primary: "#facc15", accent: "#38bdf8" }, // bright gold + sky
-      { primary: "#c8102e", accent: "#111827" }, // Merah Putih crimson
+      { primary: "#001b44", accent: "#f5c518" },
+      { primary: "#facc15", accent: "#38bdf8" },
+      { primary: "#c8102e", accent: "#111827" },
     ];
 
     for (const pair of extremeSeeds) {
@@ -73,7 +74,6 @@ describe("@ragam-ui/theme-engine", () => {
   });
 
   it("extracts dominant primary and distinct accent from pixel buffer", () => {
-    // 100 pixels: 60 royal blue (#004a99), 30 gold (#eab308), 10 pure white background
     const rgba = new Uint8ClampedArray(100 * 4);
     for (let i = 0; i < 100; i++) {
       const offset = i * 4;
@@ -108,7 +108,7 @@ describe("@ragam-ui/theme-engine", () => {
     expect(palette.accent).toBe("#f39200");
   });
 
-  it("emits valid CSS and shadcn registry JSON", () => {
+  it("emits valid OKLCH CSS and shadcn registry JSON", () => {
     const compiled = compileTheme({
       id: "indonesia",
       name: "Republik Indonesia",
@@ -130,5 +130,32 @@ describe("@ragam-ui/theme-engine", () => {
     expect(json.type).toBe("registry:theme");
     expect(json.meta.wcagAA).toBe(true);
     expect(json.cssVars.light.primary).toContain("oklch(");
+  });
+
+  it("supports Tailwind v3 HSL emission, plain hex emission, and primary/accent swap", () => {
+    const kemlu = compileTheme({
+      id: "kemenlu",
+      name: "Kementerian Luar Negeri",
+      shortName: "Kemenlu",
+      acronym: "KEMENLU",
+      category: "kementerian",
+      primary: "#febc01",
+      accent: "#4a64c5",
+      tagline: "Caraka Bhuwana.",
+      motif: "compass",
+    });
+
+    const hslCss = emitThemeCss(kemlu, { format: "hsl" });
+    expect(hslCss).toContain("Tailwind CSS v3 HSL");
+    expect(hslCss).toMatch(/--primary:\s+\d+\.\d+\s+\d+\.\d+%\s+\d+\.\d+%;/);
+
+    const hexCss = emitThemeCss(kemlu, { format: "hex" });
+    expect(hexCss).toContain("--primary: #febc01;");
+
+    const swapped = swapPrimaryAccent(kemlu);
+    expect(swapped.hex.light.primary).toBe("#4a64c5");
+    expect(swapped.hex.light["primary-foreground"]).toBe("#ffffff");
+    expect(swapped.audit.light.passesAA).toBe(true);
+    expect(swapped.audit.dark.passesAA).toBe(true);
   });
 });

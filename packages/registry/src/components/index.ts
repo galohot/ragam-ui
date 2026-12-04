@@ -31,7 +31,7 @@ export const REGISTRY_COMPONENTS: RegistryComponentItem[] = [
     description:
       "Input 16-digit NIK dengan pemformatan 4-4-4-4 otomatis, validasi 38 kode provinsi Kemendagri, deteksi tanggal lahir & jenis kelamin (+40 hari Perempuan), serta mode sensor privasi.",
     dependencies: ["lucide-react"],
-    registryDependencies: ["input", "badge"],
+    registryDependencies: ["id-utils", "utils", "input", "badge"],
     aiRules: [
       "Always use nik-input instead of a generic text field whenever collecting Indonesian NIK/KTP.",
       "Respect the Dukcapil +40 day rule on digits 7-8 for female citizens.",
@@ -46,7 +46,7 @@ export const REGISTRY_COMPONENTS: RegistryComponentItem[] = [
       {
         path: "components/ragam/nik-input.tsx",
         content: `import * as React from "react";
-import { parseNik, type ParsedNik } from "@ragam-ui/registry";
+import { parseNik, type ParsedNik } from "@/lib/ragam-id";
 
 export function NikInput({
   value,
@@ -95,7 +95,7 @@ export function NikInput({
     description:
       "Input 18-digit NIP Pegawai Negeri Sipil (PNS/ASN) sesuai format BKN (YYYYMMDD YYYYMM J NNN) dengan ekstraksi tanggal lahir, TMT CPNS, jenis kelamin, dan estimasi tahun pensiun BUP.",
     dependencies: [],
-    registryDependencies: ["input", "badge"],
+    registryDependencies: ["id-utils", "utils", "input", "badge"],
     aiRules: [
       "Use nip-input for ASN/PNS internal portals, kepegawaian (SIASN/MyASN), and Tata Naskah Dinas signature blocks.",
       "Format NIP strictly as 8-6-1-3 groups (e.g. 19900421 201503 1 002).",
@@ -108,7 +108,7 @@ export function NikInput({
       {
         path: "components/ragam/nip-input.tsx",
         content: `import * as React from "react";
-import { parseNip, type ParsedNip } from "@ragam-ui/registry";
+import { parseNip, type ParsedNip } from "@/lib/ragam-id";
 
 export function NipInput({ value, onChange }: { value: string; onChange: (raw: string, parsed: ParsedNip) => void }) {
   const parsed = React.useMemo(() => parseNip(value), [value]);
@@ -148,7 +148,7 @@ export function NipInput({ value, onChange }: { value: string; onChange: (raw: s
     description:
       "Input NPWP yang mendeteksi otomatis format lama 15 digit (XX.XXX.XXX.X-XXX.XXX) dan format baru 16 digit NIK sesuai PMK 112/2022.",
     dependencies: [],
-    registryDependencies: ["input", "badge"],
+    registryDependencies: ["id-utils", "utils", "input", "badge"],
     aiRules: [
       "Always accept both 15-digit legacy NPWP and 16-digit NIK-integrated NPWP.",
     ],
@@ -159,7 +159,7 @@ export function NipInput({ value, onChange }: { value: string; onChange: (raw: s
     files: [
       {
         path: "components/ragam/npwp-input.tsx",
-        content: `import { parseNpwp } from "@ragam-ui/registry";
+        content: `import { parseNpwp } from "@/lib/ragam-id";
 export function NpwpInput({ value, onChange }: { value: string; onChange: (raw: string) => void }) {
   const parsed = parseNpwp(value);
   return (
@@ -182,7 +182,7 @@ export function NpwpInput({ value, onChange }: { value: string; onChange: (raw: 
     description:
       "Input nominal IDR dengan pemisah ribuan titik (Rp 1.750.000), tombol preset cepat, dan konversi Terbilang Bahasa Indonesia otomatis.",
     dependencies: [],
-    registryDependencies: ["input"],
+    registryDependencies: ["id-utils", "utils", "input"],
     aiRules: [
       "Format Indonesian currency with dot separators (Rp 1.500.000), never English commas.",
       "Display terbilang on disbursement, APBD/APBN, tax, and invoice screens.",
@@ -195,7 +195,7 @@ export function NpwpInput({ value, onChange }: { value: string; onChange: (raw: 
     files: [
       {
         path: "components/ragam/rupiah-input.tsx",
-        content: `import { formatRupiah, parseRupiah, terbilang } from "@ragam-ui/registry";
+        content: `import { formatRupiah, parseRupiah, terbilang } from "@/lib/ragam-id";
 export function RupiahInput({ value, onChange }: { value: number; onChange: (n: number) => void }) {
   return (
     <div className="space-y-2">
@@ -222,7 +222,7 @@ export function RupiahInput({ value, onChange }: { value: number; onChange: (n: 
     description:
       "Pemilih alamat berjenjang lengkap mencakup seluruh 38 Provinsi Indonesia (Aceh 11 s.d. Papua Barat Daya 96) -> Kabupaten/Kota -> Kecamatan berbasis kode Kemendagri.",
     dependencies: [],
-    registryDependencies: ["select"],
+    registryDependencies: ["id-utils", "utils", "select"],
     aiRules: [
       "Include all 38 Indonesian provinces (including Papua Selatan, Papua Tengah, Papua Pegunungan, Papua Barat Daya).",
       "Reset regency and district whenever province changes.",
@@ -234,7 +234,7 @@ export function RupiahInput({ value, onChange }: { value: number; onChange: (n: 
       {
         path: "components/ragam/wilayah-select.tsx",
         content: `import * as React from "react";
-import { WILAYAH_SAMPLE } from "@ragam-ui/registry";
+import { WILAYAH_SAMPLE } from "@/lib/ragam-id";
 export function WilayahSelect() {
   const [provCode, setProvCode] = React.useState("31");
   const prov = WILAYAH_SAMPLE.find((p) => p.code === provCode) ?? WILAYAH_SAMPLE[0]!;
@@ -264,7 +264,7 @@ export function WilayahSelect() {
     description:
       "Normalisasi nomor seluler lokal (08 / 628 / +628 -> +62 8XX-XXXX-XXXX) dengan deteksi operator (Telkomsel, Indosat, XL, AXIS, Tri, Smartfren).",
     dependencies: [],
-    registryDependencies: ["input", "badge"],
+    registryDependencies: ["id-utils", "utils", "input", "badge"],
     aiRules: ["Normalize leading 0 to +62 automatically and store E.164 (+628...)."],
     props: [
       { name: "value", type: "string", description: "Phone string." },
@@ -273,7 +273,7 @@ export function WilayahSelect() {
     files: [
       {
         path: "components/ragam/phone-id-input.tsx",
-        content: `import { formatPhoneId } from "@ragam-ui/registry";
+        content: `import { formatPhoneId } from "@/lib/ragam-id";
 export function PhoneIdInput({ value, onChange }: { value: string; onChange: (e164: string) => void }) {
   const parsed = formatPhoneId(value);
   return (
@@ -296,7 +296,7 @@ export function PhoneIdInput({ value, onChange }: { value: string; onChange: (e1
     description:
       "Kartu checkout QRIS standar Bank Indonesia lengkap dengan NMID, quiet-zone putih konstan di dark mode, nominal Rupiah, dan tombol salin kode bayar.",
     dependencies: ["lucide-react"],
-    registryDependencies: ["card", "button"],
+    registryDependencies: ["id-utils", "utils", "card", "button"],
     aiRules: ["Always keep QR matrix quiet zone pure white (#ffffff) even in dark mode."],
     props: [
       { name: "merchantName", type: "string", description: "Merchant or PNBP institution name." },
@@ -306,7 +306,7 @@ export function PhoneIdInput({ value, onChange }: { value: string; onChange: (e1
     files: [
       {
         path: "components/ragam/qris-card.tsx",
-        content: `import { formatRupiah } from "@ragam-ui/registry";
+        content: `import { formatRupiah } from "@/lib/ragam-id";
 export function QrisCard({ merchantName, nmid, amount }: { merchantName: string; nmid: string; amount: number }) {
   return (
     <div className="rounded-xl border border-border bg-card p-5">
@@ -326,7 +326,7 @@ export function QrisCard({ merchantName, nmid, amount }: { merchantName: string;
     description:
       "Kalender interaktif Bahasa Indonesia (Senin–Minggu) yang otomatis menandai Tanggal Merah Hari Libur Nasional & Cuti Bersama 2026.",
     dependencies: ["lucide-react"],
-    registryDependencies: ["card", "badge"],
+    registryDependencies: ["id-utils", "utils", "card", "badge"],
     aiRules: [
       "Use Indonesian weekday headers (Sen, Sel, Rab, Kam, Jum, Sab, Min) and highlight official SKB 3 Menteri national holidays.",
     ],
@@ -337,7 +337,7 @@ export function QrisCard({ merchantName, nmid, amount }: { merchantName: string;
     files: [
       {
         path: "components/ragam/tanggal-merah-calendar.tsx",
-        content: `import { HARI_LIBUR_2026 } from "@ragam-ui/registry";
+        content: `import { HARI_LIBUR_2026 } from "@/lib/ragam-id";
 export function TanggalMerahList({ month = 8 }: { month?: number }) {
   const prefix = \`2026-\${String(month).padStart(2, "0")}\`;
   const list = HARI_LIBUR_2026.filter((h) => h.date.startsWith(prefix));
@@ -362,7 +362,7 @@ export function TanggalMerahList({ month = 8 }: { month?: number }) {
     description:
       "Generator nomor naskah dinas sesuai pedoman ANRI (Kode Sifat, Nomor Urut, Kode Unit, Klasifikasi Arsip, Bulan Romawi otomatis, Tahun).",
     dependencies: ["lucide-react"],
-    registryDependencies: ["input", "select", "button"],
+    registryDependencies: ["id-utils", "utils", "input", "select", "button"],
     aiRules: ["Always convert calendar months to uppercase Roman numerals (I..XII) in official Indonesian letter numbers."],
     props: [
       { name: "unit", type: "string", defaultValue: "'SETJEN'", description: "Directorate or Secretariat code." },
@@ -370,7 +370,7 @@ export function TanggalMerahList({ month = 8 }: { month?: number }) {
     files: [
       {
         path: "components/ragam/nomor-surat-builder.tsx",
-        content: `import { buildNomorSurat } from "@ragam-ui/registry";
+        content: `import { buildNomorSurat } from "@/lib/ragam-id";
 export function NomorSuratPreview() {
   return (
     <code className="rounded-md border border-border bg-muted px-3 py-1.5 font-mono text-sm font-semibold">
@@ -450,7 +450,7 @@ export function NomorSuratPreview() {
     description:
       "Kartu katalog layanan SPBE menampilkan waktu penyelesaian (SLA), transparansi biaya (Gratis / PNBP), dan kanal daring.",
     dependencies: ["lucide-react"],
-    registryDependencies: ["card", "badge"],
+    registryDependencies: ["id-utils", "utils", "card", "badge"],
     aiRules: ["Always include explicit SLA and tariff transparency on public service cards."],
     props: [
       { name: "title", type: "string", description: "Service title." },
@@ -564,7 +564,7 @@ export function NomorSuratPreview() {
     description:
       "Tiket antrean digital Mal Pelayanan Publik (MPP) dengan nomor loket, estimasi waktu tunggu, dan status panggilan real-time.",
     dependencies: [],
-    registryDependencies: ["card", "badge"],
+    registryDependencies: ["id-utils", "utils", "card", "badge"],
     aiRules: ["Use large tabular monospace numbers for queue codes (e.g. A-042) so tickets are scannable from a phone screen."],
     props: [
       { name: "code", type: "string", defaultValue: "'A-042'", description: "Queue ticket number." },
