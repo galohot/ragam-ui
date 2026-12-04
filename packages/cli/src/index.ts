@@ -6,6 +6,7 @@ import {
   emitShadcnThemeJson,
   emitThemeCss,
   extractPaletteFromSvg,
+  swapPrimaryAccent,
   type ThemeCategory,
 } from "@ragam-ui/theme-engine";
 import {
@@ -16,6 +17,7 @@ import {
   getThemeById,
   searchThemes,
 } from "@ragam-ui/registry";
+import { getRegistryLibs } from "@ragam-ui/registry/node";
 
 function parseFlags(args: string[]): Record<string, string | boolean> {
   const flags: Record<string, string | boolean> = {};
@@ -35,6 +37,48 @@ function parseFlags(args: string[]): Record<string, string | boolean> {
   return flags;
 }
 
+function resolveTransitiveItems(names: string[]): {
+  files: { path: string; content: string }[];
+  resolvedNames: string[];
+  missing?: string;
+} {
+  const libsByName = Object.fromEntries(getRegistryLibs().map((l) => [l.name, l]));
+  const visited = new Set<string>();
+  const resolvedNames: string[] = [];
+  const files: { path: string; content: string }[] = [];
+
+  const visit = (name: string): string | undefined => {
+    if (visited.has(name)) return undefined;
+
+    const lib = libsByName[name];
+    if (lib) {
+      visited.add(name);
+      resolvedNames.push(name);
+      files.push(...lib.files);
+      return undefined;
+    }
+
+    const comp = COMPONENTS_BY_NAME[name];
+    if (!comp) return name;
+
+    visited.add(name);
+    for (const dep of comp.registryDependencies) {
+      const missing = visit(dep);
+      if (missing) return missing;
+    }
+    resolvedNames.push(name);
+    files.push(...comp.files);
+    return undefined;
+  };
+
+  for (const name of names) {
+    const missing = visit(name);
+    if (missing) return { files: [], resolvedNames: [], missing };
+  }
+
+  return { files, resolvedNames };
+}
+
 export function runCli(argv: string[], cwd = process.cwd()): { exitCode: number; output: string } {
   const [command, ...rest] = argv;
   const flags = parseFlags(rest);
@@ -52,20 +96,29 @@ export function runCli(argv: string[], cwd = process.cwd()): { exitCode: number;
         "ragam-ui — AI-first Indonesian UI component registry & K/L/P/D theme CLI",
         "",
         "Commands:",
-        "  ragam init [--theme indonesia] [--out components.json]  Initialize ragam/ui config + CSS theme",
-        "  ragam add <component...> [--dir src]                    Copy owned components into your project",
-        "  ragam theme <id|list> [--css|--json]                    Inspect or emit a K/L/P/D theme",
-        "  ragam extract --name <n> [--svg file.svg|--primary #..] Extract WCAG AA theme from logo/colors",
-        "  ragam search <query>                                    Search all 96 themes and components",
+        "  ragam init [--theme indonesia] [--format oklch|hsl|hex] [--swap]  Initialize config + CSS theme",
+        "  ragam add <component...> [--dir src]                              Copy standalone components + libs",
+        "  ragam theme <id|list> [--format oklch|hsl|hex] [--swap] [--json]  Inspect or emit a K/L/P/D theme",
+        "  ragam extract --name <n> [--svg file.svg|--primary #..]           Extract WCAG AA theme from logo",
+        "  ragam search <query>                                              Search 96 themes & 71 components",
       ].join("\n"),
     };
   }
 
+  const formatRaw = typeof flags.format === "string" ? flags.format : "oklch";
+  const format = (formatRaw === "hsl" || formatRaw === "hex" ? formatRaw : "oklch") as
+    | "oklch"
+    | "hsl"
+    | "hex";
+
   if (command === "init") {
     const themeId = typeof flags.theme === "string" ? flags.theme : DEFAULT_THEME_ID;
-    const theme = getThemeById(themeId);
+    let theme = getThemeById(themeId);
     if (!theme) {
       return { exitCode: 1, output: `Theme "${themeId}" not found. Run: ragam theme list` };
+    }
+    if (flags.swap) {
+      theme = swapPrimaryAccent(theme);
     }
     const configPath = resolve(cwd, typeof flags.out === "string" ? flags.out : "ragam.json");
     const cssPath = resolve(cwd, typeof flags.css === "string" ? flags.css : "src/ragam-theme.css");
@@ -78,19 +131,25 @@ export function runCli(argv: string[], cwd = process.cwd()): { exitCode: number;
           {
             $schema: "https://staging.ragam-ui.pages.dev/r/index.json",
             theme: theme.seed.id,
+            format,
+            swapped: Boolean(flags.swap),
             tailwindCss: "src/ragam-theme.css",
-            componentsDir: "src/components/ragam",
+            componentsDir: "src/components",
           },
           null,
           2
         ) + "\n",
         "utf8"
       );
-      writeFileSync(cssPath, emitThemeCss(theme, { includeThemeBlock: true }) + "\n", "utf8");
+      writeFileSync(
+        cssPath,
+        emitThemeCss(theme, { format, includeThemeBlock: format === "oklch" }) + "\n",
+        "utf8"
+      );
     }
     return {
       exitCode: 0,
-      output: `Initialized ragam/ui with theme "${theme.seed.name}" (${theme.seed.acronym}).\n- Config: ${configPath}\n- Theme CSS: ${cssPath}`,
+      output: `Initialized ragam/ui with theme "${theme.seed.name}" (${theme.seed.acronym}, ${format}).\n- Config: ${configPath}\n- Theme CSS: ${cssPath}`,
     };
   }
 
@@ -98,28 +157,28 @@ export function runCli(argv: string[], cwd = process.cwd()): { exitCode: number;
     if (positionals.length === 0) {
       return {
         exitCode: 1,
-        output: `Specify component name(s). Available: ${REGISTRY_COMPONENTS.map((c) => c.name).join(", ")}`,
+        output: `Specify component name(s). Available (${REGISTRY_COMPONENTS.length}): ${REGISTRY_COMPONENTS.slice(0, 12).map((c) => c.name).join(", ")}...`,
       };
     }
     const baseDir = resolve(cwd, typeof flags.dir === "string" ? flags.dir : "src");
-    const written: string[] = [];
-    for (const name of positionals) {
-      const comp = COMPONENTS_BY_NAME[name];
-      if (!comp) {
-        return { exitCode: 1, output: `Component "${name}" not found in registry.` };
-      }
-      for (const file of comp.files) {
-        const dest = resolve(baseDir, file.path);
-        if (!flags["dry-run"]) {
-          mkdirSync(dirname(dest), { recursive: true });
-          writeFileSync(dest, file.content + "\n", "utf8");
-        }
-        written.push(dest);
-      }
+    const resolved = resolveTransitiveItems(positionals);
+    if (resolved.missing) {
+      return { exitCode: 1, output: `Component "${resolved.missing}" not found in registry.` };
     }
+
+    const written: string[] = [];
+    for (const file of resolved.files) {
+      const dest = resolve(baseDir, file.path);
+      if (!flags["dry-run"]) {
+        mkdirSync(dirname(dest), { recursive: true });
+        writeFileSync(dest, file.content + "\n", "utf8");
+      }
+      written.push(dest);
+    }
+
     return {
       exitCode: 0,
-      output: `Added ${positionals.length} component(s):\n${written.map((p) => `- ${p}`).join("\n")}`,
+      output: `Added ${resolved.resolvedNames.length} item(s) [${resolved.resolvedNames.join(", ")}]:\n${written.map((p) => `- ${p}`).join("\n")}`,
     };
   }
 
@@ -131,14 +190,20 @@ export function runCli(argv: string[], cwd = process.cwd()): { exitCode: number;
       );
       return { exitCode: 0, output: lines.join("\n") };
     }
-    const theme = getThemeById(id);
+    let theme = getThemeById(id);
     if (!theme) {
       return { exitCode: 1, output: `Theme "${id}" not found.` };
+    }
+    if (flags.swap) {
+      theme = swapPrimaryAccent(theme);
     }
     if (flags.json) {
       return { exitCode: 0, output: JSON.stringify(emitShadcnThemeJson(theme), null, 2) };
     }
-    return { exitCode: 0, output: emitThemeCss(theme, { includeThemeBlock: true }) };
+    return {
+      exitCode: 0,
+      output: emitThemeCss(theme, { format, includeThemeBlock: format === "oklch" }),
+    };
   }
 
   if (command === "extract") {
@@ -179,7 +244,7 @@ export function runCli(argv: string[], cwd = process.cwd()): { exitCode: number;
 
     const output = flags.json
       ? JSON.stringify(emitShadcnThemeJson(compiled), null, 2)
-      : emitThemeCss(compiled, { includeThemeBlock: true });
+      : emitThemeCss(compiled, { format, includeThemeBlock: format === "oklch" });
     return { exitCode: 0, output };
   }
 

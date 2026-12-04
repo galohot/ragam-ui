@@ -1,11 +1,11 @@
 import {
   clamp,
   contrastRatio,
+  hexToHslChannels,
   hexToOklch,
   hexToOklchCss,
   normalizeHex,
   oklchToHex,
-  pickReadableForeground,
   tuneLightnessForContrast,
 } from "./color.js";
 
@@ -124,6 +124,10 @@ export interface CompiledTheme {
     light: TokenMap;
     dark: TokenMap;
   };
+  hsl: {
+    light: TokenMap;
+    dark: TokenMap;
+  };
   audit: ContrastAudit;
 }
 
@@ -177,6 +181,14 @@ function toOklchTokenMap(map: TokenMap): TokenMap {
   const out = {} as TokenMap;
   for (const [k, v] of Object.entries(map) as [keyof TokenMap, string][]) {
     out[k] = k === "radius" ? v : hexToOklchCss(v);
+  }
+  return out;
+}
+
+function toHslTokenMap(map: TokenMap): TokenMap {
+  const out = {} as TokenMap;
+  for (const [k, v] of Object.entries(map) as [keyof TokenMap, string][]) {
+    out[k] = k === "radius" ? v : hexToHslChannels(v);
   }
   return out;
 }
@@ -434,16 +446,41 @@ export function compileTheme(seed: ThemeSeed): CompiledTheme {
       light: toOklchTokenMap(light),
       dark: toOklchTokenMap(dark),
     },
+    hsl: {
+      light: toHslTokenMap(light),
+      dark: toHslTokenMap(dark),
+    },
     audit,
   };
 }
 
+/**
+ * Re-compiles a theme with its Primary and Accent seed colors swapped.
+ * Ideal for multi-hue K/L/P/D emblems (e.g. Kemlu Gold <-> Diplomatic Royal Blue).
+ */
+export function swapPrimaryAccent(theme: CompiledTheme): CompiledTheme {
+  const swappedPalette = theme.seed.logoPalette
+    ? [
+        ...(theme.seed.logoPalette[1] ? [theme.seed.logoPalette[1]] : []),
+        ...(theme.seed.logoPalette[0] ? [theme.seed.logoPalette[0]] : []),
+        ...theme.seed.logoPalette.slice(2),
+      ]
+    : undefined;
+
+  return compileTheme({
+    ...theme.seed,
+    primary: theme.seed.accent,
+    accent: theme.seed.primary,
+    logoPalette: swappedPalette,
+  });
+}
+
 export function emitThemeCss(
   theme: CompiledTheme,
-  options: { selector?: string; format?: "oklch" | "hex"; includeThemeBlock?: boolean } = {}
+  options: { selector?: string; format?: "oklch" | "hsl" | "hex"; includeThemeBlock?: boolean } = {}
 ): string {
   const format = options.format ?? "oklch";
-  const tokens = format === "oklch" ? theme.oklch : theme.hex;
+  const tokens = format === "oklch" ? theme.oklch : format === "hsl" ? theme.hsl : theme.hex;
   const selector = options.selector ?? ":root";
   const darkSelector =
     selector === ":root" ? ".dark" : `.dark ${selector}, ${selector}.dark`;
@@ -457,13 +494,20 @@ export function emitThemeCss(
     ? `/* Extracted from official logo: ${theme.seed.logoSource.file} */`
     : `/* ragam/ui curated national/ecosystem preset */`;
 
+  const formatNote =
+    format === "hsl"
+      ? `/* Tailwind CSS v3 HSL channels — use with hsl(var(--primary)) */`
+      : format === "hex"
+        ? `/* Framework-agnostic Hex CSS custom properties */`
+        : `/* Tailwind CSS v4 OKLCH custom properties */`;
+
   const blocks = [
-    `/* ragam/ui theme: ${theme.seed.name} (${theme.seed.acronym}) */\n${sourceComment}`,
+    `/* ragam/ui theme: ${theme.seed.name} (${theme.seed.acronym}) */\n${sourceComment}\n${formatNote}`,
     `${selector} {\n${renderVars(tokens.light)}\n}`,
     `${darkSelector} {\n${renderVars(tokens.dark)}\n}`,
   ];
 
-  if (options.includeThemeBlock) {
+  if (options.includeThemeBlock && format === "oklch") {
     blocks.push(
       `@theme inline {\n` +
         `  --color-background: var(--background);\n` +

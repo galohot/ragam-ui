@@ -8,6 +8,10 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
+    },
+    "./node": {
+      "types": "./dist/components/libs.d.ts",
+      "import": "./dist/components/libs.js"
     }
   },
   "dependencies": {
