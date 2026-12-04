@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import {
   compileTheme,
@@ -19,6 +19,9 @@ import {
 } from "@ragam-ui/registry";
 import { getRegistryLibs } from "@ragam-ui/registry/node";
 
+// Flags that never take a value, so `ragam add --overwrite button` keeps "button" as a positional.
+const BOOLEAN_FLAGS = new Set(["dry-run", "overwrite", "swap", "json"]);
+
 function parseFlags(args: string[]): Record<string, string | boolean> {
   const flags: Record<string, string | boolean> = {};
   for (let i = 0; i < args.length; i++) {
@@ -26,7 +29,7 @@ function parseFlags(args: string[]): Record<string, string | boolean> {
     if (arg.startsWith("--")) {
       const key = arg.slice(2);
       const next = args[i + 1];
-      if (!next || next.startsWith("--")) {
+      if (BOOLEAN_FLAGS.has(key) || !next || next.startsWith("--")) {
         flags[key] = true;
       } else {
         flags[key] = next;
@@ -40,12 +43,14 @@ function parseFlags(args: string[]): Record<string, string | boolean> {
 function resolveTransitiveItems(names: string[]): {
   files: { path: string; content: string }[];
   resolvedNames: string[];
+  dependencies: string[];
   missing?: string;
 } {
   const libsByName = Object.fromEntries(getRegistryLibs().map((l) => [l.name, l]));
   const visited = new Set<string>();
   const resolvedNames: string[] = [];
   const files: { path: string; content: string }[] = [];
+  const dependencies = new Set<string>();
 
   const visit = (name: string): string | undefined => {
     if (visited.has(name)) return undefined;
@@ -55,6 +60,7 @@ function resolveTransitiveItems(names: string[]): {
       visited.add(name);
       resolvedNames.push(name);
       files.push(...lib.files);
+      lib.dependencies.forEach((d) => dependencies.add(d));
       return undefined;
     }
 
@@ -68,15 +74,16 @@ function resolveTransitiveItems(names: string[]): {
     }
     resolvedNames.push(name);
     files.push(...comp.files);
+    comp.dependencies.forEach((d) => dependencies.add(d));
     return undefined;
   };
 
   for (const name of names) {
     const missing = visit(name);
-    if (missing) return { files: [], resolvedNames: [], missing };
+    if (missing) return { files: [], resolvedNames: [], dependencies: [], missing };
   }
 
-  return { files, resolvedNames };
+  return { files, resolvedNames, dependencies: [...dependencies].sort() };
 }
 
 export function runCli(argv: string[], cwd = process.cwd()): { exitCode: number; output: string } {
@@ -97,7 +104,7 @@ export function runCli(argv: string[], cwd = process.cwd()): { exitCode: number;
         "",
         "Commands:",
         "  ragam init [--theme indonesia] [--format oklch|hsl|hex] [--swap]  Initialize config + CSS theme",
-        "  ragam add <component...> [--dir src]                              Copy standalone components + libs",
+        "  ragam add <component...> [--dir src] [--overwrite]                Copy components + libs (keeps existing files)",
         "  ragam theme <id|list> [--format oklch|hsl|hex] [--swap] [--json]  Inspect or emit a K/L/P/D theme",
         "  ragam extract --name <n> [--svg file.svg|--primary #..]           Extract WCAG AA theme from logo",
         "  ragam search <query>                                              Search 96 themes & 71 components",
@@ -166,9 +173,19 @@ export function runCli(argv: string[], cwd = process.cwd()): { exitCode: number;
       return { exitCode: 1, output: `Component "${resolved.missing}" not found in registry.` };
     }
 
+    // Never replace a file the user already has (their own lib/utils.ts or a customised
+    // components/ui/*) unless they pass --overwrite.
     const written: string[] = [];
+    const skipped: string[] = [];
+    const seen = new Set<string>();
     for (const file of resolved.files) {
       const dest = resolve(baseDir, file.path);
+      if (seen.has(dest)) continue;
+      seen.add(dest);
+      if (!flags.overwrite && existsSync(dest)) {
+        skipped.push(dest);
+        continue;
+      }
       if (!flags["dry-run"]) {
         mkdirSync(dirname(dest), { recursive: true });
         writeFileSync(dest, file.content + "\n", "utf8");
@@ -176,10 +193,20 @@ export function runCli(argv: string[], cwd = process.cwd()): { exitCode: number;
       written.push(dest);
     }
 
-    return {
-      exitCode: 0,
-      output: `Added ${resolved.resolvedNames.length} item(s) [${resolved.resolvedNames.join(", ")}]:\n${written.map((p) => `- ${p}`).join("\n")}`,
-    };
+    const lines = [
+      `Added ${resolved.resolvedNames.length} item(s) [${resolved.resolvedNames.join(", ")}]:`,
+      ...written.map((p) => `- ${p}`),
+    ];
+    if (skipped.length > 0) {
+      lines.push(
+        `Skipped ${skipped.length} existing file(s) (re-run with --overwrite to replace):`,
+        ...skipped.map((p) => `- ${p}`)
+      );
+    }
+    if (resolved.dependencies.length > 0) {
+      lines.push(`Install dependencies: npm install ${resolved.dependencies.join(" ")}`);
+    }
+    return { exitCode: 0, output: lines.join("\n") };
   }
 
   if (command === "theme") {
