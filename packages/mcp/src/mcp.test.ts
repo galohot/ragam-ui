@@ -27,6 +27,7 @@ describe("@ragam-ui/mcp", () => {
     expect(payload.css).toContain("DKI Jakarta");
     expect(payload.css).toContain('[data-ragam-gov="birokrasi"]');
     expect(payload.govDegree).toBe("birokrasi");
+    expect(payload.w3cTokens.$extensions["dev.ragam-ui"].govDegree).toBe("birokrasi");
 
     const compRes = handleMcpRequest({
       jsonrpc: "2.0",

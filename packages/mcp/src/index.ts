@@ -4,6 +4,7 @@ import {
   compileTheme,
   emitShadcnThemeJson,
   emitThemeCss,
+  emitW3cDesignTokens,
   isGovDegree,
   type GovDegree,
   type ThemeCategory,
@@ -172,6 +173,7 @@ export function handleMcpRequest(req: JsonRpcRequest): JsonRpcResponse | null {
               text: JSON.stringify(
                 {
                   registryJson: emitShadcnThemeJson(theme),
+                  w3cTokens: emitW3cDesignTokens(theme, gov),
                   govDegree: gov ?? null,
                   css: emitThemeCss(theme, { includeThemeBlock: true, gov }),
                   audit: theme.audit,

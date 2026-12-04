@@ -279,12 +279,12 @@ export function StudioPage() {
             </h2>
             <div className="grid gap-3 sm:grid-cols-3">
               <div className="space-y-1 sm:col-span-2">
-                <label className="text-[11px] font-medium text-muted-foreground">Nama Instansi</label>
-                <Input value={name} onChange={(e) => setName(e.target.value)} />
+                <label htmlFor="studio-institution-name" className="text-[11px] font-medium text-muted-foreground">Nama Instansi</label>
+                <Input id="studio-institution-name" value={name} onChange={(e) => setName(e.target.value)} />
               </div>
               <div className="space-y-1">
-                <label className="text-[11px] font-medium text-muted-foreground">Akronim</label>
-                <Input value={acronym} onChange={(e) => setAcronym(e.target.value)} />
+                <label htmlFor="studio-acronym" className="text-[11px] font-medium text-muted-foreground">Akronim</label>
+                <Input id="studio-acronym" value={acronym} onChange={(e) => setAcronym(e.target.value)} />
               </div>
             </div>
 
@@ -314,15 +314,17 @@ export function StudioPage() {
 
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1">
-                <label className="text-[11px] font-medium text-muted-foreground">Primary Seed</label>
+                <label htmlFor="studio-primary-hex" className="text-[11px] font-medium text-muted-foreground">Primary Seed</label>
                 <div className="flex items-center gap-2">
                   <input
                     type="color"
+                    aria-label="Primary color picker"
                     value={primary}
                     onChange={(e) => setPrimary(e.target.value)}
                     className="h-9 w-11 cursor-pointer rounded border border-input bg-background p-0.5"
                   />
                   <Input
+                    id="studio-primary-hex"
                     value={primary}
                     onChange={(e) => {
                       if (/^#[0-9a-fA-F]{6}$/.test(e.target.value)) setPrimary(e.target.value);
@@ -333,15 +335,17 @@ export function StudioPage() {
               </div>
 
               <div className="space-y-1">
-                <label className="text-[11px] font-medium text-muted-foreground">Accent Seed</label>
+                <label htmlFor="studio-accent-hex" className="text-[11px] font-medium text-muted-foreground">Accent Seed</label>
                 <div className="flex items-center gap-2">
                   <input
                     type="color"
+                    aria-label="Accent color picker"
                     value={accent}
                     onChange={(e) => setAccent(e.target.value)}
                     className="h-9 w-11 cursor-pointer rounded border border-input bg-background p-0.5"
                   />
                   <Input
+                    id="studio-accent-hex"
                     value={accent}
                     onChange={(e) => {
                       if (/^#[0-9a-fA-F]{6}$/.test(e.target.value)) setAccent(e.target.value);

@@ -6,6 +6,7 @@ import {
   emitGovDegreeCss,
   emitShadcnThemeJson,
   emitThemeCss,
+  emitW3cDesignTokens,
 } from "@ragam-ui/theme-engine";
 import { ALL_THEMES, THEME_COUNTS } from "./themes/index.js";
 import { REGISTRY_COMPONENTS } from "./components/index.js";
@@ -22,12 +23,18 @@ const REGISTRY_BASE_URL = "https://staging.ragam-ui.pages.dev";
 mkdirSync(themesDir, { recursive: true });
 mkdirSync(stylesDir, { recursive: true });
 
-// 1. Write individual shadcn-compatible theme registry JSON files
+// 1. Write individual shadcn-compatible theme registry JSON + W3C DTCG (.tokens.json for Figma Variables)
 for (const theme of ALL_THEMES) {
   const payload = emitShadcnThemeJson(theme);
   writeFileSync(
     resolve(themesDir, `${theme.seed.id}.json`),
     JSON.stringify(payload, null, 2) + "\n",
+    "utf8"
+  );
+  const dtcg = emitW3cDesignTokens(theme);
+  writeFileSync(
+    resolve(themesDir, `${theme.seed.id}.tokens.json`),
+    JSON.stringify(dtcg, null, 2) + "\n",
     "utf8"
   );
 }
@@ -129,6 +136,7 @@ const masterIndex = {
     seedAccentHex: t.seed.accent,
     wcagAA: t.audit.light.passesAA && t.audit.dark.passesAA,
     url: `/r/themes/${t.seed.id}.json`,
+    tokensUrl: `/r/themes/${t.seed.id}.tokens.json`,
   })),
   components: REGISTRY_COMPONENTS.map((c) => ({
     name: c.name,
@@ -170,6 +178,7 @@ const llmsTxt = `# ragam/ui
 - Gov Formality Degrees CSS: /r/gov-degrees.css (data-ragam-gov="modern|civic|birokrasi|protokoler")
 - Standalone Libs: /r/styles/default/utils.json, /r/styles/default/id-utils.json
 - Individual Theme JSON (shadcn schema): /r/themes/{id}.json
+- Individual Theme W3C Design Tokens (Figma Variables DTCG): /r/themes/{id}.tokens.json
 - Individual Component JSON (shadcn schema): /r/styles/default/{name}.json
 - Full Context for LLMs: /llms-full.txt
 - Coding Agent Skill: /SKILL.md

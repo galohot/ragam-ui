@@ -10,6 +10,8 @@ import {
 import { DEFAULT_THEME_ID, getThemeById } from "@ragam-ui/registry";
 
 export type ColorMode = "light" | "dark";
+export type FontScale = 100 | 115 | 130;
+export type LocaleCode = "id" | "en";
 
 interface ThemeContextValue {
   activeTheme: CompiledTheme;
@@ -18,6 +20,10 @@ interface ThemeContextValue {
   mode: ColorMode;
   radius: string;
   govDegree: GovDegree;
+  fontScale: FontScale;
+  highContrast: boolean;
+  reducedMotion: boolean;
+  locale: LocaleCode;
   swapped: boolean;
   setThemeById: (id: string) => void;
   applyCustomTheme: (theme: CompiledTheme, emblemUrl?: string | null) => void;
@@ -25,6 +31,10 @@ interface ThemeContextValue {
   setMode: (mode: ColorMode) => void;
   setRadius: (radius: string) => void;
   setGovDegree: (degree: GovDegree) => void;
+  setFontScale: (scale: FontScale) => void;
+  setHighContrast: (enabled: boolean) => void;
+  setReducedMotion: (enabled: boolean) => void;
+  setLocale: (locale: LocaleCode) => void;
   toggleSwap: () => void;
   getShareUrl: () => string;
 }
@@ -76,6 +86,27 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     return isGovDegree(saved) ? saved : DEFAULT_GOV_DEGREE;
   });
 
+  const [fontScale, setFontScaleState] = React.useState<FontScale>(() => {
+    if (typeof window === "undefined") return 100;
+    const saved = Number(window.localStorage.getItem("ragam:scale"));
+    return saved === 115 || saved === 130 ? saved : 100;
+  });
+
+  const [highContrast, setHighContrastState] = React.useState<boolean>(() => {
+    if (typeof window === "undefined") return false;
+    return window.localStorage.getItem("ragam:contrast") === "high";
+  });
+
+  const [reducedMotion, setReducedMotionState] = React.useState<boolean>(() => {
+    if (typeof window === "undefined") return false;
+    return window.localStorage.getItem("ragam:motion") === "reduce";
+  });
+
+  const [locale, setLocaleState] = React.useState<LocaleCode>(() => {
+    if (typeof window === "undefined") return "id";
+    return window.localStorage.getItem("ragam:locale") === "en" ? "en" : "id";
+  });
+
   const [radius, setRadiusState] = React.useState<string>(() => {
     const allowed = ["0rem", "0.1875rem", "0.375rem", "0.5rem", "0.625rem", "0.75rem"];
     if (initialQuery.radius && allowed.includes(initialQuery.radius)) {
@@ -106,10 +137,45 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     for (const [key, value] of Object.entries(tokens)) {
       root.style.setProperty(`--${key}`, key === "radius" ? radius : value);
     }
+    if (highContrast) {
+      const hc =
+        mode === "dark"
+          ? {
+              background: "#000000",
+              foreground: "#ffffff",
+              card: "#0a0a0a",
+              "card-foreground": "#ffffff",
+              muted: "#181818",
+              "muted-foreground": "#ededed",
+              border: "#ffffff",
+              input: "#ffffff",
+            }
+          : {
+              background: "#ffffff",
+              foreground: "#000000",
+              card: "#ffffff",
+              "card-foreground": "#000000",
+              muted: "#f2f2f2",
+              "muted-foreground": "#1f1f1f",
+              border: "#000000",
+              input: "#000000",
+            };
+      for (const [k, v] of Object.entries(hc)) {
+        root.style.setProperty(`--${k}`, v);
+      }
+    }
     root.dataset.ragamTheme = activeTheme.seed.id;
     root.dataset.ragamGov = govDegree;
+    root.dataset.ragamScale = String(fontScale);
+    root.dataset.ragamContrast = highContrast ? "high" : "normal";
+    root.dataset.ragamMotion = reducedMotion ? "reduce" : "normal";
+    root.lang = locale;
     window.localStorage.setItem("ragam:mode", mode);
     window.localStorage.setItem("ragam:gov", govDegree);
+    window.localStorage.setItem("ragam:scale", String(fontScale));
+    window.localStorage.setItem("ragam:contrast", highContrast ? "high" : "normal");
+    window.localStorage.setItem("ragam:motion", reducedMotion ? "reduce" : "normal");
+    window.localStorage.setItem("ragam:locale", locale);
     if (themeId !== "__custom__") {
       window.localStorage.setItem("ragam:theme-id", themeId);
       // Sync URL search params cleanly for shareable links without creating history spam
@@ -130,7 +196,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
         window.history.replaceState({}, "", nextUrl);
       }
     }
-  }, [activeTheme, mode, radius, govDegree, themeId, swapped]);
+  }, [activeTheme, mode, radius, govDegree, fontScale, highContrast, reducedMotion, locale, themeId, swapped]);
 
   const setThemeById = React.useCallback((id: string) => {
     if (getThemeById(id)) {
@@ -180,6 +246,10 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       mode,
       radius,
       govDegree,
+      fontScale,
+      highContrast,
+      reducedMotion,
+      locale,
       swapped,
       setThemeById,
       applyCustomTheme,
@@ -187,6 +257,10 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       setMode: setModeState,
       setRadius: setRadiusState,
       setGovDegree,
+      setFontScale: setFontScaleState,
+      setHighContrast: setHighContrastState,
+      setReducedMotion: setReducedMotionState,
+      setLocale: setLocaleState,
       toggleSwap,
       getShareUrl,
     }),
@@ -197,6 +271,10 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       mode,
       radius,
       govDegree,
+      fontScale,
+      highContrast,
+      reducedMotion,
+      locale,
       swapped,
       setThemeById,
       applyCustomTheme,

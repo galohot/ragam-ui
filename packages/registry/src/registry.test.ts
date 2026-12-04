@@ -56,10 +56,12 @@ describe("@ragam-ui/registry themes", () => {
     expect(searchThemes("spbe").some((t) => t.seed.id === "spbe")).toBe(true);
   });
 
-  it("includes 71 standalone open-code components with zero workspace-only @ragam-ui imports", () => {
-    expect(REGISTRY_COMPONENTS.length).toBeGreaterThanOrEqual(71);
+  it("includes 80 standalone open-code components with zero workspace-only @ragam-ui imports", () => {
+    expect(REGISTRY_COMPONENTS.length).toBeGreaterThanOrEqual(80);
     const coreCount = REGISTRY_COMPONENTS.filter((c) => c.category === "core").length;
+    const spbeCount = REGISTRY_COMPONENTS.filter((c) => c.category === "public-sector").length;
     expect(coreCount).toBeGreaterThanOrEqual(55);
+    expect(spbeCount).toBeGreaterThanOrEqual(15);
     for (const comp of REGISTRY_COMPONENTS) {
       expect(comp.files.length).toBeGreaterThan(0);
       expect(comp.aiRules.length).toBeGreaterThan(0);

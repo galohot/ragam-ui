@@ -154,10 +154,11 @@ Use the ragam/ui open registry as your source of truth:
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div className="min-w-0 space-y-1">
-              <label className="text-[11px] font-medium text-muted-foreground">
+              <label htmlFor="ai-theme-select" className="text-[11px] font-medium text-muted-foreground">
                 Instansi / Tema ({ALL_THEMES.length})
               </label>
               <Select
+                id="ai-theme-select"
                 value={activeTheme.seed.id}
                 onChange={(e) => {
                   setThemeById(e.target.value);
@@ -172,8 +173,9 @@ Use the ragam/ui open registry as your source of truth:
               </Select>
             </div>
             <div className="space-y-1">
-              <label className="text-[11px] font-medium text-muted-foreground">Target Stack</label>
+              <label htmlFor="ai-framework-select" className="text-[11px] font-medium text-muted-foreground">Target Stack</label>
               <Select
+                id="ai-framework-select"
                 value={framework}
                 onChange={(e) =>
                   setFramework(e.target.value as "react" | "nextjs" | "laravel" | "vue")
@@ -232,6 +234,7 @@ Use the ragam/ui open registry as your source of truth:
             </h2>
           </div>
           <Select
+            aria-label="Inspect registry theme or component JSON"
             value={inspectTarget}
             onChange={(e) => setInspectTarget(e.target.value)}
             className="sm:w-80"
