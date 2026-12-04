@@ -112,11 +112,15 @@ export function runCli(argv: string[], cwd = process.cwd()): { exitCode: number;
     };
   }
 
-  const formatRaw = typeof flags.format === "string" ? flags.format : "oklch";
-  const format = (formatRaw === "hsl" || formatRaw === "hex" ? formatRaw : "oklch") as
-    | "oklch"
-    | "hsl"
-    | "hex";
+  const formatRaw = flags.format === undefined ? "oklch" : flags.format;
+  if (formatRaw !== "oklch" && formatRaw !== "hsl" && formatRaw !== "hex") {
+    // A typo must not silently emit OKLCH into a Tailwind v3 project that reads hsl(var(--x)).
+    return {
+      exitCode: 1,
+      output: `Unknown --format "${String(formatRaw)}". Use one of: oklch, hsl, hex.`,
+    };
+  }
+  const format: "oklch" | "hsl" | "hex" = formatRaw;
 
   if (command === "init") {
     const themeId = typeof flags.theme === "string" ? flags.theme : DEFAULT_THEME_ID;

@@ -19,6 +19,14 @@ describe("@ragam-ui/cli", () => {
     const hslSwapped = runCli(["theme", "kemenlu", "--format", "hsl", "--swap"]);
     expect(hslSwapped.exitCode).toBe(0);
     expect(hslSwapped.output).toContain("Tailwind CSS v3 HSL");
+
+    const swappedFirst = runCli(["theme", "--swap", "kemenlu", "--format", "hsl"]);
+    expect(swappedFirst.exitCode).toBe(0);
+    expect(swappedFirst.output).toContain("Kementerian Luar Negeri");
+
+    const typo = runCli(["theme", "kemenlu", "--format", "hls"]);
+    expect(typo.exitCode).toBe(1);
+    expect(typo.output).toContain('Unknown --format "hls"');
   });
 
   it("extracts a custom K/L/P/D theme via CLI", () => {
