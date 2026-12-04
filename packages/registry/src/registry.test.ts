@@ -56,8 +56,10 @@ describe("@ragam-ui/registry themes", () => {
     expect(searchThemes("spbe").some((t) => t.seed.id === "spbe")).toBe(true);
   });
 
-  it("includes 40 open-code components with source files and AI usage rules", () => {
-    expect(REGISTRY_COMPONENTS.length).toBe(40);
+  it("includes 66+ open-code components (50+ standard UI + 16 Indonesia/SPBE) with source files and AI rules", () => {
+    expect(REGISTRY_COMPONENTS.length).toBeGreaterThanOrEqual(66);
+    const coreCount = REGISTRY_COMPONENTS.filter((c) => c.category === "core").length;
+    expect(coreCount).toBeGreaterThanOrEqual(50);
     for (const comp of REGISTRY_COMPONENTS) {
       expect(comp.files.length).toBeGreaterThan(0);
       expect(comp.aiRules.length).toBeGreaterThan(0);

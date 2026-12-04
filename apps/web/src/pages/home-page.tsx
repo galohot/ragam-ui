@@ -7,6 +7,7 @@ import {
   Copy,
   FileText,
   Layers,
+  LayoutGrid,
   Palette,
   QrCode,
   ShieldCheck,
@@ -60,11 +61,11 @@ const MONTHLY_SERIES = [
   { bulan: "Des", layanan: 96, tte: 89, pnbp: 76 },
 ];
 
-type ExampleTab = "dashboard" | "identitas" | "pembayaran" | "naskah";
+type ExampleTab = "saas" | "dashboard" | "identitas" | "pembayaran" | "naskah";
 
 export function HomePage({ onNavigate }: { onNavigate: (path: RoutePath) => void }) {
   const { activeTheme, customEmblemUrl, setThemeById, radius, setRadius } = useRagamTheme();
-  const [exampleTab, setExampleTab] = React.useState<ExampleTab>("dashboard");
+  const [exampleTab, setExampleTab] = React.useState<ExampleTab>("saas");
   const [amount, setAmount] = React.useState(1_750_000);
   const [copiedCmd, setCopiedCmd] = React.useState(false);
 
@@ -232,6 +233,7 @@ export function HomePage({ onNavigate }: { onNavigate: (path: RoutePath) => void
           <div className="flex flex-wrap items-center gap-1.5">
             {(
               [
+                { id: "saas", label: "Standard UI & SaaS", icon: LayoutGrid },
                 { id: "dashboard", label: "Dashboard K/L/P/D", icon: BarChart3 },
                 { id: "identitas", label: "Identitas & Kalender", icon: UserCheck },
                 { id: "pembayaran", label: "PNBP & QRIS", icon: QrCode },
@@ -272,6 +274,70 @@ export function HomePage({ onNavigate }: { onNavigate: (path: RoutePath) => void
 
         {/* Example Canvas Frame */}
         <div className="overflow-hidden rounded-2xl border border-border bg-card/50 p-4 shadow-xs sm:p-6">
+          {exampleTab === "saas" && (
+            <div className="grid gap-5 lg:grid-cols-12">
+              <div className="min-w-0 space-y-5 lg:col-span-4">
+                <Card className="space-y-4 p-5">
+                  <div>
+                    <h3 className="font-display text-sm font-bold text-foreground">Workspace Settings</h3>
+                    <p className="text-xs text-muted-foreground">Everyday UI primitives — Combobox, Switch, Slider, Dialog &amp; Sheet.</p>
+                  </div>
+                  <CoreComponentPlayground name="combobox" />
+                  <CoreComponentPlayground name="switch" />
+                  <CoreComponentPlayground name="slider" />
+                  <div className="flex flex-wrap gap-2 pt-1">
+                    <CoreComponentPlayground name="dialog" />
+                    <CoreComponentPlayground name="sheet" />
+                  </div>
+                </Card>
+
+                <Card className="space-y-3 p-5">
+                  <h3 className="font-display text-sm font-bold text-foreground">Calendar &amp; Controls</h3>
+                  <div className="flex justify-center">
+                    <CoreComponentPlayground name="calendar" />
+                  </div>
+                </Card>
+              </div>
+
+              <div className="min-w-0 space-y-5 lg:col-span-8">
+                <Card className="p-5">
+                  <CoreComponentPlayground name="chart" />
+                </Card>
+
+                <div className="grid gap-5 md:grid-cols-2">
+                  <Card className="space-y-4 p-5">
+                    <h3 className="font-display text-sm font-bold text-foreground">Command Menu &amp; Formatting</h3>
+                    <CoreComponentPlayground name="command" />
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <CoreComponentPlayground name="toggle-group" />
+                      <CoreComponentPlayground name="toast" />
+                    </div>
+                  </Card>
+
+                  <Card className="space-y-4 p-5">
+                    <h3 className="font-display text-sm font-bold text-foreground">Carousel, Split &amp; Overlays</h3>
+                    <CoreComponentPlayground name="carousel" />
+                    <CoreComponentPlayground name="resizable" />
+                    <div className="flex flex-wrap gap-2">
+                      <CoreComponentPlayground name="drawer" />
+                      <CoreComponentPlayground name="alert-dialog" />
+                    </div>
+                  </Card>
+                </div>
+
+                <Card className="p-5">
+                  <div className="mb-3 flex items-center justify-between">
+                    <h3 className="font-display text-sm font-bold text-foreground">Billing &amp; Invoices Data Table</h3>
+                    <Button size="sm" variant="outline" onClick={() => onNavigate("/components")}>
+                      Browse all {REGISTRY_COMPONENTS.length} Components
+                    </Button>
+                  </div>
+                  <DataTablePlayground />
+                </Card>
+              </div>
+            </div>
+          )}
+
           {exampleTab === "dashboard" && (
             <div className="space-y-5">
               {/* Top Active Institution Identity & Provenance Banner */}

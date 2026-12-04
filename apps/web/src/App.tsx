@@ -29,7 +29,7 @@ function getInitialRoute(): RoutePath {
 function AppShell() {
   const [route, setRoute] = React.useState<RoutePath>(getInitialRoute);
   const [searchOpen, setSearchOpen] = React.useState(false);
-  const [selectedComponent, setSelectedComponent] = React.useState("nik-input");
+  const [selectedComponent, setSelectedComponent] = React.useState("button");
 
   const navigate = React.useCallback((next: RoutePath) => {
     setRoute(next);
